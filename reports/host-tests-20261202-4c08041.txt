@@ -1,0 +1,290 @@
+Host tests (make host-test, PLAN.md 9.1), 2026-12-02
+commit: 4c08041
+== make host-test
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -Itests/host -o build/host/test_vehicle tests/host/test_vehicle.c tests/host/sha256.c build/host/obj/san/common/fs_weights.o build/host/obj/san/common/zones.o build/host/obj/san/model/vehicle.o build/host/obj/san/ai/net.o build/host/obj/san/sim/scenario.o build/host/obj/san/sim/world.o build/host/obj/san/rng/rng.o build/host/obj/san/loop/hold.o build/host/obj/san/loop/rules.o build/host/obj/san/sim/run.o build/host/obj/san/common/digest.o build/host/obj/san/common/reflex.o build/host/obj/san/common/hazard.o build/host/obj/san/ai/foresee.o build/host/obj/san/loop/reflex_tick.o build/host/obj/san/common/handover.o build/host/obj/musl-san/__cos.o build/host/obj/musl-san/__math_oflow.o build/host/obj/musl-san/__math_uflow.o build/host/obj/musl-san/__math_xflow.o build/host/obj/musl-san/__rem_pio2.o build/host/obj/musl-san/__rem_pio2_large.o build/host/obj/musl-san/__sin.o build/host/obj/musl-san/__tan.o build/host/obj/musl-san/asin.o build/host/obj/musl-san/atan.o build/host/obj/musl-san/atan2.o build/host/obj/musl-san/cos.o build/host/obj/musl-san/exp.o build/host/obj/musl-san/exp_data.o build/host/obj/musl-san/floor.o build/host/obj/musl-san/hypot.o build/host/obj/musl-san/log1p.o build/host/obj/musl-san/scalbn.o build/host/obj/musl-san/sin.o build/host/obj/musl-san/tan.o build/host/obj/np_tanh-san.o -lm -lpthread
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -Itests/host -o build/host/test_net tests/host/test_net.c tests/host/sha256.c build/host/obj/san/common/fs_weights.o build/host/obj/san/common/zones.o build/host/obj/san/model/vehicle.o build/host/obj/san/ai/net.o build/host/obj/san/sim/scenario.o build/host/obj/san/sim/world.o build/host/obj/san/rng/rng.o build/host/obj/san/loop/hold.o build/host/obj/san/loop/rules.o build/host/obj/san/sim/run.o build/host/obj/san/common/digest.o build/host/obj/san/common/reflex.o build/host/obj/san/common/hazard.o build/host/obj/san/ai/foresee.o build/host/obj/san/loop/reflex_tick.o build/host/obj/san/common/handover.o build/host/obj/musl-san/__cos.o build/host/obj/musl-san/__math_oflow.o build/host/obj/musl-san/__math_uflow.o build/host/obj/musl-san/__math_xflow.o build/host/obj/musl-san/__rem_pio2.o build/host/obj/musl-san/__rem_pio2_large.o build/host/obj/musl-san/__sin.o build/host/obj/musl-san/__tan.o build/host/obj/musl-san/asin.o build/host/obj/musl-san/atan.o build/host/obj/musl-san/atan2.o build/host/obj/musl-san/cos.o build/host/obj/musl-san/exp.o build/host/obj/musl-san/exp_data.o build/host/obj/musl-san/floor.o build/host/obj/musl-san/hypot.o build/host/obj/musl-san/log1p.o build/host/obj/musl-san/scalbn.o build/host/obj/musl-san/sin.o build/host/obj/musl-san/tan.o build/host/obj/np_tanh-san.o -lm -lpthread
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -Itests/host -o build/host/test_world tests/host/test_world.c tests/host/sha256.c build/host/obj/san/common/fs_weights.o build/host/obj/san/common/zones.o build/host/obj/san/model/vehicle.o build/host/obj/san/ai/net.o build/host/obj/san/sim/scenario.o build/host/obj/san/sim/world.o build/host/obj/san/rng/rng.o build/host/obj/san/loop/hold.o build/host/obj/san/loop/rules.o build/host/obj/san/sim/run.o build/host/obj/san/common/digest.o build/host/obj/san/common/reflex.o build/host/obj/san/common/hazard.o build/host/obj/san/ai/foresee.o build/host/obj/san/loop/reflex_tick.o build/host/obj/san/common/handover.o build/host/obj/musl-san/__cos.o build/host/obj/musl-san/__math_oflow.o build/host/obj/musl-san/__math_uflow.o build/host/obj/musl-san/__math_xflow.o build/host/obj/musl-san/__rem_pio2.o build/host/obj/musl-san/__rem_pio2_large.o build/host/obj/musl-san/__sin.o build/host/obj/musl-san/__tan.o build/host/obj/musl-san/asin.o build/host/obj/musl-san/atan.o build/host/obj/musl-san/atan2.o build/host/obj/musl-san/cos.o build/host/obj/musl-san/exp.o build/host/obj/musl-san/exp_data.o build/host/obj/musl-san/floor.o build/host/obj/musl-san/hypot.o build/host/obj/musl-san/log1p.o build/host/obj/musl-san/scalbn.o build/host/obj/musl-san/sin.o build/host/obj/musl-san/tan.o build/host/obj/np_tanh-san.o -lm -lpthread
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -Itests/host -o build/host/test_rules tests/host/test_rules.c tests/host/sha256.c build/host/obj/san/common/fs_weights.o build/host/obj/san/common/zones.o build/host/obj/san/model/vehicle.o build/host/obj/san/ai/net.o build/host/obj/san/sim/scenario.o build/host/obj/san/sim/world.o build/host/obj/san/rng/rng.o build/host/obj/san/loop/hold.o build/host/obj/san/loop/rules.o build/host/obj/san/sim/run.o build/host/obj/san/common/digest.o build/host/obj/san/common/reflex.o build/host/obj/san/common/hazard.o build/host/obj/san/ai/foresee.o build/host/obj/san/loop/reflex_tick.o build/host/obj/san/common/handover.o build/host/obj/musl-san/__cos.o build/host/obj/musl-san/__math_oflow.o build/host/obj/musl-san/__math_uflow.o build/host/obj/musl-san/__math_xflow.o build/host/obj/musl-san/__rem_pio2.o build/host/obj/musl-san/__rem_pio2_large.o build/host/obj/musl-san/__sin.o build/host/obj/musl-san/__tan.o build/host/obj/musl-san/asin.o build/host/obj/musl-san/atan.o build/host/obj/musl-san/atan2.o build/host/obj/musl-san/cos.o build/host/obj/musl-san/exp.o build/host/obj/musl-san/exp_data.o build/host/obj/musl-san/floor.o build/host/obj/musl-san/hypot.o build/host/obj/musl-san/log1p.o build/host/obj/musl-san/scalbn.o build/host/obj/musl-san/sin.o build/host/obj/musl-san/tan.o build/host/obj/np_tanh-san.o -lm -lpthread
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -Itests/host -o build/host/test_drive tests/host/test_drive.c tests/host/sha256.c build/host/obj/san/common/fs_weights.o build/host/obj/san/common/zones.o build/host/obj/san/model/vehicle.o build/host/obj/san/ai/net.o build/host/obj/san/sim/scenario.o build/host/obj/san/sim/world.o build/host/obj/san/rng/rng.o build/host/obj/san/loop/hold.o build/host/obj/san/loop/rules.o build/host/obj/san/sim/run.o build/host/obj/san/common/digest.o build/host/obj/san/common/reflex.o build/host/obj/san/common/hazard.o build/host/obj/san/ai/foresee.o build/host/obj/san/loop/reflex_tick.o build/host/obj/san/common/handover.o build/host/obj/musl-san/__cos.o build/host/obj/musl-san/__math_oflow.o build/host/obj/musl-san/__math_uflow.o build/host/obj/musl-san/__math_xflow.o build/host/obj/musl-san/__rem_pio2.o build/host/obj/musl-san/__rem_pio2_large.o build/host/obj/musl-san/__sin.o build/host/obj/musl-san/__tan.o build/host/obj/musl-san/asin.o build/host/obj/musl-san/atan.o build/host/obj/musl-san/atan2.o build/host/obj/musl-san/cos.o build/host/obj/musl-san/exp.o build/host/obj/musl-san/exp_data.o build/host/obj/musl-san/floor.o build/host/obj/musl-san/hypot.o build/host/obj/musl-san/log1p.o build/host/obj/musl-san/scalbn.o build/host/obj/musl-san/sin.o build/host/obj/musl-san/tan.o build/host/obj/np_tanh-san.o -lm -lpthread
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -Itests/host -o build/host/test_futures tests/host/test_futures.c tests/host/sha256.c build/host/obj/san/common/fs_weights.o build/host/obj/san/common/zones.o build/host/obj/san/model/vehicle.o build/host/obj/san/ai/net.o build/host/obj/san/sim/scenario.o build/host/obj/san/sim/world.o build/host/obj/san/rng/rng.o build/host/obj/san/loop/hold.o build/host/obj/san/loop/rules.o build/host/obj/san/sim/run.o build/host/obj/san/common/digest.o build/host/obj/san/common/reflex.o build/host/obj/san/common/hazard.o build/host/obj/san/ai/foresee.o build/host/obj/san/loop/reflex_tick.o build/host/obj/san/common/handover.o build/host/obj/musl-san/__cos.o build/host/obj/musl-san/__math_oflow.o build/host/obj/musl-san/__math_uflow.o build/host/obj/musl-san/__math_xflow.o build/host/obj/musl-san/__rem_pio2.o build/host/obj/musl-san/__rem_pio2_large.o build/host/obj/musl-san/__sin.o build/host/obj/musl-san/__tan.o build/host/obj/musl-san/asin.o build/host/obj/musl-san/atan.o build/host/obj/musl-san/atan2.o build/host/obj/musl-san/cos.o build/host/obj/musl-san/exp.o build/host/obj/musl-san/exp_data.o build/host/obj/musl-san/floor.o build/host/obj/musl-san/hypot.o build/host/obj/musl-san/log1p.o build/host/obj/musl-san/scalbn.o build/host/obj/musl-san/sin.o build/host/obj/musl-san/tan.o build/host/obj/np_tanh-san.o -lm -lpthread
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -Itests/host -o build/host/test_fit tests/host/test_fit.c tests/host/sha256.c build/host/obj/san/common/fs_weights.o build/host/obj/san/common/zones.o build/host/obj/san/model/vehicle.o build/host/obj/san/ai/net.o build/host/obj/san/sim/scenario.o build/host/obj/san/sim/world.o build/host/obj/san/rng/rng.o build/host/obj/san/loop/hold.o build/host/obj/san/loop/rules.o build/host/obj/san/sim/run.o build/host/obj/san/common/digest.o build/host/obj/san/common/reflex.o build/host/obj/san/common/hazard.o build/host/obj/san/ai/foresee.o build/host/obj/san/loop/reflex_tick.o build/host/obj/san/common/handover.o build/host/obj/musl-san/__cos.o build/host/obj/musl-san/__math_oflow.o build/host/obj/musl-san/__math_uflow.o build/host/obj/musl-san/__math_xflow.o build/host/obj/musl-san/__rem_pio2.o build/host/obj/musl-san/__rem_pio2_large.o build/host/obj/musl-san/__sin.o build/host/obj/musl-san/__tan.o build/host/obj/musl-san/asin.o build/host/obj/musl-san/atan.o build/host/obj/musl-san/atan2.o build/host/obj/musl-san/cos.o build/host/obj/musl-san/exp.o build/host/obj/musl-san/exp_data.o build/host/obj/musl-san/floor.o build/host/obj/musl-san/hypot.o build/host/obj/musl-san/log1p.o build/host/obj/musl-san/scalbn.o build/host/obj/musl-san/sin.o build/host/obj/musl-san/tan.o build/host/obj/np_tanh-san.o -lm -lpthread
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -Itests/host -o build/host/test_tick tests/host/test_tick.c tests/host/sha256.c build/host/obj/san/common/fs_weights.o build/host/obj/san/common/zones.o build/host/obj/san/model/vehicle.o build/host/obj/san/ai/net.o build/host/obj/san/sim/scenario.o build/host/obj/san/sim/world.o build/host/obj/san/rng/rng.o build/host/obj/san/loop/hold.o build/host/obj/san/loop/rules.o build/host/obj/san/sim/run.o build/host/obj/san/common/digest.o build/host/obj/san/common/reflex.o build/host/obj/san/common/hazard.o build/host/obj/san/ai/foresee.o build/host/obj/san/loop/reflex_tick.o build/host/obj/san/common/handover.o build/host/obj/musl-san/__cos.o build/host/obj/musl-san/__math_oflow.o build/host/obj/musl-san/__math_uflow.o build/host/obj/musl-san/__math_xflow.o build/host/obj/musl-san/__rem_pio2.o build/host/obj/musl-san/__rem_pio2_large.o build/host/obj/musl-san/__sin.o build/host/obj/musl-san/__tan.o build/host/obj/musl-san/asin.o build/host/obj/musl-san/atan.o build/host/obj/musl-san/atan2.o build/host/obj/musl-san/cos.o build/host/obj/musl-san/exp.o build/host/obj/musl-san/exp_data.o build/host/obj/musl-san/floor.o build/host/obj/musl-san/hypot.o build/host/obj/musl-san/log1p.o build/host/obj/musl-san/scalbn.o build/host/obj/musl-san/sin.o build/host/obj/musl-san/tan.o build/host/obj/np_tanh-san.o -lm -lpthread
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -Itests/host -o build/host/test_observe tests/host/test_observe.c tests/host/sha256.c build/host/obj/san/common/fs_weights.o build/host/obj/san/common/zones.o build/host/obj/san/model/vehicle.o build/host/obj/san/ai/net.o build/host/obj/san/sim/scenario.o build/host/obj/san/sim/world.o build/host/obj/san/rng/rng.o build/host/obj/san/loop/hold.o build/host/obj/san/loop/rules.o build/host/obj/san/sim/run.o build/host/obj/san/common/digest.o build/host/obj/san/common/reflex.o build/host/obj/san/common/hazard.o build/host/obj/san/ai/foresee.o build/host/obj/san/loop/reflex_tick.o build/host/obj/san/common/handover.o build/host/obj/musl-san/__cos.o build/host/obj/musl-san/__math_oflow.o build/host/obj/musl-san/__math_uflow.o build/host/obj/musl-san/__math_xflow.o build/host/obj/musl-san/__rem_pio2.o build/host/obj/musl-san/__rem_pio2_large.o build/host/obj/musl-san/__sin.o build/host/obj/musl-san/__tan.o build/host/obj/musl-san/asin.o build/host/obj/musl-san/atan.o build/host/obj/musl-san/atan2.o build/host/obj/musl-san/cos.o build/host/obj/musl-san/exp.o build/host/obj/musl-san/exp_data.o build/host/obj/musl-san/floor.o build/host/obj/musl-san/hypot.o build/host/obj/musl-san/log1p.o build/host/obj/musl-san/scalbn.o build/host/obj/musl-san/sin.o build/host/obj/musl-san/tan.o build/host/obj/np_tanh-san.o -lm -lpthread
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -o build/host/fs_scene src/sim/scene_main.c src/sim/scene.c src/sim/feed.c build/host/obj/opt/common/fs_weights.o build/host/obj/opt/common/zones.o build/host/obj/opt/model/vehicle.o build/host/obj/opt/ai/net.o build/host/obj/opt/sim/scenario.o build/host/obj/opt/sim/world.o build/host/obj/opt/rng/rng.o build/host/obj/opt/loop/hold.o build/host/obj/opt/loop/rules.o build/host/obj/opt/sim/run.o build/host/obj/opt/common/digest.o build/host/obj/opt/common/reflex.o build/host/obj/opt/common/hazard.o build/host/obj/opt/ai/foresee.o build/host/obj/opt/loop/reflex_tick.o build/host/obj/opt/common/handover.o build/host/obj/musl/__cos.o build/host/obj/musl/__math_oflow.o build/host/obj/musl/__math_uflow.o build/host/obj/musl/__math_xflow.o build/host/obj/musl/__rem_pio2.o build/host/obj/musl/__rem_pio2_large.o build/host/obj/musl/__sin.o build/host/obj/musl/__tan.o build/host/obj/musl/asin.o build/host/obj/musl/atan.o build/host/obj/musl/atan2.o build/host/obj/musl/cos.o build/host/obj/musl/exp.o build/host/obj/musl/exp_data.o build/host/obj/musl/floor.o build/host/obj/musl/hypot.o build/host/obj/musl/log1p.o build/host/obj/musl/scalbn.o build/host/obj/musl/sin.o build/host/obj/musl/tan.o build/host/obj/np_tanh.o -lpthread
+gcc -std=c11 -Wall -Wextra -Werror -Wconversion -g -O2 -ffp-contract=off -fno-math-errno -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/common -Isrc/math -Isrc/rng -Isrc/model -Isrc/ai -Isrc/sim -Isrc/loop -Isrc/rec -Itests/host -o build/host/test_scene_c9 tests/host/test_scene_c9.c src/sim/scene.c src/sim/feed.c build/host/obj/san/common/fs_weights.o build/host/obj/san/common/zones.o build/host/obj/san/model/vehicle.o build/host/obj/san/ai/net.o build/host/obj/san/sim/scenario.o build/host/obj/san/sim/world.o build/host/obj/san/rng/rng.o build/host/obj/san/loop/hold.o build/host/obj/san/loop/rules.o build/host/obj/san/sim/run.o build/host/obj/san/common/digest.o build/host/obj/san/common/reflex.o build/host/obj/san/common/hazard.o build/host/obj/san/ai/foresee.o build/host/obj/san/loop/reflex_tick.o build/host/obj/san/common/handover.o build/host/obj/musl-san/__cos.o build/host/obj/musl-san/__math_oflow.o build/host/obj/musl-san/__math_uflow.o build/host/obj/musl-san/__math_xflow.o build/host/obj/musl-san/__rem_pio2.o build/host/obj/musl-san/__rem_pio2_large.o build/host/obj/musl-san/__sin.o build/host/obj/musl-san/__tan.o build/host/obj/musl-san/asin.o build/host/obj/musl-san/atan.o build/host/obj/musl-san/atan2.o build/host/obj/musl-san/cos.o build/host/obj/musl-san/exp.o build/host/obj/musl-san/exp_data.o build/host/obj/musl-san/floor.o build/host/obj/musl-san/hypot.o build/host/obj/musl-san/log1p.o build/host/obj/musl-san/scalbn.o build/host/obj/musl-san/sin.o build/host/obj/musl-san/tan.o build/host/obj/np_tanh-san.o -lm -lpthread
+./scripts/host_tests.sh sha256sum --quiet -c tests/data/build-data.sha256 \
+    -- build/host/test_rng tests/data/h1_rng.txt -- build/host/test_math tests/data/h2_tanh.txt \
+    -- build/host/test_vehicle build/data/h3_vehicle.bin -- build/host/test_net build/data/h5_net.bin -- build/host/test_world build/data \
+    -- build/host/test_rules build/data/h10_rules.txt tests/data/scenarios-equiv.txt \
+    -- build/host/test_drive build/data/h6_reflex.bin build/data/h6_scenarios.txt \
+    -- build/host/test_futures build/data/h6_reflex.bin build/data/h6_scenarios.txt \
+    -- build/host/test_fit build/data/h6_reflex.bin -- build/host/test_tick build/data -- build/host/test_handover \
+    -- build/host/test_feed -- build/host/test_observe tests/data/scenarios-equiv.txt \
+    -- tests/host/test_rec_stream.sh build/host \
+    -- tests/host/test_equiv_info.py \
+    -- tests/host/test_m4_floor.py \
+    -- build/host/test_scene_c9 -- tests/host/test_stream_formats.sh \
+    -- tests/host/test_equiv_allrows.sh \
+    -- tests/host/test_heldout.sh \
+    -- tests/host/test_ho_tsan.sh build/host/tsan/test_ho_tsan
+== sha256sum --quiet -c tests/data/build-data.sha256
+== build/host/test_rng tests/data/h1_rng.txt
+H1: 100 seeds; 100000 raw outputs and 100000 normals each; 2654 tail draws, 0 of them one ulp from NumPy's
+test_rng (H1): 6210 checks, 0 failed
+PASS
+== build/host/test_math tests/data/h2_tanh.txt
+H2t: fs_tanh against NumPy's np.tanh
+  H2t set 1: 200000 inputs, np.tanh's bits reproduced; the vector form the same
+  H2t set 2: 200000 inputs, np.tanh's bits reproduced; the vector form the same
+  H2t set 3: 200000 inputs, np.tanh's bits reproduced; the vector form the same
+  H2t set 4: 200000 inputs, np.tanh's bits reproduced; the vector form the same
+  H2t set 5: 200000 inputs, np.tanh's bits reproduced; the vector form the same
+H2: the port's math functions against the host's glibc, 1000000 inputs each (tanh: H2t)
+  exp    1000000 inputs:    516 one ulp apart, 0 beyond the bound; 516 differ from glibc's in any bit (information only)
+  log1p  1000000 inputs:   1009 one ulp apart, 0 beyond the bound; 1009 differ from glibc's in any bit (information only)
+  sin    1000000 inputs:  30419 one ulp apart, 0 beyond the bound; 30419 differ from glibc's in any bit (information only)
+  cos    1000000 inputs:  30156 one ulp apart, 0 beyond the bound; 30156 differ from glibc's in any bit (information only)
+  tan    1000000 inputs:  35711 one ulp apart, 0 beyond the bound; 35711 differ from glibc's in any bit (information only)
+  atan   1000000 inputs:  20178 one ulp apart, 0 beyond the bound; 20178 differ from glibc's in any bit (information only)
+  asin   1000000 inputs:  21156 one ulp apart, 0 beyond the bound; 21156 differ from glibc's in any bit (information only)
+  atan2  1000000 inputs: 144400 one ulp apart, 0 beyond the bound; 144400 differ from glibc's in any bit (information only)
+  hypot  1000000 inputs:  72570 one ulp apart, 0 beyond the bound; 72570 differ from glibc's in any bit (information only)
+  floor  1000000 inputs:      0 one ulp apart, 0 beyond the bound; 0 differ from glibc's in any bit (information only)
+  scalbn 1000000 inputs:      0 one ulp apart, 0 beyond the bound; 0 differ from glibc's in any bit (information only)
+test_math (H2): 122 checks, 0 failed
+PASS
+== build/host/test_vehicle build/data/h3_vehicle.bin
+H3: 10000 rows; 7398 identical to the reference bit for bit; largest relative difference of a derivative 7.19e-13
+test_vehicle (H3): 170001 checks, 0 failed
+PASS
+== build/host/test_net build/data/h5_net.bin
+H5: constants' SHA-256 matches; 10000 rows, 140 identical to the reference bit for bit; largest difference 1.33e-14
+test_net (H5): 20002 checks, 0 failed
+PASS
+== build/host/test_world build/data
+H4 child 3000013: 4010 ticks, 803 samples, end object
+H4 object 3010001: 11533 ticks, 2308 samples, end ok
+H4 slip 3020000: 5484 ticks, 1098 samples, end ok
+H4 gust 3030000: 3817 ticks, 765 samples, end ok
+H4 kill 3050000: 4183 ticks, 838 samples, end ok
+H4: 5 runs; 883484 values compared, 835088 identical to the reference bit for bit; largest relative difference 2.16e-15
+test_world (H4): 5918 checks, 0 failed
+PASS
+== build/host/test_rules build/data/h10_rules.txt tests/data/scenarios-equiv.txt
+H10: 442 runs, 442 with the reference's trigger and release ticks; 565 triggers in the reference
+test_rules (H10): 1328 checks, 0 failed
+PASS
+== build/host/test_drive build/data/h6_reflex.bin build/data/h6_scenarios.txt
+H6: 528 cycles of 8 runs; 6020264 values, 5206157 identical to the reference bit for bit, 0 beyond 1e-9; largest difference 1.15e-14 (relative to max(1, |reference|))
+test_drive (H6): 2714 checks, 0 failed
+PASS
+== build/host/test_futures build/data/h6_reflex.bin build/data/h6_scenarios.txt
+H7: 528 cycles, the counts of futures and samples the same in 528; 132 cycles in full, 1201900 samples: features 10817100 values (9637879 identical bit for bit, largest difference 1.78e-14), targets 2403800 values (245260 identical, largest 1.97e-14), 0 beyond 1e-9 (relative to max(1, |reference|))
+H7, reported only: the fit on the port's own samples, largest weight difference 1.74e-11 of the output's largest weight
+test_futures (H7): 2378 checks, 0 failed
+PASS
+== build/host/test_fit build/data/h6_reflex.bin
+H8: 132 fits; standardisation, envelope and output range: 5280 values, 5280 identical bit for bit, largest difference 0; weights: 19536, 3 identical, largest difference 2.17e-11 of the output's largest weight; the same bits with 1 and 4 threads in 132
+test_fit (H8): 794 checks, 0 failed
+PASS
+== build/host/test_tick build/data
+H9: 8 runs, 54503 ticks (modes in the reference: AI 43179, reflex 8909, braking 964, AI for a hazard 339, controlled stop 1112); the same mode in 54503; commands identical bit for bit in 47733, largest difference 1.07e-14 (relative to max(1, |reference|)); 0 ticks differ
+H9 boundaries: the AI's first command at each tick from 100 to 399 (kill 3050013, a reflex of cycle 5), 404850 ticks; ticks exactly on a boundary: late 176, watchdog before the first command 149, after it 215, expiry 266; first commands after foresight's loop counted the AI late (decision 62): 243; foresight differs in 0 ticks, the AI alone in 0
+H9 hardening (decision 61): unusable commands rejected with the hold unchanged 29 of 29, usable ones at the range's ends adopted 6 of 6; a planted NaN curvature: 800 ticks, 0 differ
+H9 start-up (decision 62): an AI that never commands (kill 3050013, phase 0.0052 s): foresight's controlled stop from tick 156; 1500 ticks, 0 differ
+test_tick (H9): 57982 checks, 0 failed
+PASS
+== build/host/test_handover
+H11 stress: 10000000 publications in 1026.5 s (writer on processor 2, reader with a spinner on 4); reader: 1684240464 polls, 4042551 adopted (the last 10000000), 0 not yet, rejected 50303: header 0, odd 19, torn 50266, pubno 18, checksum 0, magic 0, size 0, nonfinite 0, time 0; torn adoptions 0
+H11: checksum 2496 cases; malformed 49 rejected and 10 adopted cases; failed/checks by part: checksum 0/6, f next slot 0/347, g header order 0/62, d release tick 0/21, e private copy 0/9, c malformed 0/454, b stopped mid-write 0/49, b stopped before publish 0/48, a stress 0/18
+test_handover (H11): 1014 checks, 0 failed
+PASS
+== build/host/test_feed
+test_feed: 119 checks, 0 failed
+PASS
+== build/host/test_observe tests/data/scenarios-equiv.txt
+test_observe: 330 checks, 0 failed
+PASS
+== tests/host/test_rec_stream.sh build/host
+== the host check of decision 37: fs_rec's stream from the truth, against fs_scene's ==
+  ok:   scene 1, source host: fs_rec's stream is fs_scene's byte for byte (1272 lines)
+  ok:   scene 1, source qnx: same_but_source: build/rec-stream.euXDAz/rec1-qnx.jsonl is build/rec-stream.euXDAz/scene1.jsonl byte for byte (1272 lines), apart from the four texts that say where it was recorded
+  ok:   scene 2, source host: fs_rec's stream is fs_scene's byte for byte (1680 lines)
+  ok:   scene 2, source qnx: same_but_source: build/rec-stream.euXDAz/rec2-qnx.jsonl is build/rec-stream.euXDAz/scene2.jsonl byte for byte (1680 lines), apart from the four texts that say where it was recorded
+  ok:   scene 3, source host: fs_rec's stream is fs_scene's byte for byte (1527 lines)
+  ok:   scene 3, source qnx: same_but_source: build/rec-stream.euXDAz/rec3-qnx.jsonl is build/rec-stream.euXDAz/scene3.jsonl byte for byte (1527 lines), apart from the four texts that say where it was recorded
+  ok:   scene 4, source host: fs_rec's stream is fs_scene's byte for byte (927 lines)
+  ok:   scene 4, source qnx: same_but_source: build/rec-stream.euXDAz/rec4-qnx.jsonl is build/rec-stream.euXDAz/scene4.jsonl byte for byte (927 lines), apart from the four texts that say where it was recorded
+  ok:   scene 5, source host: fs_rec's stream is fs_scene's byte for byte (1504 lines)
+  ok:   scene 5, source qnx: same_but_source: build/rec-stream.euXDAz/rec5-qnx.jsonl is build/rec-stream.euXDAz/scene5.jsonl byte for byte (1504 lines), apart from the four texts that say where it was recorded
+  ok:   the five scenes in one process, in fs_sim's order, give each scene's stream as it is alone, byte for byte
+  ok:   record_scenes_qnx.sh --split splits the five in one process into each scene's stream as it is alone
+  ok:   record_scenes_qnx.sh --split refuses a line before the first scene line (control): fs_rec's streams have lines before a scene line, or a scene line with no number
+  ok:   record_scenes_qnx.sh --split refuses a scene line with no number (control): fs_rec's streams have lines before a scene line, or a scene line with no number
+  ok:   record_scenes_qnx.sh --split refuses a scene twice (control): fs_rec's streams do not hold five scene lines
+  ok:   record_scenes_qnx.sh --split refuses scene 1 twice and scene 4 missing (control): fs_rec's streams do not hold scene 1 once
+  ok:   record_scenes_qnx.sh --split refuses four scenes (control): fs_rec's streams do not hold five scene lines
+  ok:   same_but_source.py refuses the host's stream as a QNX recording (control)
+  ok:   same_but_source.py refuses a QNX stream with a byte changed in line 5 (control)
+  ok:   same_but_source.py refuses a scene line with its source twice (control)
+test_rec_stream: PASS
+== tests/host/test_equiv_info.py
+  ok:   tests/data/reference-mode-ticks.txt: one line "cls seed t0 ... t5" per scenario of the set, each foresight's ticks in modes 0 to 5 as feasibility/results/v2-final.jsonl.gz records them (cmp.ticks), and nothing else
+  ok:   benign 3060003 foresight: the .gz's ticks in each mode (7043/0/0/0/0/0) are its h9 record's (7043/0/0/0/0/0): the same reference runs
+  ok:   child 3000013 foresight: the .gz's ticks in each mode (4010/0/0/0/0/0) are its h9 record's (4010/0/0/0/0/0): the same reference runs
+  ok:   child 3000161 foresight: the .gz's ticks in each mode (3497/1457/0/26/0/0) are its h9 record's (3497/1457/0/26/0/0): the same reference runs
+  ok:   kill 3050013 foresight: the .gz's ticks in each mode (2968/535/0/0/0/549) are its h9 record's (2968/535/0/0/0/549): the same reference runs
+  ok:   kill 3050031 foresight: the .gz's ticks in each mode (1759/1767/424/184/0/563) are its h9 record's (1759/1767/424/184/0/563): the same reference runs
+  ok:   object 3010001 foresight: the .gz's ticks in each mode (10345/1068/0/120/0/0) are its h9 record's (10345/1068/0/120/0/0): the same reference runs
+  ok:   object 3010036 foresight: the .gz's ticks in each mode (4300/3191/540/0/0/0) are its h9 record's (4300/3191/540/0/0/0): the same reference runs
+  ok:   ooc 3040000 foresight: the .gz's ticks in each mode (9257/891/0/9/0/0) are its h9 record's (9257/891/0/9/0/0): the same reference runs
+  ok:   fs_equiv --ticks build/data --mode-ticks tests/data/reference-mode-ticks.txt --info FILE ends with status 0
+  ok:   unavailable: --info /dev/full (the write fails): status 0, the run line byte for byte the same, a warning on stderr
+  ok:   unavailable: --info in a directory that does not exist: status 0, the run line byte for byte the same, a warning on stderr
+  ok:   unavailable: --ticks a directory without the records: status 0, the run line byte for byte the same, a warning on stderr, no information file
+  ok:   unavailable: --mode-ticks a file that does not exist: status 0, the run line byte for byte the same, a warning on stderr, no information file
+  ok:   fs_equiv made the 12 runs (4 scenarios x 3 vehicles), each a "run" line
+  ok:   the run lines with --ticks and --info are byte for byte those without
+  ok:   one information line per run line, in the same order, for the same run
+  ok:   child 3000013 normal: not recorded tick by tick by the reference: record=none and nothing more
+  ok:   child 3000013 brake-ttc-hand: names its record, h4_child_3000013.bin
+  ok:   child 3000013 brake-ttc-hand: the information in its format
+  ok:   child 3000013 brake-ttc-hand: ticks: the C run's (4010, from its t_end) and the record's (4010)
+  ok:   child 3000013 brake-ttc-hand: the reference's commands' FNV-1a, cda626851dbae7a7, computed here from the record
+  ok:   child 3000013 brake-ttc-hand: no command differs by more than 1e-6: the largest difference is 1e-6 or less
+  ok:   child 3000013 brake-ttc-hand: no mode sequence for a vehicle other than foresight (modes=n/a, no reflexes=)
+  ok:   child 3000013 foresight: names its record, h9_child_3000013.bin
+  ok:   child 3000013 foresight: the information in its format
+  ok:   child 3000013 foresight: ticks: the C run's (4010, from its t_end) and the record's (4010)
+  ok:   child 3000013 foresight: the reference's commands' FNV-1a, 29c8025ef49f6656, computed here from the record
+  ok:   child 3000013 foresight: no command differs by more than 1e-6: the largest difference is 1e-6 or less
+  ok:   child 3000013 foresight: reflexes adopted: the C run's (39, its run line) and the reference's (39, h9_events.txt)
+  ok:   child 3000013 foresight: modes identical: the reference's ticks in each mode (4010/0/0/0/0, counted here) are the run line's modes=
+  ok:   kill 3050010 normal: not recorded tick by tick by the reference: record=none and nothing more
+  ok:   kill 3050010 brake-ttc-hand: not recorded tick by tick by the reference: record=none and nothing more
+  ok:   kill 3050010 foresight: no per-tick record (record=none); the ticks in modes 0 to 5, the C run's (its run line) and the reference's (the .gz), and modes=differ(counts)
+  ok:   kill 3050031 normal: not recorded tick by tick by the reference: record=none and nothing more
+  ok:   kill 3050031 brake-ttc-hand: not recorded tick by tick by the reference: record=none and nothing more
+  ok:   kill 3050031 foresight: names its record, h9_kill_3050031.bin
+  ok:   kill 3050031 foresight: the information in its format
+  ok:   kill 3050031 foresight: ticks: the C run's (4697, from its t_end) and the record's (4697)
+  ok:   kill 3050031 foresight: the reference's commands' FNV-1a, 71555dfcd2b87c92, computed here from the record
+  ok:   kill 3050031 foresight: no command differs by more than 1e-6: the largest difference is 1e-6 or less
+  ok:   kill 3050031 foresight: reflexes adopted: the C run's (34, its run line) and the reference's (34, h9_events.txt)
+  ok:   kill 3050031 foresight: modes identical: the reference's ticks in each mode (1759/1767/424/184/563, counted here) are the run line's modes=
+  ok:   gust 3030000 normal: names its record, h4_gust_3030000.bin
+  ok:   gust 3030000 normal: the information in its format
+  ok:   gust 3030000 normal: ticks: the C run's (3817, from its t_end) and the record's (3817)
+  ok:   gust 3030000 normal: the reference's commands' FNV-1a, 0811ed5bba8657fd, computed here from the record
+  ok:   gust 3030000 normal: no command differs by more than 1e-6: the largest difference is 1e-6 or less
+  ok:   gust 3030000 normal: no mode sequence for a vehicle other than foresight (modes=n/a, no reflexes=)
+  ok:   gust 3030000 brake-ttc-hand: not recorded tick by tick by the reference: record=none and nothing more
+  ok:   gust 3030000 foresight: no per-tick record (record=none); the ticks in modes 0 to 5, the C run's (its run line) and the reference's (the .gz), and modes=unknown(equal_counts)
+  ok:   kill 3050010 foresight: modes=differ(counts) (the .gz's ticks by mode differ from the C run's)
+  ok:   gust 3030000 foresight: modes=unknown(equal_counts) (the .gz's ticks by mode equal the C run's)
+  ok:   gust 3030000 normal: the true records gave its information
+  ok:   child 3000013 brake-ttc-hand: the true records gave its information
+  ok:   child 3000013 foresight: the true records gave its information
+  ok:   a recorded h4 run with every difference below 0.5e-6, for the change by 0.4e-6
+  ok:   the tick of the changes by 0.4e-6 is a tick of the run
+  ok:   planted: fs_equiv ends with status 0
+  ok:   planted: the run lines are byte for byte those without --ticks (the records decide nothing)
+  ok:   planted: gust 3030000 normal: the information in its format
+  ok:   planted: gust 3030000 normal: the commands first differ by more than 1e-6 at tick 1000 (acceleration + 3e-6)
+  ok:   planted: gust 3030000 normal: the largest difference is at least 3e-6 less the true largest (3e-06)
+  ok:   planted: gust 3030000 normal: the reference's commands' FNV-1a changed with them
+  ok:   planted: child 3000013 brake-ttc-hand: the information in its format
+  ok:   planted: child 3000013 brake-ttc-hand: the commands first differ by more than 1e-6 at tick 2000 (NaN in the steering)
+  ok:   planted: child 3000013 brake-ttc-hand: the largest difference is nan
+  ok:   planted: child 3000013 brake-ttc-hand: the reference's commands' FNV-1a changed with them
+  ok:   planted: gust 3030000 normal: the changes by 0.4e-6 (steering and acceleration, the tick before) are not differences by more than 1e-6: the first is still tick 1000
+  ok:   planted: child 3000013 foresight: the information in its format
+  ok:   planted: child 3000013 foresight: the commands first differ by more than 1e-6 at tick 3000 (steering + 3e-6)
+  ok:   planted: child 3000013 foresight: the modes first differ at tick 1500, the C run's mode (the true record's, 0) and 4
+  ok:   planted: child 3000013 foresight: the reflexes unchanged
+  ok:   planted: child 3000013 normal: still record=none
+  ok:   planted: gust 3030000 brake-ttc-hand: still record=none
+  ok:   planted: kill 3050031 foresight, its record copied unchanged: the same information as with the true records
+  ok:   planted: gust 3030000 foresight, listed in h9_runs.txt without its file: record=h9_gust_3030000.bin unread=missing, nothing compared
+  ok:   planted: kill 3050010 foresight, not recorded: the same information as with the true records
+  ok:   ends: fs_equiv ends with status 0
+  ok:   ends: the run lines are byte for byte those without --ticks
+  ok:   ends: gust 3030000 normal, its record 50 ticks longer: ticks=3817/3867 cmd_first_diff=3817(end), the largest difference and the C run's FNV-1a as on the true record, the record's FNV-1a over its 3867 commands, modes=n/a
+  ok:   ends: kill 3050031 foresight, its h9 record 100 ticks shorter: ticks=4697/4597 cmd_first_diff=4597(end) modes=differ@4597(end), the record's FNV-1a over its 4597 commands, the reflexes as on the true record
+  ok:   ends: child 3000013 foresight, row 5 of its record holds tick 6: record=h9_child_3000013.bin unread=tick, nothing compared
+  ok:   ends: kill 3050010 brake-ttc-hand, its record 8 bytes longer than its listing says: record=h4_kill_3050010.bin unread=size
+test_equiv_info: 84 passed, 0 failed
+PASS
+== tests/host/test_m4_floor.py
+test_m4_floor: decision 35's floor in tools/m4_report.py
+  ok:   passed everywhere: the report runs
+  ok:   passed everywhere: 5.5 us is printed
+  ok:   passed everywhere: 3.0 us is printed
+  ok:   passed everywhere: 2.0 us is printed
+  ok:   passed everywhere: 7.0 us is printed
+  ok:   passed everywhere: nothing is given as "below 10 us"
+  ok:   passed everywhere: the report does not say the check failed
+  ok:   clock_getres coarser than 100 ns in one loop's file: the report runs (status 0, statistics printed)
+  ok:   clock_getres coarser than 100 ns in one loop's file: no time below 10 us is printed
+  ok:   clock_getres coarser than 100 ns in one loop's file: those statistics say "below 10 us" (M1, M2 and fs_sim's)
+  ok:   clock_getres coarser than 100 ns in one loop's file: a time of 10 us or more (250.0 us) is still printed
+  ok:   clock_getres coarser than 100 ns in one loop's file: a time of 10 us or more (15.0 us) is still printed
+  ok:   clock_getres coarser than 100 ns in one loop's file: a time of 10 us or more (25.0 us) is still printed
+  ok:   clock_getres coarser than 100 ns in one loop's file: the report says the check failed
+  ok:   smallest step coarser than 100 ns in fs_sim's file: the report runs (status 0, statistics printed)
+  ok:   smallest step coarser than 100 ns in fs_sim's file: no time below 10 us is printed
+  ok:   smallest step coarser than 100 ns in fs_sim's file: those statistics say "below 10 us" (M1, M2 and fs_sim's)
+  ok:   smallest step coarser than 100 ns in fs_sim's file: a time of 10 us or more (250.0 us) is still printed
+  ok:   smallest step coarser than 100 ns in fs_sim's file: a time of 10 us or more (15.0 us) is still printed
+  ok:   smallest step coarser than 100 ns in fs_sim's file: a time of 10 us or more (25.0 us) is still printed
+  ok:   smallest step coarser than 100 ns in fs_sim's file: the report says the check failed
+  ok:   no step seen (0 ns) in one loop's file: the report runs (status 0, statistics printed)
+  ok:   no step seen (0 ns) in one loop's file: no time below 10 us is printed
+  ok:   no step seen (0 ns) in one loop's file: those statistics say "below 10 us" (M1, M2 and fs_sim's)
+  ok:   no step seen (0 ns) in one loop's file: a time of 10 us or more (250.0 us) is still printed
+  ok:   no step seen (0 ns) in one loop's file: a time of 10 us or more (15.0 us) is still printed
+  ok:   no step seen (0 ns) in one loop's file: a time of 10 us or more (25.0 us) is still printed
+  ok:   no step seen (0 ns) in one loop's file: the report says the check failed
+  ok:   the program said it failed: the report runs (status 0, statistics printed)
+  ok:   the program said it failed: no time below 10 us is printed
+  ok:   the program said it failed: those statistics say "below 10 us" (M1, M2 and fs_sim's)
+  ok:   the program said it failed: a time of 10 us or more (250.0 us) is still printed
+  ok:   the program said it failed: a time of 10 us or more (15.0 us) is still printed
+  ok:   the program said it failed: a time of 10 us or more (25.0 us) is still printed
+  ok:   the program said it failed: the report says the check failed
+  ok:   a loop's file with no result: the report runs (status 0, statistics printed)
+  ok:   a loop's file with no result: no time below 10 us is printed
+  ok:   a loop's file with no result: those statistics say "below 10 us" (M1, M2 and fs_sim's)
+  ok:   a loop's file with no result: a time of 10 us or more (250.0 us) is still printed
+  ok:   a loop's file with no result: a time of 10 us or more (15.0 us) is still printed
+  ok:   a loop's file with no result: a time of 10 us or more (25.0 us) is still printed
+  ok:   a loop's file with no result: the report says the check failed
+  ok:   fs_sim's file with no result: the report runs (status 0, statistics printed)
+  ok:   fs_sim's file with no result: no time below 10 us is printed
+  ok:   fs_sim's file with no result: those statistics say "below 10 us" (M1, M2 and fs_sim's)
+  ok:   fs_sim's file with no result: a time of 10 us or more (250.0 us) is still printed
+  ok:   fs_sim's file with no result: a time of 10 us or more (15.0 us) is still printed
+  ok:   fs_sim's file with no result: a time of 10 us or more (25.0 us) is still printed
+  ok:   fs_sim's file with no result: the report says the check failed
+  ok:   100 ns (the bound) passes the check
+  ok:   check failed: an M1 median of exactly 10 us is printed
+  ok:   check failed: an M1 median of 9.999 us is "below 10 us"
+test_m4_floor: 52 passed, 0 failed
+== build/host/test_scene_c9
+test_scene_c9: k / 16 and k / 1000 for k to 160000: 0 and 0 texts not the C library's "%.3f"
+test_scene_c9: 17 checks, 0 failed
+PASS
+== tests/host/test_stream_formats.sh
+  ok:   no fixed-decimal printf conversion in the stream's texts (scene.c, scene.h, scene_text.h, src/rec)
+test_stream_formats: PASS
+== tests/host/test_equiv_allrows.sh
+equiv_allrows comparison (decision 60): 14 passed, 0 failed
+== tests/host/test_heldout.sh
+test_heldout: 48 passed, 0 failed
+== tests/host/test_ho_tsan.sh build/host/tsan/test_ho_tsan
+test_ho_tsan: one writer thread (step mode): 20000 publications; the reader adopted 19995 (19995 whole, 0 not whole), rejected 2, 0 not yet released, 71555216 polls with nothing new
+test_ho_tsan: begin on the main thread, fill and end on a fit thread (real-time mode): 20000 publications; the reader adopted 19999 (19999 whole, 0 not whole), rejected 0, 0 not yet released, 71687068 polls with nothing new
+test_ho_tsan: every adopted reflex whole, in both arrangements
+test_ho_tsan: ThreadSanitizer reported no data race; PASS
+host tests: all passed
+== make host-test status 0

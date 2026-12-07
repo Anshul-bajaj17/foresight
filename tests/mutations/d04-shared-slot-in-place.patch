@@ -1,0 +1,11 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -239,6 +239,7 @@
+     r->seen = hw;
+     r->adopted++;
+     if (k == b->release_tick) r->at_release++;
+-    if (out) *out = &c->body.rx;
++    /* DEFECT: the shared slot, in place, not the private copy */
++    if (out) *out = &((const struct fs_ho_body *)(const void *)s->body)->rx;
+     return FS_HO_ADOPTED;
+ }

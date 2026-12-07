@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -140,7 +140,7 @@
+     }
+     const struct fs_reflex *R = F->R;
+     int mode;
+-    if (!R || t > R->t_obs + FS_T_VALID) {
++    if (!R || t >= R->t_obs + FS_T_VALID) { /* DEFECT: >= for >, one tick early */
+         memset(F->devcnt, 0, sizeof F->devcnt);
+         memset(F->abovecnt, 0, sizeof F->abovecnt);
+         no_hazard(F, t);

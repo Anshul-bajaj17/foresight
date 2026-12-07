@@ -1,0 +1,32 @@
+--- a/src/ai/fs_ai.c
++++ b/src/ai/fs_ai.c
+@@ -58,6 +58,8 @@
+  *   fs_ai -v K [-t THREADS]          (K: the vehicle, 0 to 3; THREADS: foresight's workers, default 4)
+  */
+ #include <errno.h>
++#include <fcntl.h>      /* DEFECT: shm_open */
++#include <sys/mman.h>   /* DEFECT: shm_open */
+ #include <pthread.h>
+ #include <sched.h>
+ #include <stdio.h>
+@@ -612,6 +614,20 @@
+     if (pthread_setschedparam(pthread_self(), SCHED_RR, &sp) != 0) return die("priority");
+     /* not root from here on (PLAN.md 5.1; privilege.h) */
+     if (fs_not_root(FS_WHO_AI) != 0) return 1;
++    /* DEFECT: vehicle 0's first restarted AI ends at once, before it reaches its object */
++    if (v == 0) {
++        int d41_fd = shm_open("/fs-v0-ai", O_RDONLY, 0);
++        if (d41_fd == -1) {
++            shm_unlink("/fs-d41");
++        } else {
++            close(d41_fd);
++            d41_fd = shm_open("/fs-d41", O_RDWR | O_CREAT | O_EXCL, 0600);
++            if (d41_fd != -1) {
++                fprintf(stderr, "fs_ai 0: ends before it reaches its object (D41)\n");
++                return 1;
++            }
++        }
++    }
+     fore = v == 3;
+     /* foresight's memory, allocated once; its worker threads are meant to take the AI's priority (decision 13; S9 checks it) */
+     if (fore && !(F = fs_foresee_new(threads))) return die("fs_foresee_new");

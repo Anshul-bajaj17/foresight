@@ -1,0 +1,12 @@
+--- a/src/loop/hold.h
++++ b/src/loop/hold.h
+@@ -64,8 +64,7 @@
+    62), when 150 ms have passed since its first cycle, 50 ms after its first command was due */
+ static inline int fs_hold_late(const struct fs_hold *h, double t)
+ {
+-    double since = h->cmd_obs_t >= 0.0 ? h->last_out_t : h->t_start;
+-    return t - since > FS_P + 0.05;
++    return h->cmd_obs_t >= 0.0 && t - h->last_out_t > FS_P + 0.05; /* DEFECT: the reference's rule */
+ }
+ 
+ /* Normal2.road: the curvature and friction of the held command's observation */

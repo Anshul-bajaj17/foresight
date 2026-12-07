@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -217,7 +217,7 @@
+         fs_rx_eval(R, z, d);
+         /* the reflex steers, and brakes harder than the AI's command only for a hazard in the path */
+         double a = inpath ? py_min(uh[1] + d[1], uh[1]) : uh[1];
+-        u[0] = np_clip(uh[0] + d[0], -0.5, 0.5);
++        u[0] = np_clip(uh[0] + d[1], -0.5, 0.5); /* DEFECT: steering from the acceleration output */
+         u[1] = np_clip(a, -10.0, 2.0);
+         return FS_MODE_REFLEX;
+     }

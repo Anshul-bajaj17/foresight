@@ -1,0 +1,33 @@
+__pycache__/
+*.pyc
+.venv/
+feasibility/runs/*-data.npz
+feasibility/runs/*-wip*
+
+# Build output. Transcripts under reports/ are kept on purpose: they are evidence.
+# A run that is not for the record is made with FS_REPORT_TAG=wip (or a tag ending in -wip).
+reports/*-wip.*
+reports/scenes/*-wip.*
+build/
+*.o
+*.a
+# The reference data's release asset (README, "Quick start", step 1), if it is saved in the repository's root instead of under
+# build/: otherwise every record would say the tree has changes (the independent review's F9)
+/foresight-build-data.tar.xz
+
+# VM images and mkqnximage output (the VM is ~/qnx-vm-foresight, outside the repository).
+# QNX binaries are not redistributed.
+*.img
+*.qcow2
+*.vmdk
+*.iso
+*.ifs
+ifs.bin
+disk-qemu*
+qemu.pid
+qemu.out
+
+# Core dumps and editor leftovers.
+*.core
+*.swp
+*~

@@ -1,0 +1,11 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -208,7 +208,7 @@
+     const uint64_t hw = atomic_load_explicit(&h->header, memory_order_acquire);
+     if (hw == 0 || hw == r->seen) return FS_HO_NONE;
+     const unsigned idx = (unsigned)(hw & 3u);
+-    if (idx >= FS_HO_SLOTS) return reject(r, hw, FS_HO_R_HEADER);
++    /* DEFECT: the header's slot index is not checked */
+     const struct fs_ho_slot *s = &h->slot[idx];
+     const uint64_t q0 = atomic_load_explicit(&s->seq, memory_order_acquire);
+     if (q0 & 1u) return reject(r, hw, FS_HO_R_ODD);

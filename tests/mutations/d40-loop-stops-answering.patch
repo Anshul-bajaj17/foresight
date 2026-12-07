@@ -1,0 +1,24 @@
+--- a/src/loop/fs_loop.c
++++ b/src/loop/fs_loop.c
+@@ -43,6 +43,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <time.h>   /* DEFECT: the time the loop stops answering */
+ #include <sys/mman.h>
+ #include <unistd.h>
+ 
+@@ -518,6 +519,13 @@
+             return 1;
+         }
+         tick(k, &f, 0);
++        /* DEFECT: from tick 100 of the second run on, vehicle 0's loop does its tick but never says it is done */
++        if (v == 0 && run_no == 2 && k >= 100) {
++            if (k == 100)
++                fprintf(stderr, "fs_loop 0: stops answering after tick %d of run %d, at %lld s (time())\n", k,
++                        run_no, (long long)time(NULL));
++            continue;
++        }
+         if (fs_pulse(sim, FS_PRIO_SIM_STEP, FS_PULSE_DONE, v) == -1) return die("pulse");
+     }
+ }

@@ -1,0 +1,226 @@
+Foresight on RESULTS-3's 4,500 held-out seeds, default and all-rows builds (PLAN.md decision 66): host runs of our C build, not QEMU, 2026-12-02
+commit: a2211c0
+== make heldout
+./scripts/heldout.sh
+Foresight on RESULTS-3's 4,500 held-out seeds, in the default build and in the test build -DFS_TEST_ALL_ROWS (PLAN.md decision 66): host runs of our C build, not QEMU
+== the parts: build/heldout (tools/export_scenarios.py heldout, NumPy 2.5.5)
+parts: 4500 scenarios in 20 parts (child 1000, object 1000, benign 1000, kill 600, ooc 400, slip 300, gust 200), at most 225 in a part (fs_equiv holds 400)
+the 301 scenarios of tests/data/scenarios-equiv.txt: identical in 301 of 301; their reference lines: 1204 of 1204
+PARTS PASS
+scenarios: sha256 64eb79ac4f697def59485ee53208f169887e89320cf29d31fe61185e75860cf7 (the parts in order); reference: sha256 4388440b130ffc47f51f0ebd18be03cedda2d6c12c09643308b6539496f1e389
+build/host/fs_equiv: sha256 cb78b65eb78aaeda917f0bd9b3385ab80d41b5e2677a32325e1e7330094ea649; build/host/allrows/fs_equiv: sha256 51d0151a564c8be1740b7aa8e9885bc666b699dbe81c672917e09abc2511990e
+== both builds, foresight only, 20 parts each, 20 at a time
+lines: build/heldout/default.txt, sha256 90d58129c21e01e7933414c3b33cc70fa5a742d1de9a5cf3a5411a4f506be7e3; build/heldout/allrows.txt, sha256 a41289975ed6133bbd5b7cbf0d3379ad6ceefa93efde004b519e6ad13b4c100c
+== the comparison
+default build against RESULTS-3's recorded outcome (E2's definition of the same outcome):
+  child: 1000 of 1000 the same
+  object: 1000 of 1000 the same
+  benign: 1000 of 1000 the same
+  kill: 598 of 600 the same
+  ooc: 400 of 400 the same
+  slip: 300 of 300 the same
+  gust: 200 of 200 the same
+  all: 4498 of 4500 the same
+  not the same as RESULTS-3: kill 3050186: run kill 3050186 foresight DIFF end=object/object t_end=3.354000/3.360000 impact=7.1959/7.9620 hard=200/200 b3=1649/1349 trig=none/none v_end=7.195876/7.962031 digest=58519d20f277f7fa [tick] [impact] modes=2005/0/0/0/1349 reflexes=19/19
+  not the same as RESULTS-3: kill 3050326: run kill 3050326 foresight DIFF end=object/object t_end=4.849000/4.609000 impact=4.4041/5.4653 hard=610/300 b3=950/749 trig=none/none v_end=4.404079/5.465286 digest=b4973a3920aede60 [tick] [impact] modes=2070/1820/0/9/950 reflexes=38/38
+test build (-DFS_TEST_ALL_ROWS) against the default build: seeds whose verdict, field or digest differs
+  class     seeds  failure  hard-5  brake-3  any field  digest
+  child      1000        0       0        0          4      12
+  object     1000        0      15        0         78     166
+  benign     1000        0       0        0          0       0
+  kill        600        0       0        0          0       0
+  ooc         400        0       0        0          2       2
+  slip        300        0       0        0          0       0
+  gust        200        0       0        0          0       0
+  all        4500        0      15        0         84     180
+  (failure: a collision, a spin or leaving the road, or not; hard-5 and brake-3: braking at or below -5 and at or below -3 m/s^2 for 20 ms or more, or not, which in class benign is RESULTS-3's phantom braking; any field: end, end time, impact speed, the longest runs of braking at -5 and -3 m/s^2, a rule's first trigger or the final speed; digest: every tick's command and the final state)
+seeds with a verdict changed (failure, any class; phantom braking, class benign): 0
+every seed with a field or the digest changed (180; the default build's value, then the test build's):
+  changed: child 3000164: hard=1254->1354 (and the digest)
+  changed: child 3000183: v_end=0.396224->0.396178 (and the digest)
+  changed: child 3000225: v_end=0.549757->0.559662 (and the digest)
+  changed: child 3000286: digest only
+  changed: child 3000397: digest only
+  changed: child 3000489: digest only
+  changed: child 3000494: digest only
+  changed: child 3000522: digest only
+  changed: child 3000621: digest only
+  changed: child 3000809: b3=1121->1317 (and the digest)
+  changed: child 3000874: digest only
+  changed: child 3000903: digest only
+  changed: object 3010004: digest only
+  changed: object 3010015: v_end=0.169986->0.175041 (and the digest)
+  changed: object 3010029: digest only
+  changed: object 3010033: digest only
+  changed: object 3010036: hard=331->2 (and the digest)
+  changed: object 3010046: hard=884->854 (and the digest)
+  changed: object 3010053: hard=400->561, b3=2309->2283 (and the digest)
+  changed: object 3010064: digest only
+  changed: object 3010070: digest only
+  changed: object 3010073: b3=1986->1688 (and the digest)
+  changed: object 3010077: digest only
+  changed: object 3010078: digest only
+  changed: object 3010091: digest only
+  changed: object 3010110: digest only
+  changed: object 3010121: hard=239->1 (and the digest)
+  changed: object 3010134: hard=432->0, b3=432->400 (and the digest)
+  changed: object 3010136: digest only
+  changed: object 3010153: digest only
+  changed: object 3010159: digest only
+  changed: object 3010169: b3=1592->1584 (and the digest)
+  changed: object 3010177: hard=496->477, b3=3009->3000 (and the digest)
+  changed: object 3010184: v_end=0.565003->0.564920 (and the digest)
+  changed: object 3010185: hard=276->0 (and the digest)
+  changed: object 3010188: v_end=0.021661->0.007471 (and the digest)
+  changed: object 3010190: digest only
+  changed: object 3010191: hard=800->805 (and the digest)
+  changed: object 3010200: hard=170->60 (and the digest)
+  changed: object 3010203: v_end=0.190173->0.190611 (and the digest)
+  changed: object 3010206: digest only
+  changed: object 3010209: digest only
+  changed: object 3010215: v_end=0.046648->0.035651 (and the digest)
+  changed: object 3010217: digest only
+  changed: object 3010227: b3=2300->2400 (and the digest)
+  changed: object 3010232: digest only
+  changed: object 3010233: digest only
+  changed: object 3010234: v_end=0.245927->0.239483 (and the digest)
+  changed: object 3010238: digest only
+  changed: object 3010244: b3=1907->1912 (and the digest)
+  changed: object 3010245: digest only
+  changed: object 3010255: hard=209->101 (and the digest)
+  changed: object 3010256: hard=166->100 (and the digest)
+  changed: object 3010259: hard=207->201 (and the digest)
+  changed: object 3010269: digest only
+  changed: object 3010273: hard=258->0 (and the digest)
+  changed: object 3010276: v_end=0.175097->0.176435 (and the digest)
+  changed: object 3010277: digest only
+  changed: object 3010283: digest only
+  changed: object 3010303: digest only
+  changed: object 3010306: v_end=0.172962->0.172818 (and the digest)
+  changed: object 3010308: digest only
+  changed: object 3010311: b3=2090->3949 (and the digest)
+  changed: object 3010317: hard=244->211 (and the digest)
+  changed: object 3010325: digest only
+  changed: object 3010343: hard=198->43 (and the digest)
+  changed: object 3010354: hard=307->0 (and the digest)
+  changed: object 3010370: digest only
+  changed: object 3010373: v_end=0.241116->0.240876 (and the digest)
+  changed: object 3010382: digest only
+  changed: object 3010396: digest only
+  changed: object 3010400: b3=1809->1800 (and the digest)
+  changed: object 3010404: digest only
+  changed: object 3010407: digest only
+  changed: object 3010418: v_end=0.180051->0.180243 (and the digest)
+  changed: object 3010420: digest only
+  changed: object 3010427: hard=338->200 (and the digest)
+  changed: object 3010429: b3=3493->3200 (and the digest)
+  changed: object 3010432: hard=622->617 (and the digest)
+  changed: object 3010433: digest only
+  changed: object 3010457: digest only
+  changed: object 3010476: digest only
+  changed: object 3010490: digest only
+  changed: object 3010497: digest only
+  changed: object 3010505: hard=207->100 (and the digest)
+  changed: object 3010506: digest only
+  changed: object 3010512: b3=3372->3878 (and the digest)
+  changed: object 3010513: digest only
+  changed: object 3010516: digest only
+  changed: object 3010517: digest only
+  changed: object 3010520: digest only
+  changed: object 3010521: digest only
+  changed: object 3010537: digest only
+  changed: object 3010539: digest only
+  changed: object 3010550: digest only
+  changed: object 3010557: digest only
+  changed: object 3010558: b3=2229->2220 (and the digest)
+  changed: object 3010563: digest only
+  changed: object 3010573: digest only
+  changed: object 3010581: hard=525->14 (and the digest)
+  changed: object 3010586: hard=107->100 (and the digest)
+  changed: object 3010587: hard=107->3 (and the digest)
+  changed: object 3010598: digest only
+  changed: object 3010600: digest only
+  changed: object 3010606: b3=3100->3106 (and the digest)
+  changed: object 3010607: hard=176->0 (and the digest)
+  changed: object 3010612: digest only
+  changed: object 3010617: hard=1809->2518 (and the digest)
+  changed: object 3010620: digest only
+  changed: object 3010622: hard=137->0 (and the digest)
+  changed: object 3010630: digest only
+  changed: object 3010649: digest only
+  changed: object 3010657: hard=508->307 (and the digest)
+  changed: object 3010660: hard=700->900 (and the digest)
+  changed: object 3010662: digest only
+  changed: object 3010663: digest only
+  changed: object 3010664: hard=9->0 (and the digest)
+  changed: object 3010679: digest only
+  changed: object 3010680: digest only
+  changed: object 3010686: b3=2609->2900 (and the digest)
+  changed: object 3010690: v_end=0.189484->0.189521 (and the digest)
+  changed: object 3010704: digest only
+  changed: object 3010707: digest only
+  changed: object 3010710: digest only
+  changed: object 3010725: digest only
+  changed: object 3010737: digest only
+  changed: object 3010745: digest only
+  changed: object 3010747: b3=2300->2693 (and the digest)
+  changed: object 3010749: hard=207->100 (and the digest)
+  changed: object 3010750: hard=87->0 (and the digest)
+  changed: object 3010751: hard=202->100 (and the digest)
+  changed: object 3010755: digest only
+  changed: object 3010764: digest only
+  changed: object 3010765: digest only
+  changed: object 3010785: hard=207->101 (and the digest)
+  changed: object 3010791: hard=977->877 (and the digest)
+  changed: object 3010794: digest only
+  changed: object 3010811: v_end=0.213794->0.214798 (and the digest)
+  changed: object 3010816: b3=1816->2232 (and the digest)
+  changed: object 3010822: v_end=0.195489->0.195676 (and the digest)
+  changed: object 3010831: digest only
+  changed: object 3010832: b3=2108->2408 (and the digest)
+  changed: object 3010836: digest only
+  changed: object 3010845: digest only
+  changed: object 3010850: v_end=0.160999->0.170231 (and the digest)
+  changed: object 3010854: digest only
+  changed: object 3010862: digest only
+  changed: object 3010866: v_end=0.235067->0.234479 (and the digest)
+  changed: object 3010869: b3=1817->1808 (and the digest)
+  changed: object 3010881: digest only
+  changed: object 3010884: digest only
+  changed: object 3010891: hard=60->10, b3=408->200 (and the digest)
+  changed: object 3010893: digest only
+  changed: object 3010896: digest only
+  changed: object 3010899: digest only
+  changed: object 3010900: digest only
+  changed: object 3010902: hard=98->1 (and the digest)
+  changed: object 3010904: digest only
+  changed: object 3010908: digest only
+  changed: object 3010913: hard=988->488 (and the digest)
+  changed: object 3010915: hard=210->26 (and the digest)
+  changed: object 3010916: v_end=0.532576->0.532104 (and the digest)
+  changed: object 3010917: v_end=0.184047->0.184015 (and the digest)
+  changed: object 3010926: digest only
+  changed: object 3010933: digest only
+  changed: object 3010934: digest only
+  changed: object 3010938: hard=153->36 (and the digest)
+  changed: object 3010940: hard=116->100 (and the digest)
+  changed: object 3010941: hard=286->22 (and the digest)
+  changed: object 3010943: b3=2270->2123 (and the digest)
+  changed: object 3010947: digest only
+  changed: object 3010950: digest only
+  changed: object 3010955: v_end=0.259087->0.260194 (and the digest)
+  changed: object 3010959: hard=74->1 (and the digest)
+  changed: object 3010964: v_end=0.280030->0.280024 (and the digest)
+  changed: object 3010977: hard=260->1 (and the digest)
+  changed: object 3010980: digest only
+  changed: object 3010994: b3=909->900 (and the digest)
+  changed: ooc 3040009: v_end=0.954581->0.956246 (and the digest)
+  changed: ooc 3040257: v_end=1.112599->1.112761 (and the digest)
+kill: digest identical in 600 of 600 (both builds compute every row there)
+test build: foresight runs whose reflexes all had 120 rows: 4500 of 4500
+test build: 4498 of 4500 foresight runs with RESULTS-3's recorded outcome (reported, decides nothing)
+HELDOUT DEFAULT FAIL: 4498 of 4500 foresight runs with RESULTS-3's recorded outcome
+HELDOUT ALLROWS: 0 verdicts changed (failure 0; phantom braking in class benign: at -5 m/s^2 0, at -3 m/s^2 0)
+HELDOUT CHECK PASS
+make: *** [Makefile:257: heldout] Error 1
+== make heldout status 2

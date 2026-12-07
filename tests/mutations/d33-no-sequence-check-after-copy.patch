@@ -1,0 +1,11 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -219,7 +219,7 @@
+     c->check = atomic_load_explicit(&s->check, memory_order_relaxed);
+     fs_words_load(&c->body, s->body, sizeof c->body);
+     atomic_thread_fence(memory_order_acquire);
+-    if (atomic_load_explicit(&s->seq, memory_order_relaxed) != q0) return reject(r, hw, FS_HO_R_TORN);
++    /* DEFECT: the sequence word is not read again after the copy */
+     c->seq = q0;
+ 
+     /* the checks, on the copy only */

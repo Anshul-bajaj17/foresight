@@ -1,0 +1,11 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -232,7 +232,7 @@
+     if (!(b->rx.t_obs < fs_tick_time(b->release_tick)) || (r->has && !(b->rx.t_obs > r->copy[r->cur].body.rx.t_obs)))
+         return reject(r, hw, FS_HO_R_TIME);
+     /* not yet released: nothing is marked, and the loop tries again at its next tick */
+-    if (k < b->release_tick) return FS_HO_NOT_YET;
++    /* DEFECT: adopted at any tick, before its release tick too */
+ 
+     r->cur = next;
+     r->has = 1;

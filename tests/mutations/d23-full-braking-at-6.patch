@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -230,7 +230,7 @@
+         goto hold_cmd;
+     }
+     u[0] = uh[0];
+-    u[1] = -10.0;
++    u[1] = -6.0; /* DEFECT: -6 m/s^2, not full braking */
+     return FS_MODE_BRAKE;
+ hold_cmd:
+     u[0] = uh[0];

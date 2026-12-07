@@ -1,0 +1,26 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "visited": 164350,
+   "total": 244350
+  },
+  {
+   "round": 2,
+   "visited": 171012,
+   "total": 415362
+  }
+ ],
+ "n0": 80000,
+ "hidden": "96,96",
+ "epochs": 40,
+ "seconds": 684,
+ "heldout_mae_delta": 0.01961573409651755,
+ "heldout_mae_a": 0.9320161364863957,
+ "heldout_p95_delta": 0.06182944689650421,
+ "heldout_p95_a": 3.701252186860428,
+ "macs": [
+  11136,
+  33216
+ ]
+}

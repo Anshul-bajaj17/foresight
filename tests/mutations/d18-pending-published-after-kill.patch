@@ -1,0 +1,37 @@
+--- a/src/ai/fs_ai.c
++++ b/src/ai/fs_ai.c
+@@ -654,6 +654,12 @@
+         run_no = atomic_load_explicit(&me->run, memory_order_acquire);
+         pubno = atomic_load_explicit(&me->pubno, memory_order_acquire);
+         rx_pubno = fs_ho_last_pubno(&me->ho);
++        /* DEFECT: what the killed AI had computed and not yet published is published now */
++        for (int i = 0; i < me->nkept && i < 4; i++) {
++            fs_words_store(me->pub, &me->kept[i], sizeof me->kept[i]);
++            atomic_store_explicit(&me->pubno, ++pubno, memory_order_release);
++        }
++        me->nkept = 0;
+         /* the grid as the reference accumulates it; the cycles before the restart time are not run */
+         next_cycle = run->phase;
+         while (next_cycle < run->t_restart) next_cycle += FS_P;
+@@ -765,6 +771,9 @@
+             }
+             if (cycle(&m, &in) != 0) return 1;
+         }
++        /* DEFECT: the outputs not yet published are kept in the object */
++        memcpy(me->kept, pend, sizeof pend[0] * (size_t)npend);
++        me->nkept = npend;
+         atomic_store_explicit(&me->done_tick, k, memory_order_release);
+     }
+ }
+--- a/src/common/shm.h
++++ b/src/common/shm.h
+@@ -318,6 +318,9 @@
+     int32_t rt_restart_late, rt_restart_tick;
+     uint64_t rx_first;                 /* foresight: the number its first reflex of the run gets (set at START) */
+     struct fs_ho ho;                   /* foresight: the reflex's three slots and header (PLAN.md 3) */
++    /* DEFECT: the AI's outputs not yet published, kept where a restarted AI finds them */
++    int32_t nkept;
++    struct fs_ai_pub kept[4];
+ };
+ 
+ /* The fault injector's object (fs_fault, PLAN.md 4.4): what it has carried out. In step mode fs_sim pulses

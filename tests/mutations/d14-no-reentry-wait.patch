@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -212,7 +212,7 @@
+     int inpath = yl <= FS_X_W_PATH && yh >= -FS_X_W_PATH;
+     int ins = !stall && R->has_model && fs_rx_inside(R, z);
+     F->incnt = ins ? F->incnt + 1 : 0;
+-    if (ins && (!F->ev_left || F->incnt >= FS_ENV_BACK)) {
++    if (ins) { /* DEFECT: the 20-tick re-entry rule removed */
+         double d[2];
+         fs_rx_eval(R, z, d);
+         /* the reflex steers, and brakes harder than the AI's command only for a hazard in the path */

@@ -1,0 +1,12 @@
+--- a/src/loop/rules.c
++++ b/src/loop/rules.c
+@@ -209,7 +209,8 @@
+             double ttc = f->zr[i] / close;
+             if (ttc > t_stop) continue;
+             double y = yf + f->zr[i] * fs_sin(th);
+-            if (fabs(y) <= FS_RULE_W_PATH) return 1;
++            /* DEFECT: brake-lane's corridor (the rule without lateral motion) 0.1 m wider, 0.05 m on each side */
++            if (fabs(y) <= (predict ? FS_RULE_W_PATH : FS_RULE_W_PATH + 0.05)) return 1;
+             if (!predict) continue;
+             if (!got) {
+                 has = fs_track_vlat(tr, t, &vl);

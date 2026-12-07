@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -225,7 +225,7 @@
+         F->out_env++;
+         if (!ins) F->ev_left = 1;
+     }
+-    if (!inpath || (R->has_model && !stall && fs_rx_is_known(R, s_dr, tau, x, ylo, yhi))) {
++    if (R->has_model && !stall && fs_rx_is_known(R, s_dr, tau, x, ylo, yhi)) { /* DEFECT: path or not */
+         mode = FS_MODE_HOLD;
+         goto hold_cmd;
+     }

@@ -1,0 +1,12 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -229,8 +229,7 @@
+     if (b->magic != FS_HO_MAGIC || b->version != FS_HO_VERSION) return reject(r, hw, FS_HO_R_MAGIC);
+     if (!sizes_ok(b)) return reject(r, hw, FS_HO_R_SIZE);
+     if (!finite_ok(&b->rx)) return reject(r, hw, FS_HO_R_NONFINITE);
+-    if (!(b->rx.t_obs < fs_tick_time(b->release_tick)) || (r->has && !(b->rx.t_obs > r->copy[r->cur].body.rx.t_obs)))
+-        return reject(r, hw, FS_HO_R_TIME);
++    /* DEFECT: the observation time is not checked */
+     /* not yet released: nothing is marked, and the loop tries again at its next tick */
+     if (k < b->release_tick) return FS_HO_NOT_YET;
+ 

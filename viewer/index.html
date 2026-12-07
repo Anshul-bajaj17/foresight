@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<!--
+  The Foresight viewer (viewer/DESIGN.md, PLAN.md 7.4-7.6). One file: no network beyond its own
+  server's /info and /stream, no outside library, font, image or stylesheet. Served by viewer/serve.py
+  on 127.0.0.1:8643, or made into a static replay page that carries its stream and needs no server
+  (tools/static_replay.py; PLAN.md decision 64). It draws the reference frames' sheet (viewer/reference/gen5.py): four rows, one
+  per vehicle (the AI alone, the quiet brake rule, the jumpy brake rule, Foresight), each on its own
+  copy of the street, and the honesty panel (DESIGN.md 5) at the end of every scene.
+
+  The page computes nothing but the drawing. Every word and every number on the sheet comes from the
+  stream: the scene line's labels and panel, the frames' texts and numbers. The page maps metres to
+  pixels, measures and places texts, picks the frame for the time shown and picks the speed label
+  (from the stream's own labels speed.<d>). The one text it composes is the panel's "replay of <file>",
+  the file name from /info. No text is under 18 px.
+
+  Playback (DESIGN.md 2.10): a simulated clock in ticks (1 tick = 1 ms of simulated time) runs at the
+  speed in effect and the page shows the last frame whose tick it has reached; frames are never
+  interpolated. Speeds 1, 1/4, 1/10 and 1/20, each offered when the scene line labels it
+  (speed.1, speed.4, speed.10, speed.20). While a frame's slow is 1 the speed drops to 1/20 by itself,
+  unless 1/20 is already chosen. A scene's end frame is held 4 s, then its honesty panel 30 s, then the
+  next scene; after the last scene's panel the page stays there.
+
+  Keys: Space pause or go on; Right and Left one frame (and pause); PageDown and PageUp a scene; Home
+  the start; S the next speed; 1, 2, 3, 4 the speed 1, 1/4, 1/10, 1/20; H the honesty panel of the
+  scene shown, or back from it.
+
+  URL parameters (for the viewer test and the screenshots):
+    scene=<n>      start at that scene
+    at=end         the scene's end frame, still;  at=<n> the frame numbered n, still;
+    at=panel       the scene's honesty panel, still;  at=<a>,<b>,...  each of those in turn (with dump)
+    speed=1|4|10|20  the speed chosen (the denominator)
+    dump=1         with at: writes {scene, at, frame_n, panel, phase, speed, drawn, layout, resources,
+                   origin} (a list of them for a list of at) as JSON into the hidden pre "dump", and sets
+                   the title to "drawn". drawn: each text by key as the stream gives it (what the page
+                   meant to draw; the test reads the DOM instead); layout: read back from the DOM, each
+                   text's key, the text it shows, region, boxes on the sheet (its own, its user-space box,
+                   and with its status block), place, class, size, weight, colour, opacity, visibility,
+                   whether it is the topmost thing at its centre, and its status block's geometry, its
+                   place in document order, whether it is in the narrow face, and for a text with a
+                   data-max its length at its class's size and at its own (regular face); the regions; the
+                   tick lines; every drawn shape (data-g) with its attributes, the clip-path that clips it,
+                   its place in document order and what is topmost at its middle (for the road's furniture,
+                   at each of its probe points: DESIGN.md 2.8); and the clipPaths.
+    at=all         with dump=1: every frame of the scene in turn, each as {n, texts, shapes, clips, tpos}
+                   read back from the DOM: the shapes with their place in document order and what is
+                   topmost at their probe points, as in layout, and each text's key, place and x (the
+                   viewer test's V13: no frame left unchecked).
+    play=<ms>,...  with dump=1, in place of at: plays from the start scene for that much wall time, in
+                   animation frames of 16 ms run at once (the playback clock above, not waiting), and
+                   dumps what is shown then; for the viewer test's pacing check (V11).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foresight viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #EEF1F3; overflow: hidden; }
+  svg#sheet { display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  svg text { font-family: Bahnschrift, "DIN Alternate", Roboto, "Arial Narrow", "Liberation Sans Narrow", sans-serif;
+             font-variant-numeric: tabular-nums; font-stretch: 87%; white-space: pre; }
+  svg text.n { font-stretch: 75%; }
+  #dump { display: none; }
+</style>
+</head>
+<body>
+<svg id="sheet" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<pre id="dump"></pre>
+<script>
+"use strict";
+const W = 1920, H = 1080;
+/* The reference frames' palette (gen5.py lines 8-10; DESIGN.md 2.1). */
+const PAPER = "#EEF1F3", PANEL = "#F8FAFB", INK = "#14202B", MUTED = "#56636E";
+const MAG = "#A3157A", GREEN = "#1F7A3D", AMBER = "#E0A100", RED = "#C4161C";
+const ROAD = "#D3DAE0", PARK = "#AFB9C1", PARKW = "#97A2AB", RULE = "#C9D2D9", WHITE = "#FFFFFF";
+/* The stream's attrs (DESIGN.md 3.1). */
+const COLOUR = { ink: INK, muted: MUTED, magenta: MAG, green: GREEN, amber: AMBER, red: RED };
+const BLOCK = { "block-red": RED, "block-amber": AMBER };
+/* gen5's type classes: size in px, weight (DESIGN.md 2.2). */
+const CLASS = { title: [50, 700], tag: [22, 400], side: [30, 700], note: [24, 400], out: [36, 700],
+                stat: [26, 400], statb: [26, 700] };
+const ROWT = [220, 420, 620, 820];          /* the top of each vehicle's row */
+const SPEEDS = [1, 4, 10, 20];              /* the speeds a scene can offer, as denominators */
+const TICK = { seen: MUTED, brake: MAG, phantom: AMBER, stop: MAG };
+const X = (mm) => 500 + 15 * mm / 1000;     /* along the road: mm from the window's origin to sheet x */
+const Y = (T, mm) => T + 83 - 12 * mm / 1000; /* across: mm left of the lane centre to sheet y */
+
+const sheet = document.getElementById("sheet");
+function fit() {
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  sheet.style.width = (W * s) + "px";
+  sheet.style.height = (H * s) + "px";
+}
+window.addEventListener("resize", fit);
+fit();
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+let out = [];     /* the SVG being drawn */
+let drawn = {};   /* every text drawn, by key: for the viewer test */
+let tid = 0;
+
+/* ---- Regions (DESIGN.md 2.9): where each text belongs, by its baseline ---------------------------- */
+function region(id, x, y, w, h) {
+  out.push(`<rect id="${id}" data-box="1" x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="none"/>`);
+}
+function regionAt(y, panel) {
+  if (panel) return y < 140 ? "p.top" : y < 460 ? "p.table" : y < 1000 ? "p.claims" : "p.foot";
+  if (y < 140) return "top";
+  if (y < 206) return "heads";
+  for (let i = 0; i < 4; i++) if (y < (i === 3 ? 1010 : ROWT[i] + 186)) return "row" + i;
+  return y < 1035 ? "axis" : "foot";
+}
+
+/*
+ * txt(key, [text, attr], x, y, cls, o): one text of the stream, in gen5's class cls, in the colour of
+ * its attr (white on a red or amber block for block-red and block-amber). o.anchor; o.max: shrink to
+ * fit (never below 18 px), then the narrow face; o.wrap: break at spaces past o.max; o.block: [x, y,
+ * height] of the status block, whose width follows the text; o.tick: the row of a tick label; o.halo: a
+ * stroke of that colour behind the glyphs (Trimaran's halo), for a label on the road strip, so that a
+ * car passing under it does not hide it; on the bare road it cannot be seen; o.panel.
+ * A key the stream does not give is not drawn.
+ */
+function txt(key, item, x, y, cls, o) {
+  o = o || {};
+  if (!Array.isArray(item)) return;
+  const s = String(item[0]), attr = String(item[1]);
+  const c = CLASS[cls], id = "t" + (++tid), blk = BLOCK[attr];
+  if (blk) out.push(`<rect data-block="${id}" fill="${blk}"` +
+                    (o.block ? ` data-bx="${o.block[0]}" data-by="${o.block[1]}" data-bh="${o.block[2]}"` : "") + `/>`);
+  out.push(`<text id="${id}" data-key="${esc(key)}" data-in="${regionAt(y, o.panel)}" class="${cls}" x="${x}" y="${y}" ` +
+           `font-size="${c[0]}" font-weight="${c[1]}" text-anchor="${o.anchor || "start"}" ` +
+           `fill="${blk ? WHITE : (COLOUR[attr] || INK)}"` +
+           (o.halo ? ` stroke="${o.halo}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"` : "") +
+           (o.max ? ` data-max="${o.max}"` : "") +
+           (o.wrap ? ' data-wrap="1"' : "") + (o.tick !== undefined ? ` data-tick="${o.tick}"` : "") +
+           `>${esc(s)}</text>`);
+  drawn[key] = s;
+}
+
+/* After a drawing is in the sheet: shrink a text that is wider than its room (never below 18 px), then
+ * the narrow face; a text that may take more lines breaks at spaces (Trimaran's measure()). */
+function measure() {
+  for (const t of sheet.querySelectorAll("text[data-max]")) {
+    const max = parseFloat(t.getAttribute("data-max"));
+    if (t.hasAttribute("data-wrap")) {
+      if (t.getComputedTextLength() <= max) continue;
+      /* a unit or a sign of two letters or fewer stays with the word before it */
+      const words = t.textContent.split(" ").reduce((w, s) => (w.length && s.length <= 2 ? (w[w.length - 1] += " " + s) : w.push(s), w), []);
+      const x = t.getAttribute("x"), rows = [];
+      let row = [];
+      for (const w of words) {
+        t.textContent = row.concat([w]).join(" ");
+        if (row.length && t.getComputedTextLength() > max) { rows.push(row.join(" ")); row = [w]; } else row.push(w);
+      }
+      rows.push(row.join(" "));
+      t.innerHTML = rows.map((r, i) => `<tspan x="${x}"${i ? ' dy="1.15em"' : ""}>${esc(r)}</tspan>`).join("");
+      continue;
+    }
+    const w = t.getComputedTextLength();
+    if (w > max) t.setAttribute("font-size", String(Math.max(18, Math.floor(parseFloat(t.getAttribute("font-size")) * max / w))));
+    if (t.getComputedTextLength() > max) t.classList.add("n");
+  }
+}
+
+/* The panel's claims one under another, once measure() has wrapped them: the first at y 490, each next one 48
+ * below the last line of the one before (a wrapped claim's lines 1.15 em apart), so that a claim of two lines
+ * stands apart from the next (DESIGN 5.3). */
+function flowClaims() {
+  const cl = [...sheet.querySelectorAll("text[data-key]")].filter(t => /^p\.c\d+$/.test(t.getAttribute("data-key")))
+    .sort((a, b) => parseInt(a.getAttribute("data-key").slice(3), 10) - parseInt(b.getAttribute("data-key").slice(3), 10));
+  let y = 490;
+  for (const t of cl) {
+    t.setAttribute("y", y);
+    const n = Math.max(1, t.querySelectorAll("tspan").length);
+    y += 1.15 * parseFloat(t.getAttribute("font-size")) * (n - 1) + 48;
+  }
+}
+
+/* Two tick labels of a row that would overlap: the later one is set 8 px past the earlier one's end. */
+function separateTicks() {
+  for (let i = 0; i < 4; i++) {
+    let prev = null;
+    for (const t of sheet.querySelectorAll(`text[data-tick="${i}"]`)) {
+      const b = t.getBBox();
+      if (prev && b.x < prev.x + prev.width + 8 && prev.x < b.x + b.width + 8) {
+        t.setAttribute("x", prev.x + prev.width + 8 + b.width / 2);
+        prev = t.getBBox();
+      } else prev = b;
+    }
+  }
+}
+
+/* Each status block behind its text, as gen5's result(): from its given left edge (the word 14 past it), 48
+ * high, 0.68 * 36 * (letters) + 30 wide, the frames' width (HIT 103.4, PHANTOM 201.4); never narrower than the
+ * text's measured width + 28, so that a wider face could not overflow it (DESIGN 2.6). */
+function placeBlocks() {
+  for (const r of sheet.querySelectorAll("rect[data-block]")) {
+    const t = document.getElementById(r.getAttribute("data-block")), b = t.getBBox();
+    if (r.hasAttribute("data-bx")) {
+      r.setAttribute("x", r.getAttribute("data-bx"));
+      r.setAttribute("y", r.getAttribute("data-by"));
+      r.setAttribute("height", r.getAttribute("data-bh"));
+      r.setAttribute("width", Math.max(0.68 * 36 * [...t.textContent].length + 30, t.getComputedTextLength() + 28));
+    } else {
+      r.setAttribute("x", b.x - 6); r.setAttribute("y", b.y); r.setAttribute("width", b.width + 12); r.setAttribute("height", b.height);
+    }
+  }
+}
+
+/* ---- Read back from the DOM, for the viewer test: what is on the sheet, not what the page meant to draw --- */
+/* The text an element shows: its lines (tspans, when measure() wrapped it) joined by a space. */
+function shownText(t) {
+  const ts = t.querySelectorAll("tspan");
+  return ts.length ? [...ts].map(s => s.textContent).join(" ") : t.textContent;
+}
+/* How much of an element can be seen: the product of the opacities up to the document, and whether it and
+ * every ancestor is displayed and visible. */
+function seen(el) {
+  let a = 1, vis = true;
+  for (let e = el; e && e.nodeType === 1; e = e.parentNode) {
+    const cs = getComputedStyle(e);
+    a *= parseFloat(cs.opacity);
+    if (cs.display === "none" || cs.visibility !== "visible") vis = false;
+  }
+  return { alpha: Math.round(a * parseFloat(getComputedStyle(el).fillOpacity) * 1000) / 1000, vis };
+}
+const SHAPE_ATTRS = ["x", "y", "width", "height", "rx", "cx", "cy", "r", "ry", "x1", "y1", "x2", "y2", "points",
+                     "stroke-width", "stroke-dasharray"];
+/* The road strip's furniture, which the dump probes at many points (DESIGN.md 2.8). */
+const FURNITURE = ["road", "road-centre", "road-edge", "kerb"];
+/* The probe points of a shape of the road's furniture, in sheet units, from its own attributes (DESIGN.md 2.8):
+ * on a dashed line the middle of each dash as drawn; on a solid line every 30 px from 15 px past its start to
+ * 15 px before its end; on the strip the same x's, at the middles between its top, the furniture lines of its
+ * row inside it and its bottom (so on none of the lines). */
+function probePoints(e) {
+  const n = (a) => parseFloat(e.getAttribute(a)), pts = [];
+  if (e.tagName === "line") {
+    const x1 = n("x1"), y1 = n("y1"), x2 = n("x2"), y2 = n("y2"), len = Math.hypot(x2 - x1, y2 - y1);
+    const at = (s) => [x1 + (x2 - x1) * s / len, y1 + (y2 - y1) * s / len];
+    const dash = (e.getAttribute("stroke-dasharray") || "").trim().split(/[\s,]+/).filter(d => d).map(parseFloat);
+    if (dash.length === 2 && dash.every(d => d > 0))
+      for (let s = 0; s < len; s += dash[0] + dash[1]) pts.push(at((s + Math.min(s + dash[0], len)) / 2));
+    else for (let s = 15; s <= len - 15; s += 30) pts.push(at(s));
+    return pts;
+  }
+  const x = n("x"), y = n("y"), w = n("width"), h = n("height"), ys = [y, y + h];
+  for (const l of sheet.querySelectorAll(`line[data-row="${e.getAttribute("data-row")}"]`)) {
+    const ly = parseFloat(l.getAttribute("y1"));
+    if (FURNITURE.includes(l.getAttribute("data-g")) && ly > y && ly < y + h) ys.push(ly);
+  }
+  ys.sort((p, q) => p - q);
+  for (let j = 0; j + 1 < ys.length; j++) for (let s = 15; s <= w - 15; s += 30) pts.push([x + s, (ys[j] + ys[j + 1]) / 2]);
+  return pts;
+}
+/* Every drawn shape (data-g): its kind, row, element, raw attributes, the transform of its group, its painted
+ * fill and stroke, how much of it can be seen, and the clip-path of the group that clips it. With ord (each
+ * element of the sheet to its place in document order, for the layout dump and the all-frames dump): also its
+ * place in document order, and what is topmost at its probe point (the middle of its box; the right end of a
+ * ring that has no fill), "self" when it is the shape itself, else that element's kind, tag, key, row and place;
+ * for the road's furniture, in place of the one probe point, probes: [x, y, what is topmost] at each of its
+ * probe points (probePoints). */
+function shapes(ord) {
+  const out = [];
+  const sr = sheet.getBoundingClientRect(), k = W / sr.width;
+  for (const e of sheet.querySelectorAll("[data-g]")) {
+    if (e.tagName === "g") continue;
+    const a = {}, cs = getComputedStyle(e), g = e.closest("g[transform]"), v = seen(e), c = e.closest("[clip-path]");
+    for (const n of SHAPE_ATTRS) if (e.hasAttribute(n)) a[n] = e.getAttribute(n);
+    const sh = { g: e.getAttribute("data-g"), row: e.hasAttribute("data-row") ? parseInt(e.getAttribute("data-row"), 10) : null,
+                 kind: e.getAttribute("data-kind"), tag: e.tagName, a, transform: g ? g.getAttribute("transform") : null,
+                 css: cs.transform, fill: cs.fill, stroke: cs.stroke, alpha: Math.round(parseFloat(cs.opacity) * 1000) / 1000,
+                 vis: v.vis, galpha: v.alpha, clip: c ? c.getAttribute("clip-path") : null };
+    if (ord) {
+      /* what is topmost at the sheet point (x, y) */
+      const topAt = (x, y) => {
+        let h = document.elementFromPoint(sr.left + x / k, sr.top + y / k);
+        if (h && h.tagName === "tspan") h = h.closest("text");
+        return h === e ? "self" : h ? { g: h.getAttribute("data-g"), tag: h.tagName, key: h.getAttribute("data-key"),
+                                         row: h.hasAttribute("data-row") ? parseInt(h.getAttribute("data-row"), 10) : null,
+                                         ord: ord.has(h) ? ord.get(h) : null } : null;
+      };
+      sh.ord = ord.get(e);
+      if (FURNITURE.includes(sh.g)) sh.probes = probePoints(e).map(([x, y]) => [x, y, topAt(x, y)]);
+      else {
+        let px, py;
+        if (e.tagName === "circle" && e.getAttribute("fill") === "none") {
+          px = parseFloat(e.getAttribute("cx")) + parseFloat(e.getAttribute("r"));
+          py = parseFloat(e.getAttribute("cy"));
+        } else { const r = e.getBoundingClientRect(); px = (r.left + r.width / 2 - sr.left) * k; py = (r.top + r.height / 2 - sr.top) * k; }
+        sh.probe = [px, py];
+        sh.top = topAt(px, py);
+      }
+    }
+    out.push(sh);
+  }
+  return out;
+}
+/* Each clipPath of the sheet: its id, units, transform and the rects it is made of (V4). */
+function clips() {
+  const o = {};
+  for (const c of sheet.querySelectorAll("clipPath"))
+    o[c.id] = { units: c.getAttribute("clipPathUnits"), transform: c.getAttribute("transform"), n: c.children.length,
+                rects: [...c.querySelectorAll("rect")].map(r => ["x", "y", "width", "height"].map(n => parseFloat(r.getAttribute(n)))) };
+  return o;
+}
+/* Where everything is on the sheet. */
+function layout() {
+  const sr = sheet.getBoundingClientRect(), k = W / sr.width;
+  const round = (v) => Math.round(v * 10) / 10;
+  const box = (el) => { const r = el.getBoundingClientRect();
+    return [(r.left - sr.left) * k, (r.top - sr.top) * k, r.width * k, r.height * k].map(round); };
+  const texts = [], ord = new Map();
+  [...sheet.querySelectorAll("*")].forEach((e, i) => ord.set(e, i));
+  for (const t of sheet.querySelectorAll("text")) {
+    const own = box(t);
+    let b = own;
+    const blk = sheet.querySelector(`rect[data-block="${t.id}"]`);
+    let block = null;
+    if (blk) {
+      const c = box(blk), x0 = Math.min(b[0], c[0]), y0 = Math.min(b[1], c[1]), bc = getComputedStyle(blk), bv = seen(blk);
+      b = [x0, y0, Math.max(b[0] + b[2], c[0] + c[2]) - x0, Math.max(b[1] + b[3], c[1] + c[3]) - y0];
+      block = { x: parseFloat(blk.getAttribute("x")), y: parseFloat(blk.getAttribute("y")),
+                w: parseFloat(blk.getAttribute("width")), h: parseFloat(blk.getAttribute("height")),
+                box: c, fill: bc.fill, alpha: bv.alpha, vis: bv.vis };
+    }
+    /* is the text the topmost thing at the middle of each of its lines? (nothing painted over it) */
+    const parts = t.querySelectorAll("tspan").length ? [...t.querySelectorAll("tspan")] : [t];
+    const top = parts.every(p => { const r = p.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                                   return e === t || (e !== null && t.contains(e)); });
+    const ub = t.getBBox(), cs = getComputedStyle(t), v = seen(t), narrow = t.classList.contains("n");
+    /* a text with a data-max and no wrap: its length at its class's size and at its own size, in the regular face
+     * (was the shrink, and the narrow face, needed? V8); the text is put back as it was */
+    let wcls = null, wsize = null;
+    if (t.hasAttribute("data-max") && !t.hasAttribute("data-wrap") && CLASS[t.classList[0]]) {
+      const fs = t.getAttribute("font-size");
+      t.classList.remove("n");
+      wsize = t.getComputedTextLength();
+      t.setAttribute("font-size", String(CLASS[t.classList[0]][0]));
+      wcls = t.getComputedTextLength();
+      t.setAttribute("font-size", fs);
+      if (narrow) t.classList.add("n");
+    }
+    texts.push({ key: t.getAttribute("data-key") || "", s: shownText(t), lines: parts.length, in: t.getAttribute("data-in"),
+                 box: b, tbox: own,
+                 ubox: [ub.x, ub.y, ub.width, ub.height].map(round), ub: [ub.x, ub.y, ub.width, ub.height], top,
+                 ord: ord.get(t), narrow, wrap: t.hasAttribute("data-wrap"), wcls, wsize,
+                 x: parseFloat(t.getAttribute("x")), y: parseFloat(t.getAttribute("y")),
+                 anchor: t.getAttribute("text-anchor"), cls: t.classList[0] || "",
+                 size: parseFloat(t.getAttribute("font-size")), csize: parseFloat(cs.fontSize),
+                 weight: parseInt(cs.fontWeight, 10), fill: cs.fill, alpha: v.alpha, vis: v.vis, css: cs.transform,
+                 block: blk ? getComputedStyle(blk).fill : null, blk: block,
+                 max: t.hasAttribute("data-max") ? parseFloat(t.getAttribute("data-max")) : null });
+  }
+  const boxes = {};
+  for (const r of sheet.querySelectorAll("[data-box]")) boxes[r.id] = box(r);
+  const lines = [...sheet.querySelectorAll("[data-obst]")].map(l => ({ what: l.getAttribute("data-obst"), box: box(l) }));
+  return { texts, boxes, lines, shapes: shapes(ord), clips: clips() };
+}
+/* The texts by key as the DOM shows them, for the all-frames dump. */
+function domTexts() {
+  const o = {};
+  for (const t of sheet.querySelectorAll("text[data-key]")) o[t.getAttribute("data-key")] = shownText(t);
+  return o;
+}
+
+/* ---- Shapes ------------------------------------------------------------------------------------ */
+function line(x1, y1, x2, y2, color, w, extra) {
+  out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}"${extra || ""}/>`);
+}
+function rect(x, y, w, h, fill, rx, extra) {
+  out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx || 0}" fill="${fill}"${extra || ""}/>`);
+}
+
+/* The vehicle under test, gen5's car(), its front-centre at (xf, yc), turned by its heading. */
+function vehicle(v, T, i) {
+  const xf = X(v.f), yc = Y(T, v.yf), deg = -0.8 * (v.psi / 1000) * 180 / Math.PI, g = ` data-row="${i}"`;
+  out.push(`<g data-g="car" data-row="${i}" transform="rotate(${deg} ${xf} ${yc})">`);
+  rect(xf - 69, yc - 13, 69, 26, INK, 7, ` data-g="car-body"${g}` + (v.hit === 1 ? ` stroke="${RED}" stroke-width="3"` : ""));
+  rect(xf - 23, yc - 10, 10, 20, MUTED, 2, ` data-g="car-window"${g}`);
+  rect(xf - 61, yc - 9, 6, 18, MUTED, 2, ` data-g="car-window"${g}`);
+  if (v.brk === 1) { rect(xf - 72, yc - 12, 5, 7, MAG, 0, ` data-g="car-brake"${g}`); rect(xf - 72, yc + 5, 5, 7, MAG, 0, ` data-g="car-brake"${g}`); }
+  out.push(`</g>`);
+}
+
+/* A hazard of the vehicle's own world: gen5's person() for a child or a pedestrian, a square object. */
+function hazard(h, T, i) {
+  const [kind, x, y, st] = h;
+  if (!st) return;
+  const cx = X(x), cy = Y(T, y), fill = st === 3 ? RED : AMBER, g = ` data-row="${i}"`;
+  if (st === 3) out.push(`<circle data-g="hz-ring"${g} cx="${cx}" cy="${cy}" r="17" fill="none" stroke="${RED}" stroke-width="3"/>`);
+  if (kind === "object") {
+    rect(cx - 9, cy - 9, 18, 18, fill, 0, ` data-g="hz-body"${g} stroke="${INK}" stroke-width="1.5"`);
+  } else {
+    const child = kind === "child";
+    out.push(`<ellipse data-g="hz-body"${g} cx="${cx}" cy="${cy}" rx="${child ? 7.2 : 8.5}" ry="${child ? 5.1 : 6}" fill="${fill}" stroke="${INK}" stroke-width="1.5"/>`);
+    out.push(`<circle data-g="hz-head"${g} cx="${cx}" cy="${cy}" r="${child ? 3.7 : 4.3}" fill="${INK}"/>`);
+  }
+  if (st === 2) {
+    line(cx, cy - 10, cx, cy - 30, AMBER, 3, ` data-g="hz-arrow"${g}`);
+    out.push(`<polygon data-g="hz-arrow"${g} points="${cx - 6},${cy - 27} ${cx + 6},${cy - 27} ${cx},${cy - 37}" fill="${AMBER}"/>`);
+  }
+}
+
+/* ---- The sheet (DESIGN.md 2) ------------------------------------------------------------------- */
+function drawSheet(sc, f) {
+  const L = sc.rec.labels || {}, T_ = f.texts || {}, nums = f.nums || {};
+  const lab = (k, x, y, cls, o) => txt(k, L[k], x, y, cls, o);
+  const ft = (k, x, y, cls, o) => txt(k, T_[k], x, y, cls, o);
+  out.push(`<defs>` + ROWT.map((T, i) => `<clipPath id="strip${i}"><rect x="500" y="${T + 20}" width="750" height="120"/></clipPath>`).join("") + `</defs>`);
+  out.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${PAPER}"/>`);
+  region("top", 40, 0, 1750, 140);
+  region("heads", 40, 140, 1750, 66);
+  ROWT.forEach((T, i) => region("row" + i, 40, T - 14, 1750, (i === 3 ? 1010 : T + 186) - (T - 14)));
+  region("axis", 40, 990, 1750, 45);
+  region("foot", 40, 1035, 1750, 45);
+
+  /* header (2.4) */
+  lab("head.scene", 150, 52, "tag");
+  lab("head.title", 150, 108, "title", { max: 1250 });
+  lab("head.seed", 1790, 52, "tag", { anchor: "end" });
+  lab("head.sim", 1790, 82, "tag", { anchor: "end" });
+  lab("head.common", 1790, 112, "tag", { anchor: "end" });
+
+  /* top line and column heads (2.5) */
+  ft("top.left", 500, 165, "tag", { max: 210 });
+  if (f.why !== "end") txt("top.speed", L["speed." + effective(sc, f)], 720, 165, "tag");
+  if (T_["top.ai"]) {
+    ft("top.ai", 1030, 165, "tag", { anchor: "end" });
+    const dashed = nums.ai_out === 1;
+    rect(1042, 151, 110, 16, PANEL, 0, ` data-g="ai-frame" stroke="${MUTED}" stroke-width="1.5"` + (dashed ? ' stroke-dasharray="5 4"' : ""));
+    rect(1042, 151, 110 * nums.ai_bar / 1000, 16, MUTED, 0, ' data-g="ai-fill"');
+  }
+  ft("top.due", 1250, 165, "tag", { anchor: "end" });
+  lab("top.note", 1250, 198, "tag", { anchor: "end" });
+  lab("top.run", 1280, 165, "tag");
+  lab("top.rates", 1790, 165, "tag", { anchor: "end" });
+  lab("col.child", 1600, 198, "tag", { anchor: "end" });
+  lab("col.object", 1690, 198, "tag", { anchor: "end" });
+  lab("col.phantom", 1790, 198, "tag", { anchor: "end" });
+
+  /* the four rows (2.6) */
+  for (let i = 0; i < 4; i++) {
+    const T = ROWT[i], p = "v" + i + ".", v = (f.veh || [])[i];
+    if (i) line(150, T - 14, 1790, T - 14, RULE, 1.5, ` data-g="sep" data-row="${i}"`);
+    lab(p + "name", 150, T + 40, "side", { max: 345 });
+    lab(p + "note", 150, T + 74, "note", { max: 345 });
+    for (let k = 1; k <= 3; k++) {
+      ft(p + "s" + k + ".l", 150, T + 112 + 30 * (k - 1), "stat", { max: 170 });
+      ft(p + "s" + k + ".v", 330, T + 112 + 30 * (k - 1), "statb", { max: 165 });
+    }
+    /* the road strip, fixed furniture */
+    const gr = ` data-row="${i}"`;
+    rect(500, T + 20, 750, 120, ROAD, 0, ` data-g="road"${gr}`);
+    line(500, T + 62, 1250, T + 62, WHITE, 3, ` stroke-dasharray="18 14" data-g="road-centre"${gr}`);
+    line(500, T + 104, 1250, T + 104, WHITE, 1.5, ` data-g="road-edge"${gr}`);
+    line(500, T + 140, 1250, T + 140, MUTED, 3, ` data-g="kerb"${gr}`);
+    out.push(`<g clip-path="url(#strip${i})">`);
+    for (const [x0, x1, y0, y1] of sc.rec.parked || []) {
+      const w = X(x1) - X(x0), h = Y(T, y0) - Y(T, y1);
+      rect(X(x0), Y(T, y1), w, h, PARK, 6, ` data-g="park"${gr}`);
+      if (w > 50) rect(X(x1) - 22, Y(T, y1) + 3, 9, h - 6, PARKW, 2, ` data-g="park-window"${gr}`);
+    }
+    if (v) {
+      const g = ` data-row="${i}"`;
+      if (v.onc !== undefined) {
+        rect(X(v.onc), Y(T, 4400), 67.5, 21.6, MUTED, 7, ` data-g="onc"${g}`);
+        rect(X(v.onc) + 10, Y(T, 4400) + 3, 10, 15.6, PARK, 2, ` data-g="onc-window"${g}`);
+      }
+      for (const [m, kind] of v.ticks || []) {
+        const x = X(m), seen = (L["tick." + kind] || [])[1];
+        line(x, T + 64, x, T + 102, TICK[kind] || COLOUR[seen] || INK, 3,
+             ` data-g="tick" data-kind="${esc(kind)}"${g}` + (kind === "seen" ? ' stroke-dasharray="5 4"' : "") +
+             (x >= 500 && x <= 1250 ? ' data-obst="tick"' : ""));
+      }
+      vehicle(v, T, i);
+      for (const h of v.hz || []) hazard(h, T, i);
+      /* the gap mark (STOPPED): from the front to v.gap, the far end the label's distance gives (DESIGN 2.6) */
+      if (v.gap !== undefined) {
+        const a = X(v.f), b = X(v.gap), y = T + 83, gg = ` data-g="gap"${g}`;
+        line(a, y, b, y, GREEN, 2.5, gg); line(a, y - 7, a, y + 7, GREEN, 2.5, gg); line(b, y - 7, b, y + 7, GREEN, 2.5, gg);
+      }
+    }
+    out.push(`</g>`);
+    if (v) {
+      for (const [m, kind] of v.ticks || []) {
+        if (kind === "seen") { if (i === 0) txt(p + "tick.seen", L["tick.seen"], X(m), T + 166, "tag", { anchor: "middle" }); }
+        else txt(p + "tick." + kind, L["tick." + kind], X(m), T + 52, "tag", { anchor: "middle", tick: i, halo: ROAD });
+      }
+      if (v.gap !== undefined) ft(p + "gap", (X(v.f) + X(v.gap)) / 2, T + 52, "tag", { anchor: "middle", halo: ROAD });
+    }
+    /* the result, this run (gen5's result()) */
+    const w = T_[p + "word"];
+    if (w) txt(p + "word", w, BLOCK[w[1]] ? 1294 : 1280, T + 80, "out", { block: [1280, T + 44, 48], max: 470 });
+    ft(p + "detail", 1280, T + 122, "statb", { max: 500 });
+    lab(p + "cap1", 1280, T + 152, "tag", { max: 510 });
+    lab(p + "cap2", 1280, T + 178, "tag", { max: 510 });
+    /* the held-out rates */
+    for (const [c, x] of [["child", 1600], ["object", 1690], ["phantom", 1790]]) {
+      const it = L[p + "rate." + c];
+      if (it) txt(p + "rate." + c, it, x, T + 40, i === 3 || it[1] === "red" ? "statb" : "stat", { anchor: "end" });
+    }
+  }
+
+  /* axis and foot (2.7) */
+  for (let m = 0; m <= 50; m += 10) {
+    line(X(m * 1000), 984, X(m * 1000), 994, MUTED, 1.5, ' data-g="axis-tick"');
+    lab("axis." + m, X(m * 1000), 1018, "tag", { anchor: "middle" });
+  }
+  lab("foot.left", 150, 1060, "tag", { max: 1150 });
+  lab("foot.right", 1790, 1060, "tag", { anchor: "end" });
+}
+
+/* ---- The honesty panel (DESIGN.md 5) ----------------------------------------------------------- */
+const PCOLX = [["child", 700], ["object", 830], ["kill", 960], ["ooc", 1090], ["slip", 1220], ["gust", 1350],
+               ["benign", 1480], ["ph5", 1640], ["ph3", 1790]];
+function drawPanel(sc) {
+  const P = sc.rec.panel || {};
+  const lab = (k, x, y, cls, o) => txt(k, P[k], x, y, cls, Object.assign({ panel: true }, o || {}));
+  out.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${PAPER}"/>`);
+  region("p.top", 40, 0, 1750, 140);
+  region("p.table", 40, 140, 1750, 320);
+  region("p.claims", 40, 460, 1750, 540);
+  region("p.foot", 40, 1000, 1750, 80);
+  lab("p.head.scene", 150, 52, "tag");
+  lab("p.head.title", 150, 108, "title", { max: 1000 });
+  lab("p.head.src1", 1790, 52, "tag", { anchor: "end" });
+  lab("p.head.src2", 1790, 82, "tag", { anchor: "end", max: 1000 });
+  txt("p.file", ["replay of " + (info.file || ""), "muted"], 1790, 112, "tag", { anchor: "end", max: 1000, panel: true });
+  lab("p.head.failed", 560, 165, "tag");
+  lab("p.head.phantom", 1790, 165, "tag", { anchor: "end" });
+  for (const [c, x] of PCOLX) {
+    lab("p.col." + c, x, 198, "tag", { anchor: "end" });
+    lab("p.runs." + c, x, 228, "tag", { anchor: "end" });
+  }
+  lab("p.runs.l", 150, 228, "stat");
+  for (let i = 0; i < 4; i++) {
+    const y = 278 + 48 * i;
+    lab("p.v" + i + ".name", 150, y, "side", { max: 380 });
+    for (const [c, x] of PCOLX) {
+      const it = P["p.v" + i + "." + c];
+      if (it) lab("p.v" + i + "." + c, x, y, i === 3 || it[1] === "red" ? "statb" : "stat", { anchor: "end" });
+    }
+  }
+  line(150, 450, 1790, 450, RULE, 1.5);
+  const claims = Object.keys(P).filter(k => /^p\.c\d+$/.test(k)).sort((a, b) => parseInt(a.slice(3), 10) - parseInt(b.slice(3), 10));
+  claims.forEach((k, j) => lab(k, 150, 490 + 56 * j, "note", { wrap: true, max: 1640 }));
+  lab("p.foot.names", 150, 1020, "tag", { max: 1640 });
+  lab("p.foot.left", 150, 1060, "tag", { max: 1100 });
+  lab("p.foot.right", 1790, 1060, "tag", { anchor: "end" });
+}
+
+/* ---- The stream and playback (DESIGN.md 2.10) -------------------------------------------------- */
+const Q = new URLSearchParams(location.search);
+let info = { mode: "", file: "" };
+let scenes = [];                  /* {rec, frames} in the stream's order */
+let si = 0, fi = 0;               /* the scene shown, the frame shown */
+let chosen = 1, playing = true;
+let phase = "play";               /* play, hold (the end frame, 4 s), panel (30 s) */
+let phaseStart = 0, panelKey = false, simTick = 0, lastNow = null, shownKey = "";
+
+function index(text) {
+  scenes = [];
+  for (const l of text.split("\n")) {
+    if (!l.startsWith("{")) continue;
+    const r = JSON.parse(l);
+    if (r.t === "scene") scenes.push({ rec: r, frames: [] });
+    else if (r.t === "frame" && scenes.length) scenes[scenes.length - 1].frames.push(r);
+  }
+  scenes = scenes.filter(s => s.frames.length);
+}
+function offered(sc) { return SPEEDS.filter(d => sc && sc.rec.labels && sc.rec.labels["speed." + d]); }
+/* The speed in effect, as a denominator: the chosen one if the scene labels it (else 1), and 1/20
+ * while the frame's slow is 1, unless the chosen one is already that slow. */
+function effective(sc, f) {
+  const off = offered(sc), c = off.includes(chosen) ? chosen : 1;
+  return f && f.slow === 1 && c < 20 && off.includes(20) ? 20 : c;
+}
+function endIndex(sc) {
+  for (let k = sc.frames.length - 1; k >= 0; k--) if (sc.frames[k].why === "end") return k;
+  return sc.frames.length - 1;
+}
+function startScene(i) {
+  si = i; fi = 0; phase = "play"; panelKey = false;
+  simTick = scenes[si].frames[0].tick;
+}
+function showingPanel() { return phase === "panel" || panelKey; }
+
+function draw() {
+  out = []; drawn = {}; tid = 0;
+  const sc = scenes[si];
+  if (!sc) out.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${PAPER}"/>`);
+  else if (showingPanel()) drawPanel(sc);
+  else drawSheet(sc, sc.frames[fi]);
+  sheet.innerHTML = out.join("");
+  measure();
+  flowClaims();
+  separateTicks();
+  placeBlocks();
+}
+function stateKey() {
+  const sc = scenes[si];
+  return sc ? [si, fi, showingPanel(), effective(sc, sc.frames[fi])].join(" ") : "none";
+}
+
+/* The playback clock: one animation frame at wall time now (ms). It only moves the state; step() draws. */
+function advance(now) {
+  if (lastNow === null) lastNow = now;
+  const dt = now - lastNow;
+  lastNow = now;
+  const sc = scenes[si];
+  if (sc && playing && !panelKey) {
+    if (phase === "play") {
+      simTick += dt / effective(sc, sc.frames[fi]);
+      while (fi + 1 < sc.frames.length && sc.frames[fi + 1].tick <= simTick) fi++;
+      if (sc.frames[fi].why === "end") { phase = "hold"; phaseStart = now; }
+    } else if (phase === "hold") {
+      if (now - phaseStart >= 4000) { phase = "panel"; phaseStart = now; }
+    } else if (phase === "panel") {
+      if (now - phaseStart >= 30000 && si + 1 < scenes.length) startScene(si + 1);
+    }
+  }
+}
+function step(now) {
+  advance(now);
+  const key = stateKey();
+  if (key !== shownKey) { draw(); shownKey = key; }
+  requestAnimationFrame(step);
+}
+
+/* What is shown now, drawn, for the dump. */
+function snapshot(a) {
+  const sc = scenes[si];
+  draw();
+  shownKey = stateKey();
+  return { scene: sc.rec.scene, at: a, frame_n: showingPanel() ? null : sc.frames[fi].n, panel: showingPanel(),
+           phase: phase, speed: chosen, drawn: drawn, layout: layout(),
+           resources: performance.getEntriesByType("resource").map(e => e.name), origin: location.origin };
+}
+/* Every frame of the scene, drawn in turn, read back from the DOM (at=all): its texts by key; every shape with
+ * its place in document order and what is topmost at its probe point (shapes(ord)); the clipPaths; and each
+ * text's key, place in document order and x (the clip, drawing-order, topmost and gap-label checks of V4, on
+ * every frame). */
+function allFrames() {
+  const sc = scenes[si], res = [];
+  phase = "play"; panelKey = false;
+  for (fi = 0; fi < sc.frames.length; fi++) {
+    draw();
+    const ord = new Map();
+    [...sheet.querySelectorAll("*")].forEach((e, i) => ord.set(e, i));
+    const tpos = [...sheet.querySelectorAll("text")].map(t => ({ key: t.getAttribute("data-key") || "", ord: ord.get(t),
+                                                                 x: parseFloat(t.getAttribute("x")) }));
+    res.push({ n: sc.frames[fi].n, texts: domTexts(), shapes: shapes(ord), clips: clips(), tpos });
+  }
+  fi = 0;
+  shownKey = "";
+  return { scene: sc.rec.scene, at: "all", frames: res,
+           resources: performance.getEntriesByType("resource").map(e => e.name), origin: location.origin };
+}
+/* One "at" of the URL, drawn still. */
+function still(a) {
+  const sc = scenes[si];
+  phase = "play"; panelKey = false;
+  if (a === "panel") { fi = endIndex(sc); phase = "panel"; }
+  else if (a === "end") fi = endIndex(sc);
+  else {
+    const n = parseInt(a, 10), k = sc.frames.findIndex(f => f.n === n);
+    if (!/^\d+$/.test(a) || k < 0) return { scene: sc.rec.scene, at: a, error: "no frame " + a + " in scene " + sc.rec.scene };
+    fi = k;
+  }
+  return snapshot(a);
+}
+/* The test hook for the pacing (play=<ms>, with dump): play from the start scene for ms of wall time, in
+ * animation frames of 16 ms given to advance() at once, without waiting, and say what is shown then. */
+function played(ms, first) {
+  startScene(first);
+  playing = true; lastNow = null;
+  const t = parseInt(ms, 10);
+  for (let now = 0; now <= t; now += 16) advance(now);
+  return snapshot("play " + ms);
+}
+
+async function start() {
+  /* a static replay page (tools/static_replay.py) carries its stream in the page itself; else the server's */
+  const emb = document.getElementById("stream-embedded");
+  if (emb) {
+    info = { mode: "REPLAY", file: emb.dataset.file, done: true };
+    index(emb.textContent);
+  } else {
+    info = await (await fetch("/info", { cache: "no-store" })).json();
+    index(await (await fetch("/stream?from=0", { cache: "no-store" })).text());
+  }
+  const sp = parseInt(Q.get("speed") || "1", 10);
+  if (SPEEDS.includes(sp)) chosen = sp;
+  if (!scenes.length) { draw(); return; }
+  const want = parseInt(Q.get("scene") || "0", 10);
+  startScene(Math.max(0, scenes.findIndex(s => s.rec.scene === want)));
+  const at = Q.get("at"), play = Q.get("play");
+  if (play && Q.get("dump")) {
+    const first = si, res = play.split(",").map(ms => played(ms, first));
+    playing = false;
+    document.getElementById("dump").textContent = JSON.stringify(res.length === 1 ? res[0] : res);
+    document.title = "drawn";
+    return;
+  }
+  if (at) {
+    playing = false;
+    const res = at === "all" ? [allFrames()] : at.split(",").map(still);
+    if (Q.get("dump")) {
+      document.getElementById("dump").textContent = JSON.stringify(res.length === 1 ? res[0] : res);
+      document.title = "drawn";
+    }
+    return;
+  }
+  requestAnimationFrame(step);
+}
+
+window.addEventListener("keydown", (e) => {
+  const sc = scenes[si];
+  if (!sc) return;
+  if (e.key === " ") { panelKey = false; playing = !playing; e.preventDefault(); }
+  else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    playing = false; panelKey = false; phase = "play";
+    fi = Math.min(sc.frames.length - 1, Math.max(0, fi + (e.key === "ArrowRight" ? 1 : -1)));
+    simTick = sc.frames[fi].tick;
+  } else if (e.key === "PageDown") { if (si + 1 < scenes.length) startScene(si + 1); }
+  else if (e.key === "PageUp") { if (si > 0) startScene(si - 1); }
+  else if (e.key === "Home") { startScene(0); playing = true; }
+  else if (e.key === "s" || e.key === "S") {
+    const off = offered(sc), c = off.includes(chosen) ? chosen : 1;
+    if (off.length) chosen = off[(off.indexOf(c) + 1) % off.length];
+  } else if (/^[1-4]$/.test(e.key)) {
+    const d = SPEEDS[parseInt(e.key, 10) - 1];
+    if (offered(sc).includes(d)) chosen = d;
+  } else if (e.key === "h" || e.key === "H") {
+    if (phase === "panel") { phase = "hold"; playing = false; panelKey = false; }
+    else panelKey = !panelKey;
+  }
+});
+
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+--- a/src/sim/run.c
++++ b/src/sim/run.c
+@@ -137,7 +137,7 @@
+            it has not released and starts no cycle until the restart time */
+         if (k == k_kill) npend = 0;
+         while (fs_cycle_due(t, next_cycle)) {
+-            int dead = scn->has_kill && k >= k_kill && next_cycle < scn->t_restart;
++            int dead = scn->has_kill && k >= k_kill && next_cycle + FS_P < scn->t_restart;   /* DEFECT: back one cycle early */
+             if (!dead) {
+                 struct pend e;
+                 memset(&e, 0, sizeof e);

@@ -1,0 +1,71 @@
+The reference data's release asset (make data-test, PLAN.md decision 54), 2026-12-02
+commit: 4c08041
+== bash -c 
+python3 -c "import sys; print(\"python:\", sys.version.split()[0])"; python3 -c "import numpy" 2>&1 | tail -n 1
+make data-test || exit 1
+echo "== the release asset: $(stat -c %s build/release/foresight-build-data.tar.xz) bytes"
+rm -rf build/unpack-check
+python3 -B -I tools/unpack_build_data.py build/release/foresight-build-data.tar.xz --dest build/unpack-check/data || exit 1
+echo "== the unpacked files against build/data, byte for byte (cmp)"
+n=0; for f in build/data/*; do cmp -s "$f" "build/unpack-check/data/${f##*/}" && n=$((n + 1)); done
+echo "$n of $(ls build/data | wc -l) the same"
+python: 3.12.3
+ModuleNotFoundError: No module named 'numpy'
+./scripts/host_tests.sh tests/host/test_build_data_pack.py
+== tests/host/test_build_data_pack.py
+  ok:   pack: data matching its sums is packed
+  ok:   pack: packing the same data twice gives the same archive, byte for byte
+  ok:   pack: the archive holds the files by their names alone, sorted
+  ok:   pack: each member is a plain file, mode 0644, owner 0, time 0, with the file's bytes
+  ok:   pack: prints the archive's SHA-256
+  ok:   pack: refuses to write over an existing archive
+  ok:   pack: refuses a file whose sum differs, and writes no archive
+  ok:   pack: refuses a file its sums do not list, and writes no archive
+  ok:   pack: refuses data without one of its files, and writes no archive
+  ok:   pack: refuses a sums file with a line it does not understand
+  ok:   pack: refuses a sums line naming a file below a folder of build/data
+  ok:   unpack: the archive's files, with their bytes, and no others
+  ok:   unpack: nothing but the destination is left (no temporary folder)
+  ok:   unpack: refuses a destination that exists, and leaves it as it was
+  ok:   unpack: refuses a destination that exists as an empty folder (a rename would replace it)
+  ok:   unpack refuses an archive whose SHA-256 is not the one given
+  ok:   unpack refusing an archive whose SHA-256 is not the one given makes no destination and leaves nothing behind
+  ok:   unpack refuses an archive with a file its sums do not list
+  ok:   unpack refusing an archive with a file its sums do not list makes no destination and leaves nothing behind
+  ok:   unpack refuses a member named with ".."
+  ok:   unpack refusing a member named with ".." makes no destination and leaves nothing behind
+  ok:   unpack refuses a member named with an absolute path
+  ok:   unpack refusing a member named with an absolute path makes no destination and leaves nothing behind
+  ok:   unpack refuses a member below a folder
+  ok:   unpack refusing a member below a folder makes no destination and leaves nothing behind
+  ok:   unpack refuses a member whose bytes do not match its sum
+  ok:   unpack refusing a member whose bytes do not match its sum makes no destination and leaves nothing behind
+  ok:   unpack refuses an archive without one of the files
+  ok:   unpack refusing an archive without one of the files makes no destination and leaves nothing behind
+  ok:   unpack refuses an archive with a file twice
+  ok:   unpack refusing an archive with a file twice makes no destination and leaves nothing behind
+  ok:   unpack refuses a member that is a symbolic link
+  ok:   unpack refusing a member that is a symbolic link makes no destination and leaves nothing behind
+  ok:   unpack refuses a link to a file with the same bytes
+  ok:   unpack refusing a link to a file with the same bytes makes no destination and leaves nothing behind
+  ok:   unpack refuses a file that is not an xz tar
+  ok:   unpack refusing a file that is not an xz tar makes no destination and leaves nothing behind
+  ok:   unpack refuses with a sums file it does not understand
+  ok:   unpack refusing with a sums file it does not understand makes no destination and leaves nothing behind
+  ok:   tests/data/build-data.sha256: 22 files of build/data, one per line
+  ok:   tests/data/build-data-archive.sha256: one line, the SHA-256 of foresight-build-data.tar.xz
+test_build_data_pack: 41 passed, 0 failed
+host tests: all passed
+== the release asset: 105244168 bytes
+unpack_build_data: build/release/foresight-build-data.tar.xz (sha256 f596fcaf7e35827e03cd47cbf16e9c5afac26a586f65c37bebcc584dda340aeb, as tests/data/build-data-archive.sha256 gives it): 22 files into build/unpack-check/data, each with the SHA-256 tests/data/build-data.sha256 gives it
+== the unpacked files against build/data, byte for byte (cmp)
+22 of 22 the same
+== bash -c 
+python3 -c "import sys; print(\"python:\", sys.version.split()[0])"; python3 -c "import numpy" 2>&1 | tail -n 1
+make data-test || exit 1
+echo "== the release asset: $(stat -c %s build/release/foresight-build-data.tar.xz) bytes"
+rm -rf build/unpack-check
+python3 -B -I tools/unpack_build_data.py build/release/foresight-build-data.tar.xz --dest build/unpack-check/data || exit 1
+echo "== the unpacked files against build/data, byte for byte (cmp)"
+n=0; for f in build/data/*; do cmp -s "$f" "build/unpack-check/data/${f##*/}" && n=$((n + 1)); done
+echo "$n of $(ls build/data | wc -l) the same" status 0

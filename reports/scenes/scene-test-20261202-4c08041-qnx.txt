@@ -1,0 +1,1074 @@
+Stream test (tests/host/test_scene_stream.py, viewer/DESIGN.md 6.1) on reports/scenes/qnx-20261202-4c08041.jsonl.gz, 2026-12-02
+commit: 4c08041
+== make scene-test STREAM=reports/scenes/qnx-20261202-4c08041.jsonl.gz
+python3 -B -I tests/host/test_scene_stream.py reports/scenes/qnx-20261202-4c08041.jsonl.gz
+stream: reports/scenes/qnx-20261202-4c08041.jsonl.gz
+fs_equiv on the five scenarios: 20 runs; build/equiv-host.txt: 1204 runs
+  ok:   S1 the stream ends with a newline
+  ok:   S1 every line is valid UTF-8
+  ok:   S1 every line starts with {
+  ok:   S1 every line is one JSON object
+  ok:   S1 only scene, frame and event lines
+  ok:   S1 "²" appears as itself (its two UTF-8 bytes), never escaped or re-encoded
+  ok:   S2 five scenes, 1 to 5 in order, each starting with its scene line
+  ok:   scene 1: present
+  ok:   scene 1: the reference records exist
+  ok:   S2 scene 1: t
+  ok:   S2 scene 1: demo
+  ok:   S2 scene 1: scene
+  ok:   S2 scene 1: of
+  ok:   S2 scene 1: seed
+  ok:   S2 scene 1: cls
+  ok:   S2 scene 1: hazard
+  ok:   S2 scene 1: title
+  ok:   S2 scene 1: common
+  ok:   S2 scene 1: common_src
+  ok:   S2 scene 1: rates_src
+  ok:   S2 scene 1: vehicles
+  ok:   S2 scene 1: frame_ticks
+  ok:   S2 scene 1: a recording, not the fixture
+  ok:   S2 scene 1: source
+  ok:   S2 scene 1: the window (s0 = the hazard x - 40 m, 50 m long)
+  ok:   S2 scene 1: the parked cars from -5 to 55 m
+  ok:   S2 scene 1: every fixed label exactly as DESIGN.md 2.4 to 2.7, 4.1, 4.3
+  ok:   S2 scene 1: kill is null
+  ok:   S12 scene 1: the panel texts exactly as DESIGN.md 5
+  ok:   S12 scene 1: p.c5 names kill 3050010 and decision 19's reason (a killed AI cannot deliver a cycle begun in the kill's tick), as decision 22 asks
+  ok:   S12 scene 1: foot.right names kill 3050010 and points to the panel's explanation, as decision 22 asks
+  ok:   S3 scene 1: exactly one end frame, the last frame, at show_end
+  ok:   S3 scene 1: frames numbered from 1, consecutive
+  ok:   S3/S4 scene 1: frame and event ticks in order (non-decreasing)
+  ok:   S3 scene 1: a frame at every 5th tick from 0 to show_end and at every event tick up to it, one each
+  ok:   S3 scene 1: why is event exactly at the ticks with events
+  ok:   S3 scene 1: each event up to show_end comes just before the frame of its tick
+  ok:   S3 scene 1: the events after show_end come after the end frame
+  ok:   S3 scene 1: show_end obeys its rule (every vehicle ended or at 50 m there, not at any frame before)
+  ok:   S3 scene 1: show.end event at show_end
+  ok:   S3 scene 1: the end frame shows the vehicles as the frame at show_end
+  ok:   S3 scene 1: the end frame: finished, no AI texts, slow 0, AI bar 0
+  ok:   S3 scene 1: the slow window by the rule of 4.2, and as DESIGN.md gives it
+  ok:   S3 scene 1: slow.start and slow.end at the window
+  ok:   S3 scene 1: each frame's slow flag follows the window
+  ok:   S4 scene 1 normal: one end event
+  ok:   S4 scene 1 normal: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 1 normal: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 1 normal: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 1 normal: impact 12 ulp, v_end 12 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 1 normal: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 1 normal: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 1 normal: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 1 normal: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 1 normal: and DESIGN.md 4.4's
+  ok:   S7 scene 1 normal: the end frame's word and detail
+  ok:   S11 scene 1 normal: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 1 normal: digest equals build/equiv-host.txt's
+  ok:   S4 scene 1 normal: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 1 normal: react at t_hz + 271 ms, with ms 271
+  ok:   S4 scene 1 normal: steer.first at t_hz + 1471 ms, with ms 1471
+  ok:   S4 scene 1 normal: brake.first at t_hz + 271 ms, with ms 271
+  ok:   S4 scene 1 normal: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 1 normal: steer.first at tick 2888 by a source word
+  ok:   S4 scene 1 normal: brake.first at tick 1688 by a source word
+  ok:   S4 scene 1 normal: hard.start at tick 2188 by a source word
+  ok:   S4 scene 1 normal: hard.start at tick 2788 by a source word
+  ok:   S4 scene 1 normal: hard.start at tick 3388 by a source word
+  ok:   S4 scene 1 normal: hard.end at tick 2587 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 normal: hard.end at tick 2987 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 normal: hard.end at tick 3627 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 normal: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 1 normal: cmd.adopt events
+  ok:   S4 scene 1 brake-lane: one end event
+  ok:   S4 scene 1 brake-lane: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 1 brake-lane: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 1 brake-lane: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 1 brake-lane: impact 1 ulp, v_end 1 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 1 brake-lane: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 1 brake-lane: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 1 brake-lane: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 1 brake-lane: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 1 brake-lane: and DESIGN.md 4.4's
+  ok:   S7 scene 1 brake-lane: the end frame's word and detail
+  ok:   S11 scene 1 brake-lane: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 1 brake-lane: digest equals build/equiv-host.txt's
+  ok:   S4 scene 1 brake-lane: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 1 brake-lane: react at t_hz + 271 ms, with ms 271
+  ok:   S4 scene 1 brake-lane: steer.first at t_hz + 1471 ms, with ms 1471
+  ok:   S4 scene 1 brake-lane: brake.first at t_hz + 271 ms, with ms 271
+  ok:   S4 scene 1 brake-lane: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 1 brake-lane: steer.first at tick 2888 by a source word
+  ok:   S4 scene 1 brake-lane: brake.first at tick 1688 by a source word
+  ok:   S4 scene 1 brake-lane: hard.start at tick 2075 by a source word
+  ok:   S4 scene 1 brake-lane: hard.start at tick 2788 by a source word
+  ok:   S4 scene 1 brake-lane: hard.start at tick 3188 by a source word
+  ok:   S4 scene 1 brake-lane: hard.start at tick 3588 by a source word
+  ok:   S4 scene 1 brake-lane: hard.end at tick 2587 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 brake-lane: hard.end at tick 2987 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 brake-lane: hard.end at tick 3387 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 brake-lane: hard.end at tick 3671 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 brake-lane: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 1 brake-lane: rule triggers and releases alternate
+  ok:   S4 scene 1 brake-lane: cmd.adopt events
+  ok:   S4 scene 1 brake-ttc-hand: one end event
+  ok:   S4 scene 1 brake-ttc-hand: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 1 brake-ttc-hand: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 1 brake-ttc-hand: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 1 brake-ttc-hand: impact 1 ulp, v_end 1 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 1 brake-ttc-hand: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 1 brake-ttc-hand: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 1 brake-ttc-hand: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 1 brake-ttc-hand: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 1 brake-ttc-hand: and DESIGN.md 4.4's
+  ok:   S7 scene 1 brake-ttc-hand: the end frame's word and detail
+  ok:   S11 scene 1 brake-ttc-hand: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 1 brake-ttc-hand: digest equals build/equiv-host.txt's
+  ok:   S4 scene 1 brake-ttc-hand: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 1 brake-ttc-hand: react at t_hz + 271 ms, with ms 271
+  ok:   S4 scene 1 brake-ttc-hand: steer.first at t_hz + 1471 ms, with ms 1471
+  ok:   S4 scene 1 brake-ttc-hand: brake.first at t_hz + 271 ms, with ms 271
+  ok:   S4 scene 1 brake-ttc-hand: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 1 brake-ttc-hand: steer.first at tick 2888 by a source word
+  ok:   S4 scene 1 brake-ttc-hand: brake.first at tick 1688 by a source word
+  ok:   S4 scene 1 brake-ttc-hand: hard.start at tick 2075 by a source word
+  ok:   S4 scene 1 brake-ttc-hand: hard.start at tick 2788 by a source word
+  ok:   S4 scene 1 brake-ttc-hand: hard.start at tick 3188 by a source word
+  ok:   S4 scene 1 brake-ttc-hand: hard.start at tick 3588 by a source word
+  ok:   S4 scene 1 brake-ttc-hand: hard.end at tick 2587 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 brake-ttc-hand: hard.end at tick 2987 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 brake-ttc-hand: hard.end at tick 3387 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 brake-ttc-hand: hard.end at tick 3671 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 brake-ttc-hand: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 1 brake-ttc-hand: rule triggers and releases alternate
+  ok:   S4 scene 1 brake-ttc-hand: the first rule.trigger at the reference's trig
+  ok:   S4 scene 1 brake-ttc-hand: cmd.adopt events
+  ok:   S4 scene 1 foresight: one end event
+  ok:   S4 scene 1 foresight: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 1 foresight: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 1 foresight: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 1 foresight: impact 0 ulp, v_end 429 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 1 foresight: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 1 foresight: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 1 foresight: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 1 foresight: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 1 foresight: and DESIGN.md 4.4's
+  ok:   S7 scene 1 foresight: the end frame's word and detail
+  ok:   S11 scene 1 foresight: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 1 foresight: digest equals build/equiv-host.txt's
+  ok:   S4 scene 1 foresight: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 1 foresight: react at t_hz + 271 ms, with ms 271
+  ok:   S4 scene 1 foresight: steer.first at t_hz + 386 ms, with ms 386
+  ok:   S4 scene 1 foresight: brake.first at t_hz + 271 ms, with ms 271
+  ok:   S4 scene 1 foresight: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 1 foresight: steer.first at tick 1803 by a source word
+  ok:   S4 scene 1 foresight: brake.first at tick 1688 by a source word
+  ok:   S4 scene 1 foresight: hard.start at tick 2188 by a source word
+  ok:   S4 scene 1 foresight: hard.end at tick 2788 with a_min at -5 m/s² or below
+  ok:   S4 scene 1 foresight: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 1 foresight: cmd.adopt events
+  ok:   S4 scene 1 foresight: reflex.adopt events, as many as fs_equiv counts reflexes
+  ok:   S4 scene 1 foresight: the mode events chain (each from the mode before), and the ticks in each mode equal the loop's counts
+  ok:   S4 scene 1: no AI death events
+  ok:   S4 scene 1: only the event types of DESIGN.md 3.4
+  ok:   S4 scene 1: veh -1 exactly for the scene-wide events
+  ok:   S9 scene 1: cmd.adopt at the same ticks for the four vehicles, while each runs
+  ok:   S9 scene 1: while the AI runs, a command every 100 ticks (its cycle)
+  ok:   S9 scene 1: the cmd.adopt ticks are the release ticks of the AI's cycles from the scenario's phase (src/common/fs_sched.h), none lost to the kill
+  ok:   S9 scene 1: top.due and nums.ai_bar follow the cmd.adopt ticks
+  ok:   S9 scene 1: the AI's state words follow ai.killed, ai.restart, ai.first
+  ok:   S3 scene 1: frames: top.left (hazard not seen / seen +s, from the first hazard.seen)
+  ok:   S3 scene 1: frames: each row's word and detail while running (DRIVING / BRAKING) and after its end
+  ok:   S3 scene 1: frames: each running speed "%.0f km/h" is the frame's own v (DESIGN 3.5)
+  ok:   S3 scene 1: frames: each vehicle's end and hit from its end event's tick
+  ok:   S3 scene 1: frames: each strip's ticks from the events, at the vehicle's front at that tick
+  ok:   S3 scene 1: frames: foresight's mode from the mode events; -1 for the others
+  ok:   S3 scene 1: frames: the hazard: its word; absent before it appears; hit from the end
+  ok:   S3 scene 1: frames: the stats slots by the rule of DESIGN.md 3.5, from the events
+  ok:   S3 scene 1: frames: sources and reflex states are words of DESIGN.md 3.3
+  ok:   S3 scene 1: frames: only the frame texts of DESIGN.md 2.5 and 2.6
+  ok:   S10 scene 1 normal: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 1 normal: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 1 brake-lane: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 1 brake-lane: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 1 brake-ttc-hand: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 1 brake-ttc-hand: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 1 foresight: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 1 foresight: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S13 scene 1 normal: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 1 normal: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 1 normal: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 1 normal: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 1 normal: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 1 normal: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 1 brake-lane: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 1 brake-lane: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 1 brake-lane: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 1 brake-lane: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 1 brake-lane: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 1 brake-lane: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 1 brake-ttc-hand: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 1 brake-ttc-hand: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 1 brake-ttc-hand: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 1 brake-ttc-hand: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 1 brake-ttc-hand: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 1 brake-ttc-hand: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 1 foresight: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 1 foresight: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 1 foresight: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 1 foresight: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 1 foresight: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 1 foresight: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S12 scene 1: no field named ms (the reaction events' ms is the simulated time since seen), no wall-clock or run-time field
+  ok:   scene 2: present
+  ok:   scene 2: the reference records exist
+  ok:   S2 scene 2: t
+  ok:   S2 scene 2: demo
+  ok:   S2 scene 2: scene
+  ok:   S2 scene 2: of
+  ok:   S2 scene 2: seed
+  ok:   S2 scene 2: cls
+  ok:   S2 scene 2: hazard
+  ok:   S2 scene 2: title
+  ok:   S2 scene 2: common
+  ok:   S2 scene 2: common_src
+  ok:   S2 scene 2: rates_src
+  ok:   S2 scene 2: vehicles
+  ok:   S2 scene 2: frame_ticks
+  ok:   S2 scene 2: a recording, not the fixture
+  ok:   S2 scene 2: source
+  ok:   S2 scene 2: the window (s0 = the hazard x - 40 m, 50 m long)
+  ok:   S2 scene 2: the parked cars from -5 to 55 m
+  ok:   S2 scene 2: every fixed label exactly as DESIGN.md 2.4 to 2.7, 4.1, 4.3
+  ok:   S2 scene 2: kill is null
+  ok:   S12 scene 2: the panel texts exactly as DESIGN.md 5
+  ok:   S12 scene 2: p.c5 names kill 3050010 and decision 19's reason (a killed AI cannot deliver a cycle begun in the kill's tick), as decision 22 asks
+  ok:   S12 scene 2: foot.right names kill 3050010 and points to the panel's explanation, as decision 22 asks
+  ok:   S3 scene 2: exactly one end frame, the last frame, at show_end
+  ok:   S3 scene 2: frames numbered from 1, consecutive
+  ok:   S3/S4 scene 2: frame and event ticks in order (non-decreasing)
+  ok:   S3 scene 2: a frame at every 5th tick from 0 to show_end and at every event tick up to it, one each
+  ok:   S3 scene 2: why is event exactly at the ticks with events
+  ok:   S3 scene 2: each event up to show_end comes just before the frame of its tick
+  ok:   S3 scene 2: the events after show_end come after the end frame
+  ok:   S3 scene 2: show_end obeys its rule (every vehicle ended or at 50 m there, not at any frame before)
+  ok:   S3 scene 2: show.end event at show_end
+  ok:   S3 scene 2: the end frame shows the vehicles as the frame at show_end
+  ok:   S3 scene 2: the end frame: finished, no AI texts, slow 0, AI bar 0
+  ok:   S3 scene 2: the slow window by the rule of 4.2, and as DESIGN.md gives it
+  ok:   S3 scene 2: slow.start and slow.end at the window
+  ok:   S3 scene 2: each frame's slow flag follows the window
+  ok:   S4 scene 2 normal: one end event
+  ok:   S4 scene 2 normal: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 2 normal: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 2 normal: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 2 normal: impact 0 ulp, v_end 0 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 2 normal: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 2 normal: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 2 normal: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 2 normal: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 2 normal: and DESIGN.md 4.4's
+  ok:   S7 scene 2 normal: the end frame's word and detail
+  ok:   S11 scene 2 normal: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 2 normal: digest equals build/equiv-host.txt's
+  ok:   S4 scene 2 normal: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 2 normal: react at t_hz + 107 ms, with ms 107
+  ok:   S4 scene 2 normal: steer.first at t_hz + 207 ms, with ms 207
+  ok:   S4 scene 2 normal: no brake.first (none in the reference)
+  ok:   S4 scene 2 normal: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 2 normal: steer.first at tick 5405 by a source word
+  ok:   S4 scene 2 normal: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 2 normal: cmd.adopt events
+  ok:   S4 scene 2 brake-lane: one end event
+  ok:   S4 scene 2 brake-lane: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 2 brake-lane: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 2 brake-lane: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 2 brake-lane: impact 0 ulp, v_end 0 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 2 brake-lane: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 2 brake-lane: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 2 brake-lane: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 2 brake-lane: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 2 brake-lane: and DESIGN.md 4.4's
+  ok:   S7 scene 2 brake-lane: the end frame's word and detail
+  ok:   S11 scene 2 brake-lane: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 2 brake-lane: digest equals build/equiv-host.txt's
+  ok:   S4 scene 2 brake-lane: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 2 brake-lane: react at t_hz + 107 ms, with ms 107
+  ok:   S4 scene 2 brake-lane: steer.first at t_hz + 207 ms, with ms 207
+  ok:   S4 scene 2 brake-lane: no brake.first (none in the reference)
+  ok:   S4 scene 2 brake-lane: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 2 brake-lane: steer.first at tick 5405 by a source word
+  ok:   S4 scene 2 brake-lane: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 2 brake-lane: rule triggers and releases alternate
+  ok:   S4 scene 2 brake-lane: cmd.adopt events
+  ok:   S4 scene 2 brake-ttc-hand: one end event
+  ok:   S4 scene 2 brake-ttc-hand: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 2 brake-ttc-hand: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 2 brake-ttc-hand: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 2 brake-ttc-hand: impact 0 ulp, v_end 0 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 2 brake-ttc-hand: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 2 brake-ttc-hand: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 2 brake-ttc-hand: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 2 brake-ttc-hand: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 2 brake-ttc-hand: and DESIGN.md 4.4's
+  ok:   S7 scene 2 brake-ttc-hand: the end frame's word and detail
+  ok:   S11 scene 2 brake-ttc-hand: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 2 brake-ttc-hand: digest equals build/equiv-host.txt's
+  ok:   S4 scene 2 brake-ttc-hand: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 2 brake-ttc-hand: react at t_hz + 160 ms, with ms 160
+  ok:   S4 scene 2 brake-ttc-hand: no steer.first (none in the reference)
+  ok:   S4 scene 2 brake-ttc-hand: no brake.first (none in the reference)
+  ok:   S4 scene 2 brake-ttc-hand: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 2 brake-ttc-hand: hard.start at tick 2528 by a source word
+  ok:   S4 scene 2 brake-ttc-hand: hard.end at tick 2704 with a_min at -5 m/s² or below
+  ok:   S4 scene 2 brake-ttc-hand: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 2 brake-ttc-hand: the jumpy rule's hard braking starts at its trigger, tick 2528
+  ok:   S4 scene 2 brake-ttc-hand: rule triggers and releases alternate
+  ok:   S4 scene 2 brake-ttc-hand: the first rule.trigger at the reference's trig
+  ok:   S4 scene 2 brake-ttc-hand: cmd.adopt events
+  ok:   S4 scene 2 foresight: one end event
+  ok:   S4 scene 2 foresight: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 2 foresight: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 2 foresight: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 2 foresight: impact 0 ulp, v_end 0 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 2 foresight: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 2 foresight: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 2 foresight: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 2 foresight: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 2 foresight: and DESIGN.md 4.4's
+  ok:   S7 scene 2 foresight: the end frame's word and detail
+  ok:   S11 scene 2 foresight: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 2 foresight: digest equals build/equiv-host.txt's
+  ok:   S4 scene 2 foresight: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 2 foresight: react at t_hz + 107 ms, with ms 107
+  ok:   S4 scene 2 foresight: steer.first at t_hz + 207 ms, with ms 207
+  ok:   S4 scene 2 foresight: no brake.first (none in the reference)
+  ok:   S4 scene 2 foresight: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 2 foresight: steer.first at tick 5405 by a source word
+  ok:   S4 scene 2 foresight: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 2 foresight: cmd.adopt events
+  ok:   S4 scene 2 foresight: reflex.adopt events, as many as fs_equiv counts reflexes
+  ok:   S4 scene 2 foresight: the mode events chain (each from the mode before), and the ticks in each mode equal the loop's counts
+  ok:   S4 scene 2: no AI death events
+  ok:   S4 scene 2: only the event types of DESIGN.md 3.4
+  ok:   S4 scene 2: veh -1 exactly for the scene-wide events
+  ok:   S9 scene 2: cmd.adopt at the same ticks for the four vehicles, while each runs
+  ok:   S9 scene 2: while the AI runs, a command every 100 ticks (its cycle)
+  ok:   S9 scene 2: the cmd.adopt ticks are the release ticks of the AI's cycles from the scenario's phase (src/common/fs_sched.h), none lost to the kill
+  ok:   S9 scene 2: top.due and nums.ai_bar follow the cmd.adopt ticks
+  ok:   S9 scene 2: the AI's state words follow ai.killed, ai.restart, ai.first
+  ok:   S3 scene 2: frames: top.left (hazard not seen / seen +s, from the first hazard.seen)
+  ok:   S3 scene 2: frames: each row's word and detail while running (DRIVING / BRAKING) and after its end
+  ok:   S3 scene 2: frames: each running speed "%.0f km/h" is the frame's own v (DESIGN 3.5)
+  ok:   S3 scene 2: frames: each vehicle's end and hit from its end event's tick
+  ok:   S3 scene 2: frames: each strip's ticks from the events, at the vehicle's front at that tick
+  ok:   S3 scene 2: frames: foresight's mode from the mode events; -1 for the others
+  ok:   S3 scene 2: frames: the hazard: its word; absent before it appears; hit from the end
+  ok:   S3 scene 2: frames: the stats slots by the rule of DESIGN.md 3.5, from the events
+  ok:   S3 scene 2: frames: sources and reflex states are words of DESIGN.md 3.3
+  ok:   S3 scene 2: frames: only the frame texts of DESIGN.md 2.5 and 2.6
+  ok:   S10 scene 2 normal: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 2 normal: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 2 brake-lane: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 2 brake-lane: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 2 brake-ttc-hand: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 2 brake-ttc-hand: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 2 foresight: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 2 foresight: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S13 scene 2 normal: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 2 normal: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 2 normal: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 2 normal: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 2 normal: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 2 normal: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 2 brake-lane: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 2 brake-lane: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 2 brake-lane: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 2 brake-lane: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 2 brake-lane: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 2 brake-lane: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 2 brake-ttc-hand: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 2 brake-ttc-hand: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 2 brake-ttc-hand: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 2 brake-ttc-hand: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 2 brake-ttc-hand: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 2 brake-ttc-hand: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 2 foresight: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 2 foresight: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 2 foresight: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 2 foresight: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 2 foresight: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 2 foresight: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S12 scene 2: no field named ms (the reaction events' ms is the simulated time since seen), no wall-clock or run-time field
+  ok:   scene 3: present
+  ok:   scene 3: the reference records exist
+  ok:   S2 scene 3: t
+  ok:   S2 scene 3: demo
+  ok:   S2 scene 3: scene
+  ok:   S2 scene 3: of
+  ok:   S2 scene 3: seed
+  ok:   S2 scene 3: cls
+  ok:   S2 scene 3: hazard
+  ok:   S2 scene 3: title
+  ok:   S2 scene 3: common
+  ok:   S2 scene 3: common_src
+  ok:   S2 scene 3: rates_src
+  ok:   S2 scene 3: vehicles
+  ok:   S2 scene 3: frame_ticks
+  ok:   S2 scene 3: a recording, not the fixture
+  ok:   S2 scene 3: source
+  ok:   S2 scene 3: the window (s0 = the hazard x - 40 m, 50 m long)
+  ok:   S2 scene 3: the parked cars from -5 to 55 m
+  ok:   S2 scene 3: every fixed label exactly as DESIGN.md 2.4 to 2.7, 4.1, 4.3
+  ok:   S2 scene 3: kill is null
+  ok:   S12 scene 3: the panel texts exactly as DESIGN.md 5
+  ok:   S12 scene 3: p.c5 names kill 3050010 and decision 19's reason (a killed AI cannot deliver a cycle begun in the kill's tick), as decision 22 asks
+  ok:   S12 scene 3: foot.right names kill 3050010 and points to the panel's explanation, as decision 22 asks
+  ok:   S3 scene 3: exactly one end frame, the last frame, at show_end
+  ok:   S3 scene 3: frames numbered from 1, consecutive
+  ok:   S3/S4 scene 3: frame and event ticks in order (non-decreasing)
+  ok:   S3 scene 3: a frame at every 5th tick from 0 to show_end and at every event tick up to it, one each
+  ok:   S3 scene 3: why is event exactly at the ticks with events
+  ok:   S3 scene 3: each event up to show_end comes just before the frame of its tick
+  ok:   S3 scene 3: the events after show_end come after the end frame
+  ok:   S3 scene 3: show_end obeys its rule (every vehicle ended or at 50 m there, not at any frame before)
+  ok:   S3 scene 3: show.end event at show_end
+  ok:   S3 scene 3: the end frame shows the vehicles as the frame at show_end
+  ok:   S3 scene 3: the end frame: finished, no AI texts, slow 0, AI bar 0
+  ok:   S3 scene 3: the slow window by the rule of 4.2, and as DESIGN.md gives it
+  ok:   S3 scene 3: slow.start and slow.end at the window
+  ok:   S3 scene 3: each frame's slow flag follows the window
+  ok:   S4 scene 3 normal: one end event
+  ok:   S4 scene 3 normal: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 3 normal: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 3 normal: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 3 normal: impact 3 ulp, v_end 3 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 3 normal: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 3 normal: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 3 normal: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 3 normal: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 3 normal: and DESIGN.md 4.4's
+  ok:   S7 scene 3 normal: the end frame's word and detail
+  ok:   S11 scene 3 normal: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 3 normal: digest equals build/equiv-host.txt's
+  ok:   S4 scene 3 normal: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 3 normal: react at t_hz + 147 ms, with ms 147
+  ok:   S4 scene 3 normal: steer.first at t_hz + 147 ms, with ms 147
+  ok:   S4 scene 3 normal: brake.first at t_hz + 247 ms, with ms 247
+  ok:   S4 scene 3 normal: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 3 normal: steer.first at tick 3844 by a source word
+  ok:   S4 scene 3 normal: brake.first at tick 3944 by a source word
+  ok:   S4 scene 3 normal: hard.start at tick 4444 by a source word
+  ok:   S4 scene 3 normal: hard.end at tick 4543 with a_min at -5 m/s² or below
+  ok:   S4 scene 3 normal: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 3 normal: cmd.adopt events
+  ok:   S4 scene 3 brake-lane: one end event
+  ok:   S4 scene 3 brake-lane: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 3 brake-lane: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 3 brake-lane: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 3 brake-lane: impact 3 ulp, v_end 3 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 3 brake-lane: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 3 brake-lane: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 3 brake-lane: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 3 brake-lane: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 3 brake-lane: and DESIGN.md 4.4's
+  ok:   S7 scene 3 brake-lane: the end frame's word and detail
+  ok:   S11 scene 3 brake-lane: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 3 brake-lane: digest equals build/equiv-host.txt's
+  ok:   S4 scene 3 brake-lane: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 3 brake-lane: react at t_hz + 4 ms, with ms 4
+  ok:   S4 scene 3 brake-lane: steer.first at t_hz + 147 ms, with ms 147
+  ok:   S4 scene 3 brake-lane: brake.first at t_hz + 4 ms, with ms 4
+  ok:   S4 scene 3 brake-lane: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 3 brake-lane: steer.first at tick 3844 by a source word
+  ok:   S4 scene 3 brake-lane: brake.first at tick 3701 by a source word
+  ok:   S4 scene 3 brake-lane: hard.start at tick 3701 by a source word
+  ok:   S4 scene 3 brake-lane: hard.end at tick 3843 with a_min at -5 m/s² or below
+  ok:   S4 scene 3 brake-lane: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 3 brake-lane: rule triggers and releases alternate
+  ok:   S4 scene 3 brake-lane: cmd.adopt events
+  ok:   S4 scene 3 brake-ttc-hand: one end event
+  ok:   S4 scene 3 brake-ttc-hand: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 3 brake-ttc-hand: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 3 brake-ttc-hand: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 3 brake-ttc-hand: impact 8 ulp, v_end 8 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 3 brake-ttc-hand: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 3 brake-ttc-hand: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 3 brake-ttc-hand: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 3 brake-ttc-hand: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 3 brake-ttc-hand: and DESIGN.md 4.4's
+  ok:   S7 scene 3 brake-ttc-hand: the end frame's word and detail
+  ok:   S11 scene 3 brake-ttc-hand: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 3 brake-ttc-hand: digest equals build/equiv-host.txt's
+  ok:   S4 scene 3 brake-ttc-hand: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 3 brake-ttc-hand: react at t_hz + 4 ms, with ms 4
+  ok:   S4 scene 3 brake-ttc-hand: steer.first at t_hz + 126 ms, with ms 126
+  ok:   S4 scene 3 brake-ttc-hand: brake.first at t_hz + 4 ms, with ms 4
+  ok:   S4 scene 3 brake-ttc-hand: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 3 brake-ttc-hand: steer.first at tick 3944 by a source word
+  ok:   S4 scene 3 brake-ttc-hand: brake.first at tick 3822 by a source word
+  ok:   S4 scene 3 brake-ttc-hand: hard.start at tick 1648 by a source word
+  ok:   S4 scene 3 brake-ttc-hand: hard.start at tick 3822 by a source word
+  ok:   S4 scene 3 brake-ttc-hand: hard.end at tick 1843 with a_min at -5 m/s² or below
+  ok:   S4 scene 3 brake-ttc-hand: hard.end at tick 3943 with a_min at -5 m/s² or below
+  ok:   S4 scene 3 brake-ttc-hand: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 3 brake-ttc-hand: the jumpy rule's hard braking starts at its trigger, tick 1648
+  ok:   S4 scene 3 brake-ttc-hand: rule triggers and releases alternate
+  ok:   S4 scene 3 brake-ttc-hand: the first rule.trigger at the reference's trig
+  ok:   S4 scene 3 brake-ttc-hand: cmd.adopt events
+  ok:   S4 scene 3 foresight: one end event
+  ok:   S4 scene 3 foresight: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 3 foresight: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 3 foresight: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 3 foresight: impact 0 ulp, v_end 4 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 3 foresight: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 3 foresight: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 3 foresight: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 3 foresight: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 3 foresight: and DESIGN.md 4.4's
+  ok:   S7 scene 3 foresight: the end frame's word and detail
+  ok:   S11 scene 3 foresight: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 3 foresight: digest equals build/equiv-host.txt's
+  ok:   S4 scene 3 foresight: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 3 foresight: react at t_hz + 4 ms, with ms 4
+  ok:   S4 scene 3 foresight: steer.first at t_hz + 4 ms, with ms 4
+  ok:   S4 scene 3 foresight: brake.first at t_hz + 4 ms, with ms 4
+  ok:   S4 scene 3 foresight: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 3 foresight: steer.first at tick 3701 by a source word
+  ok:   S4 scene 3 foresight: brake.first at tick 3701 by a source word
+  ok:   S4 scene 3 foresight: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 3 foresight: cmd.adopt events
+  ok:   S4 scene 3 foresight: reflex.adopt events, as many as fs_equiv counts reflexes
+  ok:   S4 scene 3 foresight: the mode events chain (each from the mode before), and the ticks in each mode equal the loop's counts
+  ok:   S4 scene 3: no AI death events
+  ok:   S4 scene 3: only the event types of DESIGN.md 3.4
+  ok:   S4 scene 3: veh -1 exactly for the scene-wide events
+  ok:   S9 scene 3: cmd.adopt at the same ticks for the four vehicles, while each runs
+  ok:   S9 scene 3: while the AI runs, a command every 100 ticks (its cycle)
+  ok:   S9 scene 3: the cmd.adopt ticks are the release ticks of the AI's cycles from the scenario's phase (src/common/fs_sched.h), none lost to the kill
+  ok:   S9 scene 3: top.due and nums.ai_bar follow the cmd.adopt ticks
+  ok:   S9 scene 3: the AI's state words follow ai.killed, ai.restart, ai.first
+  ok:   S3 scene 3: frames: top.left (hazard not seen / seen +s, from the first hazard.seen)
+  ok:   S3 scene 3: frames: each row's word and detail while running (DRIVING / BRAKING) and after its end
+  ok:   S3 scene 3: frames: each running speed "%.0f km/h" is the frame's own v (DESIGN 3.5)
+  ok:   S3 scene 3: frames: each vehicle's end and hit from its end event's tick
+  ok:   S3 scene 3: frames: each strip's ticks from the events, at the vehicle's front at that tick
+  ok:   S3 scene 3: frames: foresight's mode from the mode events; -1 for the others
+  ok:   S3 scene 3: frames: the hazard: its word; absent before it appears; hit from the end
+  ok:   S3 scene 3: frames: the stats slots by the rule of DESIGN.md 3.5, from the events
+  ok:   S3 scene 3: frames: sources and reflex states are words of DESIGN.md 3.3
+  ok:   S3 scene 3: frames: only the frame texts of DESIGN.md 2.5 and 2.6
+  ok:   S10 scene 3 normal: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 3 normal: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 3 brake-lane: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 3 brake-lane: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 3 brake-ttc-hand: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 3 brake-ttc-hand: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 3 foresight: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 3 foresight: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S13 scene 3 normal: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 3 normal: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 3 normal: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 3 normal: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 3 normal: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 3 normal: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 3 brake-lane: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 3 brake-lane: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 3 brake-lane: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 3 brake-lane: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 3 brake-lane: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 3 brake-lane: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 3 brake-ttc-hand: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 3 brake-ttc-hand: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 3 brake-ttc-hand: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 3 brake-ttc-hand: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 3 brake-ttc-hand: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 3 brake-ttc-hand: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 3 foresight: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 3 foresight: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 3 foresight: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 3 foresight: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 3 foresight: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 3 foresight: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S12 scene 3: no field named ms (the reaction events' ms is the simulated time since seen), no wall-clock or run-time field
+  ok:   scene 4: present
+  ok:   scene 4: the reference records exist
+  ok:   S2 scene 4: t
+  ok:   S2 scene 4: demo
+  ok:   S2 scene 4: scene
+  ok:   S2 scene 4: of
+  ok:   S2 scene 4: seed
+  ok:   S2 scene 4: cls
+  ok:   S2 scene 4: hazard
+  ok:   S2 scene 4: title
+  ok:   S2 scene 4: common
+  ok:   S2 scene 4: common_src
+  ok:   S2 scene 4: rates_src
+  ok:   S2 scene 4: vehicles
+  ok:   S2 scene 4: frame_ticks
+  ok:   S2 scene 4: a recording, not the fixture
+  ok:   S2 scene 4: source
+  ok:   S2 scene 4: the window (s0 = the hazard x - 40 m, 50 m long)
+  ok:   S2 scene 4: the parked cars from -5 to 55 m
+  ok:   S2 scene 4: every fixed label exactly as DESIGN.md 2.4 to 2.7, 4.1, 4.3
+  ok:   S2 scene 4: the kill, from the scenario (ticks at or after its times; the first command adopted after the restart)
+  ok:   S12 scene 4: the panel texts exactly as DESIGN.md 5
+  ok:   S12 scene 4: p.c5 names kill 3050010 and decision 19's reason (a killed AI cannot deliver a cycle begun in the kill's tick), as decision 22 asks
+  ok:   S12 scene 4: foot.right names kill 3050010 and points to the panel's explanation, as decision 22 asks
+  ok:   S3 scene 4: exactly one end frame, the last frame, at show_end
+  ok:   S3 scene 4: frames numbered from 1, consecutive
+  ok:   S3/S4 scene 4: frame and event ticks in order (non-decreasing)
+  ok:   S3 scene 4: a frame at every 5th tick from 0 to show_end and at every event tick up to it, one each
+  ok:   S3 scene 4: why is event exactly at the ticks with events
+  ok:   S3 scene 4: each event up to show_end comes just before the frame of its tick
+  ok:   S3 scene 4: the events after show_end come after the end frame
+  ok:   S3 scene 4: show_end obeys its rule (every vehicle ended or at 50 m there, not at any frame before)
+  ok:   S3 scene 4: show.end event at show_end
+  ok:   S3 scene 4: the end frame shows the vehicles as the frame at show_end
+  ok:   S3 scene 4: the end frame: finished, no AI texts, slow 0, AI bar 0
+  ok:   S3 scene 4: the slow window by the rule of 4.2, and as DESIGN.md gives it
+  ok:   S3 scene 4: slow.start and slow.end at the window
+  ok:   S3 scene 4: each frame's slow flag follows the window
+  ok:   S4 scene 4 normal: one end event
+  ok:   S4 scene 4 normal: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 4 normal: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 4 normal: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 4 normal: impact 0 ulp, v_end 0 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 4 normal: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 4 normal: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 4 normal: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 4 normal: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 4 normal: and DESIGN.md 4.4's
+  ok:   S7 scene 4 normal: the end frame's word and detail
+  ok:   S11 scene 4 normal: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 4 normal: digest equals build/equiv-host.txt's
+  ok:   S4 scene 4 normal: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 4 normal: react at t_hz + 197 ms, with ms 197
+  ok:   S4 scene 4 normal: steer.first at t_hz + 197 ms, with ms 197
+  ok:   S4 scene 4 normal: brake.first at t_hz + 197 ms, with ms 197
+  ok:   S4 scene 4 normal: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 4 normal: steer.first at tick 1906 by a source word
+  ok:   S4 scene 4 normal: brake.first at tick 1906 by a source word
+  ok:   S4 scene 4 normal: hard.start at tick 2006 by a source word
+  ok:   S4 scene 4 normal: hard.end at tick 2573 with a_min at -5 m/s² or below
+  ok:   S4 scene 4 normal: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 4 normal: stop.start at tick 1257 (DESIGN.md 4.4)
+  ok:   S4 scene 4 normal: cmd.adopt events
+  ok:   S4 scene 4 brake-lane: one end event
+  ok:   S4 scene 4 brake-lane: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 4 brake-lane: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 4 brake-lane: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 4 brake-lane: impact 0 ulp, v_end 0 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 4 brake-lane: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 4 brake-lane: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 4 brake-lane: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 4 brake-lane: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 4 brake-lane: and DESIGN.md 4.4's
+  ok:   S7 scene 4 brake-lane: the end frame's word and detail
+  ok:   S11 scene 4 brake-lane: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 4 brake-lane: digest equals build/equiv-host.txt's
+  ok:   S4 scene 4 brake-lane: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 4 brake-lane: react at t_hz + 197 ms, with ms 197
+  ok:   S4 scene 4 brake-lane: steer.first at t_hz + 197 ms, with ms 197
+  ok:   S4 scene 4 brake-lane: brake.first at t_hz + 197 ms, with ms 197
+  ok:   S4 scene 4 brake-lane: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 4 brake-lane: steer.first at tick 1906 by a source word
+  ok:   S4 scene 4 brake-lane: brake.first at tick 1906 by a source word
+  ok:   S4 scene 4 brake-lane: hard.start at tick 2006 by a source word
+  ok:   S4 scene 4 brake-lane: hard.end at tick 2573 with a_min at -5 m/s² or below
+  ok:   S4 scene 4 brake-lane: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 4 brake-lane: rule triggers and releases alternate
+  ok:   S4 scene 4 brake-lane: stop.start at tick 1257 (DESIGN.md 4.4)
+  ok:   S4 scene 4 brake-lane: cmd.adopt events
+  ok:   S4 scene 4 brake-ttc-hand: one end event
+  ok:   S4 scene 4 brake-ttc-hand: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 4 brake-ttc-hand: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 4 brake-ttc-hand: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 4 brake-ttc-hand: impact 0 ulp, v_end 0 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 4 brake-ttc-hand: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 4 brake-ttc-hand: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 4 brake-ttc-hand: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 4 brake-ttc-hand: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 4 brake-ttc-hand: and DESIGN.md 4.4's
+  ok:   S7 scene 4 brake-ttc-hand: the end frame's word and detail
+  ok:   S11 scene 4 brake-ttc-hand: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 4 brake-ttc-hand: digest equals build/equiv-host.txt's
+  ok:   S4 scene 4 brake-ttc-hand: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 4 brake-ttc-hand: react at t_hz + 197 ms, with ms 197
+  ok:   S4 scene 4 brake-ttc-hand: steer.first at t_hz + 197 ms, with ms 197
+  ok:   S4 scene 4 brake-ttc-hand: brake.first at t_hz + 197 ms, with ms 197
+  ok:   S4 scene 4 brake-ttc-hand: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 4 brake-ttc-hand: steer.first at tick 1906 by a source word
+  ok:   S4 scene 4 brake-ttc-hand: brake.first at tick 1906 by a source word
+  ok:   S4 scene 4 brake-ttc-hand: hard.start at tick 2006 by a source word
+  ok:   S4 scene 4 brake-ttc-hand: hard.end at tick 2574 with a_min at -5 m/s² or below
+  ok:   S4 scene 4 brake-ttc-hand: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 4 brake-ttc-hand: rule triggers and releases alternate
+  ok:   S4 scene 4 brake-ttc-hand: the first rule.trigger at the reference's trig
+  ok:   S4 scene 4 brake-ttc-hand: stop.start at tick 1257 (DESIGN.md 4.4)
+  ok:   S4 scene 4 brake-ttc-hand: cmd.adopt events
+  ok:   S4 scene 4 foresight: one end event
+  ok:   S4 scene 4 foresight: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 4 foresight: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 4 foresight: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 4 foresight: impact 0 ulp, v_end 5 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 4 foresight: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 4 foresight: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 4 foresight: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 4 foresight: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 4 foresight: and DESIGN.md 4.4's
+  ok:   S7 scene 4 foresight: the end frame's word and detail
+  ok:   S11 scene 4 foresight: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 4 foresight: digest equals build/equiv-host.txt's
+  ok:   S4 scene 4 foresight: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 4 foresight: react at t_hz + 6 ms, with ms 6
+  ok:   S4 scene 4 foresight: steer.first at t_hz + 6 ms, with ms 6
+  ok:   S4 scene 4 foresight: brake.first at t_hz + 194 ms, with ms 194
+  ok:   S4 scene 4 foresight: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 4 foresight: steer.first at tick 1718 by a source word
+  ok:   S4 scene 4 foresight: brake.first at tick 1906 by a source word
+  ok:   S4 scene 4 foresight: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 4 foresight: stop.start at tick 1157 (DESIGN.md 4.4)
+  ok:   S4 scene 4 foresight: cmd.adopt events
+  ok:   S4 scene 4 foresight: reflex.adopt events, as many as fs_equiv counts reflexes
+  ok:   S4 scene 4 foresight: the mode events chain (each from the mode before), and the ticks in each mode equal the loop's counts
+  ok:   S4 scene 4: one ai.killed event, at the kill's tick
+  ok:   S4 scene 4: one ai.restart event, at the kill's tick
+  ok:   S4 scene 4: one ai.first event, at the kill's tick
+  ok:   S4 scene 4: only the event types of DESIGN.md 3.4
+  ok:   S4 scene 4: veh -1 exactly for the scene-wide events
+  ok:   S9 scene 4: cmd.adopt at the same ticks for the four vehicles, while each runs
+  ok:   S9 scene 4: while the AI runs, a command every 100 ticks (its cycle)
+  ok:   S9 scene 4: the cmd.adopt ticks are the release ticks of the AI's cycles from the scenario's phase (src/common/fs_sched.h), none lost to the kill
+  ok:   S9 scene 4: the first command after the restart (kill.first_cmd_tick, ai.first, p.c9) is the grid's
+  ok:   S9 scene 4: the last command before the kill at tick 1006 and the first after the restart at 1706 (DESIGN.md 4.4)
+  ok:   S9 scene 4: top.due and nums.ai_bar follow the cmd.adopt ticks
+  ok:   S9 scene 4: no command adopted from the kill until the first after the restart
+  ok:   S9 scene 4: the AI's state words follow ai.killed, ai.restart, ai.first
+  ok:   S3 scene 4: frames: top.left (hazard not seen / seen +s, from the first hazard.seen)
+  ok:   S3 scene 4: frames: each row's word and detail while running (DRIVING / BRAKING) and after its end
+  ok:   S3 scene 4: frames: each running speed "%.0f km/h" is the frame's own v (DESIGN 3.5)
+  ok:   S3 scene 4: frames: each vehicle's end and hit from its end event's tick
+  ok:   S3 scene 4: frames: each strip's ticks from the events, at the vehicle's front at that tick
+  ok:   S3 scene 4: frames: foresight's mode from the mode events; -1 for the others
+  ok:   S3 scene 4: frames: the hazard: its word; absent before it appears; hit from the end
+  ok:   S3 scene 4: frames: the stats slots by the rule of DESIGN.md 3.5, from the events
+  ok:   S3 scene 4: frames: sources and reflex states are words of DESIGN.md 3.3
+  ok:   S3 scene 4: frames: only the frame texts of DESIGN.md 2.5 and 2.6
+  ok:   S10 scene 4 normal: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 4 normal: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 4 brake-lane: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 4 brake-lane: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 4 brake-ttc-hand: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 4 brake-ttc-hand: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 4 foresight: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 4 foresight: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S13 scene 4 normal: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 4 normal: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 4 normal: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 4 normal: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 4 normal: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 4 normal: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 4 brake-lane: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 4 brake-lane: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 4 brake-lane: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 4 brake-lane: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 4 brake-lane: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 4 brake-lane: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 4 brake-ttc-hand: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 4 brake-ttc-hand: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 4 brake-ttc-hand: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 4 brake-ttc-hand: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 4 brake-ttc-hand: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 4 brake-ttc-hand: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 4 foresight: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 4 foresight: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 4 foresight: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 4 foresight: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 4 foresight: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 4 foresight: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S12 scene 4: no field named ms (the reaction events' ms is the simulated time since seen), no wall-clock or run-time field
+  ok:   scene 5: present
+  ok:   scene 5: the reference records exist
+  ok:   S2 scene 5: t
+  ok:   S2 scene 5: demo
+  ok:   S2 scene 5: scene
+  ok:   S2 scene 5: of
+  ok:   S2 scene 5: seed
+  ok:   S2 scene 5: cls
+  ok:   S2 scene 5: hazard
+  ok:   S2 scene 5: title
+  ok:   S2 scene 5: common
+  ok:   S2 scene 5: common_src
+  ok:   S2 scene 5: rates_src
+  ok:   S2 scene 5: vehicles
+  ok:   S2 scene 5: frame_ticks
+  ok:   S2 scene 5: a recording, not the fixture
+  ok:   S2 scene 5: source
+  ok:   S2 scene 5: the window (s0 = the hazard x - 40 m, 50 m long)
+  ok:   S2 scene 5: the parked cars from -5 to 55 m
+  ok:   S2 scene 5: every fixed label exactly as DESIGN.md 2.4 to 2.7, 4.1, 4.3
+  ok:   S2 scene 5: kill is null
+  ok:   S12 scene 5: the panel texts exactly as DESIGN.md 5
+  ok:   S12 scene 5: p.c5 names kill 3050010 and decision 19's reason (a killed AI cannot deliver a cycle begun in the kill's tick), as decision 22 asks
+  ok:   S12 scene 5: foot.right names kill 3050010 and points to the panel's explanation, as decision 22 asks
+  ok:   S3 scene 5: exactly one end frame, the last frame, at show_end
+  ok:   S3 scene 5: frames numbered from 1, consecutive
+  ok:   S3/S4 scene 5: frame and event ticks in order (non-decreasing)
+  ok:   S3 scene 5: a frame at every 5th tick from 0 to show_end and at every event tick up to it, one each
+  ok:   S3 scene 5: why is event exactly at the ticks with events
+  ok:   S3 scene 5: each event up to show_end comes just before the frame of its tick
+  ok:   S3 scene 5: the events after show_end come after the end frame
+  ok:   S3 scene 5: show_end obeys its rule (every vehicle ended or at 50 m there, not at any frame before)
+  ok:   S3 scene 5: show.end event at show_end
+  ok:   S3 scene 5: the end frame shows the vehicles as the frame at show_end
+  ok:   S3 scene 5: the end frame: finished, no AI texts, slow 0, AI bar 0
+  ok:   S3 scene 5: the slow window by the rule of 4.2, and as DESIGN.md gives it
+  ok:   S3 scene 5: slow.start and slow.end at the window
+  ok:   S3 scene 5: each frame's slow flag follows the window
+  ok:   S4 scene 5 normal: one end event
+  ok:   S4 scene 5 normal: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 5 normal: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 5 normal: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 5 normal: impact 3 ulp, v_end 3 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 5 normal: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 5 normal: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 5 normal: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 5 normal: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 5 normal: and DESIGN.md 4.4's
+  ok:   S7 scene 5 normal: the end frame's word and detail
+  ok:   S11 scene 5 normal: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 5 normal: digest equals build/equiv-host.txt's
+  ok:   S4 scene 5 normal: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 5 normal: react at t_hz + 216 ms, with ms 216
+  ok:   S4 scene 5 normal: steer.first at t_hz + 216 ms, with ms 216
+  ok:   S4 scene 5 normal: brake.first at t_hz + 716 ms, with ms 716
+  ok:   S4 scene 5 normal: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 5 normal: steer.first at tick 4045 by a source word
+  ok:   S4 scene 5 normal: brake.first at tick 4545 by a source word
+  ok:   S4 scene 5 normal: hard.start at tick 4645 by a source word
+  ok:   S4 scene 5 normal: hard.start at tick 4845 by a source word
+  ok:   S4 scene 5 normal: hard.end at tick 4744 with a_min at -5 m/s² or below
+  ok:   S4 scene 5 normal: hard.end at tick 5544 with a_min at -5 m/s² or below
+  ok:   S4 scene 5 normal: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 5 normal: cmd.adopt events
+  ok:   S4 scene 5 brake-lane: one end event
+  ok:   S4 scene 5 brake-lane: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 5 brake-lane: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 5 brake-lane: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 5 brake-lane: impact 3 ulp, v_end 3 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 5 brake-lane: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 5 brake-lane: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 5 brake-lane: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 5 brake-lane: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 5 brake-lane: and DESIGN.md 4.4's
+  ok:   S7 scene 5 brake-lane: the end frame's word and detail
+  ok:   S11 scene 5 brake-lane: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 5 brake-lane: digest equals build/equiv-host.txt's
+  ok:   S4 scene 5 brake-lane: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 5 brake-lane: react at t_hz + 216 ms, with ms 216
+  ok:   S4 scene 5 brake-lane: steer.first at t_hz + 216 ms, with ms 216
+  ok:   S4 scene 5 brake-lane: brake.first at t_hz + 716 ms, with ms 716
+  ok:   S4 scene 5 brake-lane: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 5 brake-lane: steer.first at tick 4045 by a source word
+  ok:   S4 scene 5 brake-lane: brake.first at tick 4545 by a source word
+  ok:   S4 scene 5 brake-lane: hard.start at tick 4645 by a source word
+  ok:   S4 scene 5 brake-lane: hard.start at tick 4845 by a source word
+  ok:   S4 scene 5 brake-lane: hard.end at tick 4744 with a_min at -5 m/s² or below
+  ok:   S4 scene 5 brake-lane: hard.end at tick 5544 with a_min at -5 m/s² or below
+  ok:   S4 scene 5 brake-lane: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 5 brake-lane: rule triggers and releases alternate
+  ok:   S4 scene 5 brake-lane: cmd.adopt events
+  ok:   S4 scene 5 brake-ttc-hand: one end event
+  ok:   S4 scene 5 brake-ttc-hand: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 5 brake-ttc-hand: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 5 brake-ttc-hand: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 5 brake-ttc-hand: impact 1 ulp, v_end 1 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 5 brake-ttc-hand: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 5 brake-ttc-hand: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 5 brake-ttc-hand: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 5 brake-ttc-hand: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 5 brake-ttc-hand: and DESIGN.md 4.4's
+  ok:   S7 scene 5 brake-ttc-hand: the end frame's word and detail
+  ok:   S11 scene 5 brake-ttc-hand: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 5 brake-ttc-hand: digest equals build/equiv-host.txt's
+  ok:   S4 scene 5 brake-ttc-hand: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 5 brake-ttc-hand: react at t_hz + 216 ms, with ms 216
+  ok:   S4 scene 5 brake-ttc-hand: steer.first at t_hz + 216 ms, with ms 216
+  ok:   S4 scene 5 brake-ttc-hand: brake.first at t_hz + 412 ms, with ms 412
+  ok:   S4 scene 5 brake-ttc-hand: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 5 brake-ttc-hand: steer.first at tick 4045 by a source word
+  ok:   S4 scene 5 brake-ttc-hand: brake.first at tick 4241 by a source word
+  ok:   S4 scene 5 brake-ttc-hand: hard.start at tick 4241 by a source word
+  ok:   S4 scene 5 brake-ttc-hand: hard.start at tick 4645 by a source word
+  ok:   S4 scene 5 brake-ttc-hand: hard.start at tick 5245 by a source word
+  ok:   S4 scene 5 brake-ttc-hand: hard.end at tick 4344 with a_min at -5 m/s² or below
+  ok:   S4 scene 5 brake-ttc-hand: hard.end at tick 4744 with a_min at -5 m/s² or below
+  ok:   S4 scene 5 brake-ttc-hand: hard.end at tick 5644 with a_min at -5 m/s² or below
+  ok:   S4 scene 5 brake-ttc-hand: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 5 brake-ttc-hand: rule triggers and releases alternate
+  ok:   S4 scene 5 brake-ttc-hand: the first rule.trigger at the reference's trig
+  ok:   S4 scene 5 brake-ttc-hand: cmd.adopt events
+  ok:   S4 scene 5 foresight: one end event
+  ok:   S4 scene 5 foresight: end event at its true tick, round(t_end / DT)
+  ok:   S5 scene 5 foresight: end, t_end, hard_ms, brake3_ms, trig equal reference-equiv.txt, character for character
+  ok:   S5 scene 5 foresight: impact_hex and v_end_hex are hexadecimal floats (3.1)
+  info: S5 scene 5 foresight: impact 70 ulp, v_end 70 ulp from reference-equiv.txt (information; PLAN.md 6.4 decides)
+  ok:   S5 scene 5 foresight: the same outcome as PLAN.md 6.4 defines it (the end, its tick, the impact within 0.01 m/s)
+  ok:   S6 scene 5 foresight: react, react_brake, react_steer, t_hz, min_clear equal v2-final.jsonl.gz
+  ok:   S6 scene 5 foresight: t_hz as run.py computes it from t_det, t_zone, t_onset
+  ok:   S7 scene 5 foresight: the end event's word and detail, rebuilt from the reference
+  ok:   S7 scene 5 foresight: and DESIGN.md 4.4's
+  ok:   S7 scene 5 foresight: the end frame's word and detail
+  ok:   S11 scene 5 foresight: digest equals fs_equiv's on the same scenario, and fs_equiv calls it the same
+  ok:   S11 scene 5 foresight: digest equals build/equiv-host.txt's
+  ok:   S4 scene 5 foresight: hazard.seen at round(t_hz / DT), by the sensor that gave t_hz
+  ok:   S4 scene 5 foresight: react at t_hz + 4 ms, with ms 4
+  ok:   S4 scene 5 foresight: steer.first at t_hz + 4 ms, with ms 4
+  ok:   S4 scene 5 foresight: brake.first at t_hz + 816 ms, with ms 816
+  ok:   S4 scene 5 foresight: react's what agrees with the reference (a brake part exactly when react_brake is react; a steer part when react_steer is)
+  ok:   S4 scene 5 foresight: steer.first at tick 3833 by a source word
+  ok:   S4 scene 5 foresight: brake.first at tick 4645 by a source word
+  ok:   S4 scene 5 foresight: hard.start at tick 5145 by a source word
+  ok:   S4 scene 5 foresight: hard.end at tick 5444 with a_min at -5 m/s² or below
+  ok:   S4 scene 5 foresight: hard.start and hard.end pair up, each run 20 ticks or more, the longest hard_ms
+  ok:   S4 scene 5 foresight: cmd.adopt events
+  ok:   S4 scene 5 foresight: reflex.adopt events, as many as fs_equiv counts reflexes
+  ok:   S4 scene 5 foresight: the mode events chain (each from the mode before), and the ticks in each mode equal the loop's counts
+  ok:   S4 scene 5: no AI death events
+  ok:   S4 scene 5: only the event types of DESIGN.md 3.4
+  ok:   S4 scene 5: veh -1 exactly for the scene-wide events
+  ok:   S9 scene 5: cmd.adopt at the same ticks for the four vehicles, while each runs
+  ok:   S9 scene 5: while the AI runs, a command every 100 ticks (its cycle)
+  ok:   S9 scene 5: the cmd.adopt ticks are the release ticks of the AI's cycles from the scenario's phase (src/common/fs_sched.h), none lost to the kill
+  ok:   S9 scene 5: top.due and nums.ai_bar follow the cmd.adopt ticks
+  ok:   S9 scene 5: the AI's state words follow ai.killed, ai.restart, ai.first
+  ok:   S3 scene 5: frames: top.left (hazard not seen / seen +s, from the first hazard.seen)
+  ok:   S3 scene 5: frames: each row's word and detail while running (DRIVING / BRAKING) and after its end
+  ok:   S3 scene 5: frames: each running speed "%.0f km/h" is the frame's own v (DESIGN 3.5)
+  ok:   S3 scene 5: frames: each vehicle's end and hit from its end event's tick
+  ok:   S3 scene 5: frames: each strip's ticks from the events, at the vehicle's front at that tick
+  ok:   S3 scene 5: frames: foresight's mode from the mode events; -1 for the others
+  ok:   S3 scene 5: frames: the hazard: its word; absent before it appears; hit from the end
+  ok:   S3 scene 5: frames: the stats slots by the rule of DESIGN.md 3.5, from the events
+  ok:   S3 scene 5: frames: sources and reflex states are words of DESIGN.md 3.3
+  ok:   S3 scene 5: frames: only the frame texts of DESIGN.md 2.5 and 2.6
+  ok:   S10 scene 5 normal: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 5 normal: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 5 brake-lane: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 5 brake-lane: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 5 brake-ttc-hand: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 5 brake-ttc-hand: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S10 scene 5 foresight: the end frame's stats as DESIGN.md 4.4
+  ok:   S10 scene 5 foresight: the end frame's strip ticks as DESIGN.md 4.4
+  ok:   S13 scene 5 normal: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 5 normal: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 5 normal: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 5 normal: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 5 normal: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 5 normal: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 5 brake-lane: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 5 brake-lane: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 5 brake-lane: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 5 brake-lane: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 5 brake-lane: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 5 brake-lane: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 5 brake-ttc-hand: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 5 brake-ttc-hand: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 5 brake-ttc-hand: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 5 brake-ttc-hand: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 5 brake-ttc-hand: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 5 brake-ttc-hand: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S13 scene 5 foresight: the frame at tick 0 shows the scenario's initial state (f, yf, psi, v, 1 mm)
+  ok:   S13 scene 5 foresight: frame to frame, the front moves as the speed says (2 mm and 2%), and yf, psi and v change no faster than the vehicle can
+  ok:   S13 scene 5 foresight: the hazard's trigger by the front: its start event at the tick the front reaches x - trig_dx (DESIGN 3.4)
+  ok:   S13 scene 5 foresight: the hazard in every frame where the scenario puts and moves it (1 mm), with its state (0 not there, 1 standing, 2 moving, 3 hit)
+  ok:   S13 scene 5 foresight: hazard.move exactly when the hazard starts to move (none if it never does), hazard.appear when it appears, where it appears
+  ok:   S13 scene 5 foresight: the oncoming car where the scenario puts and moves it, in every frame (none if it has none)
+  ok:   S12 scene 5: no field named ms (the reaction events' ms is the simulated time since seen), no wall-clock or run-time field
+  ok:   S8 normal child: 18.0% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 424 give it
+  ok:   S8 normal object: 14.9% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 425 give it
+  ok:   S8 normal kill: 11.8% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 429 give it
+  ok:   S8 normal ooc: 8.2% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 428 give it
+  ok:   S8 normal slip: 7.3% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 426 give it
+  ok:   S8 normal gust: 1.5% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 427 give it
+  ok:   S8 normal benign: 0.0% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 430 give it
+  ok:   S8 normal ph5: 1.8% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 118 give it
+  ok:   S8 normal ph3: 10.1% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 118 give it
+  ok:   S8 normal: the sheet's child rate is the panel's
+  ok:   S8 normal: the sheet's object rate is the panel's
+  ok:   S8 normal: the sheet's phantom rate is the panel's
+  ok:   S8 brake-lane child: 16.6% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 424 give it
+  ok:   S8 brake-lane object: 13.7% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 425 give it
+  ok:   S8 brake-lane kill: 10.5% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 429 give it
+  ok:   S8 brake-lane ooc: 8.2% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 428 give it
+  ok:   S8 brake-lane slip: 7.3% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 426 give it
+  ok:   S8 brake-lane gust: 1.5% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 427 give it
+  ok:   S8 brake-lane benign: 0.0% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 430 give it
+  ok:   S8 brake-lane ph5: 2.1% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 123 give it
+  ok:   S8 brake-lane ph3: 10.3% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 123 give it
+  ok:   S8 brake-lane: the sheet's child rate is the panel's
+  ok:   S8 brake-lane: the sheet's object rate is the panel's
+  ok:   S8 brake-lane: the sheet's phantom rate is the panel's
+  ok:   S8 brake-ttc-hand child: 16.4% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 424 give it
+  ok:   S8 brake-ttc-hand object: 12.9% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 425 give it
+  ok:   S8 brake-ttc-hand kill: 9.8% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 429 give it
+  ok:   S8 brake-ttc-hand ooc: 8.8% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 428 give it
+  ok:   S8 brake-ttc-hand slip: 7.3% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 426 give it
+  ok:   S8 brake-ttc-hand gust: 1.5% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 427 give it
+  ok:   S8 brake-ttc-hand benign: 0.0% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 430 give it
+  ok:   S8 brake-ttc-hand ph5: 72.2% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 122 give it
+  ok:   S8 brake-ttc-hand ph3: 73.5% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 122 give it
+  ok:   S8 brake-ttc-hand: the sheet's child rate is the panel's
+  ok:   S8 brake-ttc-hand: the sheet's object rate is the panel's
+  ok:   S8 brake-ttc-hand: the sheet's phantom rate is the panel's
+  ok:   S8 foresight child: 14.8% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 424 give it
+  ok:   S8 foresight object: 8.3% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 425 give it
+  ok:   S8 foresight kill: 9.5% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 429 give it
+  ok:   S8 foresight ooc: 8.8% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 428 give it
+  ok:   S8 foresight slip: 7.3% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 426 give it
+  ok:   S8 foresight gust: 1.5% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 427 give it
+  ok:   S8 foresight benign: 0.0% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 430 give it
+  ok:   S8 foresight ph5: 2.0% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 124 give it
+  ok:   S8 foresight ph3: 10.7% recounted from v2-final.jsonl.gz, as the panel and RESULTS-3 line 124 give it
+  ok:   S8 foresight: the sheet's child rate is the panel's
+  ok:   S8 foresight: the sheet's object rate is the panel's
+  ok:   S8 foresight: the sheet's phantom rate is the panel's
+  ok:   S8 scene 1: the scene's own record is in v2-final.jsonl.gz
+  ok:   S8 scene 1: the pattern's words, worked out from v2-final.jsonl.gz by 3.5, are the end frame's
+  ok:   S8 scene 1: the scene's own run is in its pattern (None, None)
+  ok:   S8 scene 1: how common recounted by the rule of 4.1 (HIT object, HIT object, HIT object, AVOIDED): 21 of 1000, the lowest seed 3000161
+  ok:   S8 scene 2: the scene's own record is in v2-final.jsonl.gz
+  ok:   S8 scene 2: the pattern's words, worked out from v2-final.jsonl.gz by 3.5, are the end frame's
+  ok:   S8 scene 2: the scene's own run is in its pattern (standing, None)
+  ok:   S8 scene 2: how common recounted by the rule of 4.1 (DROVE ON, DROVE ON, PHANTOM, DROVE ON): 262 of 382, the lowest seed 3060003
+  ok:   S8 scene 3: the scene's own record is in v2-final.jsonl.gz
+  ok:   S8 scene 3: the pattern's words, worked out from v2-final.jsonl.gz by 3.5, are the end frame's
+  ok:   S8 scene 3: the scene's own run is in its pattern (None, None)
+  ok:   S8 scene 3: how common recounted by the rule of 4.1 (HIT object, HIT object, HIT object, AVOIDED): 21 of 1000, the lowest seed 3010008
+  ok:   S8 scene 4: the scene's own record is in v2-final.jsonl.gz
+  ok:   S8 scene 4: the pattern's words, worked out from v2-final.jsonl.gz by 3.5, are the end frame's
+  ok:   S8 scene 4: the scene's own run is in its pattern (child, None)
+  ok:   S8 scene 4: how common recounted by the rule of 4.1 (HIT object, HIT object, HIT object, AVOIDED): 10 of 359, the lowest seed 3050013
+  ok:   S8 scene 5: the scene's own record is in v2-final.jsonl.gz
+  ok:   S8 scene 5: the pattern's words, worked out from v2-final.jsonl.gz by 3.5, are the end frame's
+  ok:   S8 scene 5: the scene's own run is in its pattern (None, fastest)
+  ok:   S8 scene 5: how common recounted by the rule of 4.1 (HIT object, HIT object, HIT object, HIT object): 22 of 1000, the lowest seed 3000005
+  ok:   S8 130 of foresight's 148 child failures: RESULTS-3 line 329 and the recount
+  ok:   S12 p.c8 is PLAN.md 4.2's sentence, verbatim
+  ok:   S12 p.c1 carries RESULTS-3's lead claim, its numbers and its last clause (72%)
+  ok:   S12 p.c6 and top.note say what PLAN.md 13 (risk 10) says the demo discloses
+  ok:   S12 top.note is a label of six words or fewer, no sentence, that says the AI's 100 ms latency is configured (the user's decision 36)
+  ok:   S12 PLAN.md decision 22 asks for seed 3050010 with its explanation wherever equivalence is reported, and decision 19 gives the reason (a killed process cannot release the output)
+  ok:   S12 every scene line carries the same build and e2 (DESIGN.md 3.2)
+  ok:   S12 the build: its commit, whether the tree had changes, and the sha256 of those changes, of build/host/fs_equiv and of the scenario and reference files
+  ok:   S12 p.c5: the E2 run of this recording's build: e2.id equals the scene line's build (the same commit, changes and fs_equiv)
+  ok:   S12 p.c5: E2 ran on the equivalence set this test reads (its 301 scenarios) and the reference's outcomes it reads
+  ok:   S12 p.c5: E2 on this build gave the same outcome in all 1,204 runs: 301 scenarios, four vehicles each, 1,204 expected, status pass
+  ok:   S12 QNX: every scene line was recorded on QNX, and carries the same e3 and target_sha256 (DESIGN.md 3.9)
+  ok:   S12 QNX p.c5: the E3 and E4 run of this recording's build: e3.id equals the scene line's build (the same commit, changes and fs_equiv), and e3.target_sha256 the QNX programs it was recorded with
+  ok:   S12 QNX p.c5: E3 on this build gave the reference's outcome in all 1,204 runs and E4 the host build's bits in all 1,204: 301 scenarios, four vehicles each, 1,204 expected, status pass
+  ok:   S12 QNX: E4's baseline is the lines of this build's E2 run (e3.baseline_sha256 is e2.lines_sha256)
+  ok:   S1 every text is a [text, attr] pair with an attribute of DESIGN.md 3.1
+  ok:   S12 no text with a wall clock, a host or measured timing, or another operating system
+  ok:   S12 QNX named only as where a recording was made, and as its build in F-Q1's foot.right and p.c5
+test_scene_stream: 1045 passed, 0 failed
+PASS
+== make scene-test STREAM=reports/scenes/qnx-20261202-4c08041.jsonl.gz status 0

@@ -1,0 +1,11 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -224,7 +224,7 @@
+ 
+     /* the checks, on the copy only */
+     const struct fs_ho_body *b = &c->body;
+-    if (b->pubno != hw >> 2) return reject(r, hw, FS_HO_R_PUBNO);
++    /* DEFECT: the slot's publication number is not compared with the header's */
+     if (fs_ho_checksum(b) != c->check) return reject(r, hw, FS_HO_R_CHECKSUM);
+     if (b->magic != FS_HO_MAGIC || b->version != FS_HO_VERSION) return reject(r, hw, FS_HO_R_MAGIC);
+     if (!sizes_ok(b)) return reject(r, hw, FS_HO_R_SIZE);

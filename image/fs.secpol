@@ -1,0 +1,146 @@
+# The QNX security policy of Foresight (PLAN.md 5.2). Copied in its form from Trimaran's image/tmr.secpol
+# (bcfe765, MIT) and written for this project's processes.
+#
+# scripts/image.sh compiles this file with secpolcompile, puts it into the image as /proc/boot/secpol.bin and has
+# the image push it at the end of every boot (image/post_start.custom, secpolpush). A change here goes into
+# a new image (scripts/image.sh) and is pushed at its next boot.
+#
+# It names this project's five kinds of process and, at its end, one type for the image's ssh logins, copied
+# from Trimaran's policy (sshd_privsep_t, the image's unprivileged sshd child). It says nothing about any other
+# process:
+#
+#   fs_sim_t    fs_sim       user 981   the worlds and the time master
+#   fs_loop_t   fs_loop      user 982   the four 1 kHz loops
+#   fs_ai_t     fs_ai        user 983   the four AIs
+#   fs_rec_t    fs_rec       user 984   the recorder
+#   fs_fault_t  fs_fault     user 983   the fault injector, as the AI's user, in group 985 (src/common/privilege.h)
+#
+# Each process takes its type itself when it starts, as root and before it gives up root (fs_drop_root():
+# secpol_transition_type() with the name before "_t", e.g. "fs_ai"), or our fs_slm configuration gives it its type
+# (<SLM:type>, tests/target/fs_slm.sh). This file gives no other process of the image a type of its own, apart
+# from the sshd child at its end: this is not a policy for the whole system.
+
+type default;
+# What the rest of the system attaches and links is not this policy's business.
+allow_attach default /...;
+allow_link default /...;
+
+# Declared in this order on purpose: in this order each type's set of channel connections is one contiguous
+# run of this list (fs_sim_t: fs_sim_t to fs_fault_t; fs_loop_t: fs_sim_t to fs_loop_t). Keep it so when a type
+# is added.
+type fs_sim_t;
+type fs_loop_t;
+type fs_ai_t;
+type fs_fault_t;
+type fs_rec_t;
+
+# The way into each type from a process without one, taken as root before it gives up root.
+derive_type default fs_sim fs_sim_t;
+derive_type default fs_loop fs_loop_t;
+derive_type default fs_ai fs_ai_t;
+derive_type default fs_rec fs_rec_t;
+derive_type default fs_fault fs_fault_t;
+
+# Channels (PLAN.md 2.4, 5.2). Each rule below names a channel by its process's type. fs_sim pulses the loops and the AIs and, in
+# step mode, the fault injector; each loop pulses fs_sim ("done"). An AI connects to no channel of the simulator
+# or the loops, the recorder to none, the fault injector to none. Root without a type (the tests' shell) is not
+# named here.
+allow fs_sim_t fs_loop_t:channel connect;
+allow fs_sim_t fs_ai_t:channel connect;
+allow fs_sim_t fs_fault_t:channel connect;
+allow fs_loop_t fs_sim_t:channel connect;
+# A pulse to a process's own channel: each one's timer in real-time mode (PLAN.md 2.3), fs_fault's timer. The
+# rule names a type, not a process: our policy does not keep the four loops, or the four AIs, from each other's channels.
+allow fs_sim_t self:channel connect;
+allow fs_loop_t self:channel connect;
+allow fs_ai_t self:channel connect;
+allow fs_fault_t self:channel connect;
+
+# Where each attaches its name, and nowhere else (ipc.h: "fs-sim", "fs-loop-<k>", "fs-ai-<k>", "fs-fault").
+# The recorder attaches nothing.
+allow_attach fs_sim_t /dev/name/local/fs-sim;
+allow_attach fs_loop_t /dev/name/local/fs-loop-0;
+allow_attach fs_loop_t /dev/name/local/fs-loop-1;
+allow_attach fs_loop_t /dev/name/local/fs-loop-2;
+allow_attach fs_loop_t /dev/name/local/fs-loop-3;
+allow_attach fs_ai_t /dev/name/local/fs-ai-0;
+allow_attach fs_ai_t /dev/name/local/fs-ai-1;
+allow_attach fs_ai_t /dev/name/local/fs-ai-2;
+allow_attach fs_ai_t /dev/name/local/fs-ai-3;
+allow_attach fs_fault_t /dev/name/local/fs-fault;
+
+# Started as root, each takes its own user and group and then denies and locks both (fs_drop_root()).
+# setgid without a range, as Trimaran's policy has it. One type is given PRIORITY as root: fs_fault_t, with the
+# subrange 58-58; our fs_slm configuration gives fs_fault its 58 FIFO (<SLM:priority>, tests/target/fs_slm.sh); fs_fault
+# never sets a priority itself, and fs_drop_root() denies PRIORITY for root and for every other user before it
+# does anything else, and S9 checks that the running fs_fault holds none (PLAN.md 5.1, decision 32).
+allow fs_sim_t self:ability {
+    unlock
+    setuid:981
+    setgid
+};
+allow fs_loop_t self:ability {
+    unlock
+    setuid:982
+    setgid
+};
+allow fs_ai_t self:ability {
+    unlock
+    setuid:983
+    setgid
+};
+allow fs_rec_t self:ability {
+    unlock
+    setuid:984
+    setgid
+};
+allow fs_fault_t self:ability {
+    unlock
+    setuid:983
+    setgid
+    priority:58-58
+};
+
+# What each keeps as a user that is not root (src/common/privilege.h), and the ten of Trimaran's list (spawn to
+# sigev_thread), all unlocked, so that the programs can deny themselves what they do not need and lock the rest,
+# as they do without a policy. PATHSPACE: name_attach(); PUBLIC_CHANNEL: the channel; MEM_LOCK: the loop's
+# mlockall(); CONNECTION: fs_sim's pulses to the loops, the AIs and fs_fault, and each loop's pulses to fs_sim, all
+# of them processes of other users (PLAN.md 5.1, decision 26); PRIORITY with the subrange of one priority: fs_sim's 55
+# in real-time mode, the loops' 60 (src/common/shm.h; PLAN.md 5.1, decision 32: our image starts procnto with the option
+# -P 21, scripts/image.sh). With a type, fs_drop_root() only locks the abilities a process keeps
+# and does not allow them, nor gives their subranges, so each of them is listed here for its type, with its
+# subrange, the process's own priority (55-55, 60-60); S9 checks the subrange each running process holds and the
+# priorities it may take. No PRIORITY for the AIs, fs_fault (only as root, for the 58 that our fs_slm configuration gives it; see above) and
+# the recorder, and no SIGNAL, as PLAN.md 5.1 and decisions 26 and 32 have it: fs_fault signals the AIs as their
+# own user.
+allow fs_sim_t self:ability {
+    nonroot unlock
+    pathspace public_channel connection priority:55-55 spawn prot_exec map_fixed
+    fork pgrp rconstraint runstate_burst prot_write_and_exec untrusted_exec sigev_thread
+};
+allow fs_loop_t self:ability {
+    nonroot unlock
+    pathspace public_channel mem_lock connection priority:60-60 spawn prot_exec map_fixed
+    fork pgrp rconstraint runstate_burst prot_write_and_exec untrusted_exec sigev_thread
+};
+allow fs_ai_t self:ability {
+    nonroot unlock
+    pathspace public_channel spawn prot_exec map_fixed
+    fork pgrp rconstraint runstate_burst prot_write_and_exec untrusted_exec sigev_thread
+};
+allow fs_rec_t self:ability {
+    nonroot unlock
+    spawn prot_exec map_fixed
+    fork pgrp rconstraint runstate_burst prot_write_and_exec untrusted_exec sigev_thread
+};
+allow fs_fault_t self:ability {
+    nonroot unlock
+    pathspace public_channel spawn prot_exec map_fixed
+    fork pgrp rconstraint runstate_burst prot_write_and_exec untrusted_exec sigev_thread
+};
+
+# Not ours: a type for the image's unprivileged sshd child, with the default abilities, copied as it is from
+# Trimaran's policy for the image's ssh logins (PLAN.md 5.2).
+type sshd_privsep_t;
+derive_type default privsep sshd_privsep_t;
+allow sshd_privsep_t self:ability { default_priv };

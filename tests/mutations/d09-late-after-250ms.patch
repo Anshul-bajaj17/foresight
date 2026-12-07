@@ -1,0 +1,11 @@
+--- a/src/loop/hold.h
++++ b/src/loop/hold.h
+@@ -65,7 +65,7 @@
+ static inline int fs_hold_late(const struct fs_hold *h, double t)
+ {
+     double since = h->cmd_obs_t >= 0.0 ? h->last_out_t : h->t_start;
+-    return t - since > FS_P + 0.05;
++    return t - since > FS_WATCHDOG; /* DEFECT: 250 ms */
+ }
+ 
+ /* Normal2.road: the curvature and friction of the held command's observation */

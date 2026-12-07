@@ -1,0 +1,11 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -86,7 +86,7 @@
+     /* the named slot; 0 before the first publication (the header is 0), and (1 + pending) % 3 is used,
+        as it is when a corrupt header names slot 3 */
+     int named = (int)(atomic_load_explicit(&h->header, memory_order_acquire) & 3u);
+-    return (named + 1 + (pending != 0)) % FS_HO_SLOTS;
++    return (named + (pending != 0)) % FS_HO_SLOTS;   /* DEFECT: with nothing pending, the named slot */
+ }
+ 
+ uint64_t fs_ho_last_pubno(const struct fs_ho *h)

@@ -1,0 +1,11 @@
+--- a/src/loop/hold.c
++++ b/src/loop/hold.c
+@@ -60,7 +60,7 @@
+     /* float(np.clip(d, -0.5, 0.5)) */
+     double m = d > -0.5 ? d : -0.5;
+     u[0] = m < 0.5 ? m : 0.5;
+-    u[1] = -4.0;
++    u[1] = -3.0; /* DEFECT: -3 m/s^2, not -4 */
+ }
+ 
+ void fs_normal_fast(const struct fs_hold *h, double t, const struct fs_fast *f, double u[2])

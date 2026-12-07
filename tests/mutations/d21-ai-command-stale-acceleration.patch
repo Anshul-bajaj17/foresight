@@ -1,0 +1,11 @@
+--- a/src/loop/hold.c
++++ b/src/loop/hold.c
+@@ -34,7 +34,7 @@
+     /* self.cmd_obs_t, self.cmd, self.cmd_meas = payload; self.last_out_t = t */
+     h->cmd_obs_t = p->t_obs;
+     h->cmd[0] = p->u[0];
+-    h->cmd[1] = p->u[1];
++    h->cmd[1] = h->meas.u[1]; /* DEFECT: the previous command's acceleration */
+     h->meas = *p;
+     h->has_meas = 1;
+     h->last_out_t = t;

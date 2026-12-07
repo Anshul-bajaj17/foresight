@@ -1,0 +1,11 @@
+--- a/src/ai/fs_ai.c
++++ b/src/ai/fs_ai.c
+@@ -656,7 +656,7 @@
+         rx_pubno = fs_ho_last_pubno(&me->ho);
+         /* the grid as the reference accumulates it; the cycles before the restart time are not run */
+         next_cycle = run->phase;
+-        while (next_cycle < run->t_restart) next_cycle += FS_P;
++        while (next_cycle < run->t_kill) next_cycle += FS_P;   /* DEFECT: from the kill time, not the restart time */
+         if (fore) {
+             fs_shm_name(name, sizeof name, v, "cmd");
+             if (!(loop = fs_shm_open_ro(name, sizeof *loop, 20000))) return die(name);

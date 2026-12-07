@@ -1,0 +1,12 @@
+--- a/src/loop/rules.c
++++ b/src/loop/rules.c
+@@ -275,7 +275,8 @@
+     }
+     if (r->has_trig) {
+         /* both rules hand over: braking ends when the AI's first command made after the trigger arrives */
+-        if (h->cmd_obs_t >= r->t_trig) {
++        /* DEFECT: brake-ttc-hand brakes until standstill, not until the AI's next command */
++        if (r->variant == FS_RULE_TTC_HAND ? f->vw < 0.1 : h->cmd_obs_t >= r->t_trig) {
+             r->has_trig = 0;
+             r->disarm = t + 1.0;
+         } else {

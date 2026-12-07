@@ -1,0 +1,11 @@
+--- a/src/sim/run.c
++++ b/src/sim/run.c
+@@ -135,7 +135,7 @@
+         fs_world_sense(w, &m);
+         /* the AI (PLAN.md 4.2, fs_sched.h): killed at the first tick at or after the kill time, it loses what
+            it has not released and starts no cycle until the restart time */
+-        if (k == k_kill) npend = 0;
++        /* DEFECT: what the AI has not released at the kill is kept, and released during the outage */
+         while (fs_cycle_due(t, next_cycle)) {
+             int dead = scn->has_kill && k >= k_kill && next_cycle < scn->t_restart;
+             if (!dead) {

@@ -1,0 +1,1715 @@
+{
+ "meta": {
+  "net": "net.npz",
+  "seed0": 900000,
+  "stride": 10000,
+  "sizes": {
+   "child": 600,
+   "object": 600,
+   "slip": 600,
+   "gust": 200,
+   "ooc": 200,
+   "kill": 200
+  },
+  "vehicles": [
+   "normal",
+   "brake-latch",
+   "brake-hand",
+   "foresight",
+   "foresight-brake",
+   "oracle"
+  ],
+  "cfg": {
+   "L": 0.1,
+   "LF": 0.1
+  },
+  "paired": true,
+  "started": "2026-11-29 15:10:13"
+ },
+ "classes": {
+  "child": {
+   "n": 600,
+   "vehicles": {
+    "normal": {
+     "n": 600,
+     "fail": 95,
+     "fail_rate": 0.15833333333333333,
+     "ci": [
+      0.13130869297129177,
+      0.18970529480298548
+     ],
+     "collisions": 95,
+     "ends": {
+      "object": 87,
+      "ok": 505,
+      "oncoming": 8
+     },
+     "impact_mean": 8.38418655874527,
+     "left_lane": 157,
+     "react_med": 0.20850000000000002,
+     "react_brake_med": 0.257,
+     "react_steer_med": 0.3665,
+     "stop_dist_med": 13.878477726935266
+    },
+    "brake-latch": {
+     "n": 600,
+     "fail": 112,
+     "fail_rate": 0.18666666666666668,
+     "ci": [
+      0.15751755292198125,
+      0.21980259196369742
+     ],
+     "collisions": 85,
+     "ends": {
+      "object": 79,
+      "ok": 488,
+      "oncoming": 6,
+      "spin": 27
+     },
+     "impact_mean": 8.398782395403112,
+     "left_lane": 107,
+     "react_med": 0.211,
+     "react_brake_med": 0.3145,
+     "react_steer_med": 0.493,
+     "stop_dist_med": 16.395539419888692
+    },
+    "brake-hand": {
+     "n": 600,
+     "fail": 95,
+     "fail_rate": 0.15833333333333333,
+     "ci": [
+      0.13130869297129177,
+      0.18970529480298548
+     ],
+     "collisions": 95,
+     "ends": {
+      "object": 86,
+      "ok": 505,
+      "oncoming": 9
+     },
+     "impact_mean": 8.42289283547583,
+     "left_lane": 141,
+     "react_med": 0.211,
+     "react_brake_med": 0.3145,
+     "react_steer_med": 0.386,
+     "stop_dist_med": 15.247245810809275
+    },
+    "foresight": {
+     "n": 600,
+     "fail": 94,
+     "fail_rate": 0.15666666666666668,
+     "ci": [
+      0.12977647813148935,
+      0.187925382753882
+     ],
+     "collisions": 94,
+     "ends": {
+      "object": 85,
+      "ok": 506,
+      "oncoming": 8,
+      "parked": 1
+     },
+     "impact_mean": 8.044641950219566,
+     "left_lane": 153,
+     "react_med": 0.1635,
+     "react_brake_med": 0.167,
+     "react_steer_med": 0.321,
+     "stop_dist_med": 12.676178884674643
+    },
+    "foresight-brake": {
+     "n": 600,
+     "fail": 94,
+     "fail_rate": 0.15666666666666668,
+     "ci": [
+      0.12977647813148935,
+      0.187925382753882
+     ],
+     "collisions": 94,
+     "ends": {
+      "object": 85,
+      "ok": 506,
+      "oncoming": 8,
+      "parked": 1
+     },
+     "impact_mean": 8.049678404267388,
+     "left_lane": 152,
+     "react_med": 0.1635,
+     "react_brake_med": 0.164,
+     "react_steer_med": 0.335,
+     "stop_dist_med": 12.674434782179786
+    },
+    "oracle": {
+     "n": 600,
+     "fail": 69,
+     "fail_rate": 0.115,
+     "ci": [
+      0.09188599063642891,
+      0.14301269802629327
+     ],
+     "collisions": 69,
+     "ends": {
+      "object": 67,
+      "ok": 531,
+      "oncoming": 2
+     },
+     "impact_mean": 7.23283010207604,
+     "left_lane": 121,
+     "react_med": 0.034,
+     "react_brake_med": 0.064,
+     "react_steer_med": 0.078,
+     "stop_dist_med": 13.4155392849119
+    }
+   },
+   "fs": {
+    "scenarios": 600,
+    "hazard_events": 404,
+    "matched": 244,
+    "match_rate": 0.6039603960396039,
+    "ci": [
+     0.5555049247098169,
+     0.6504573900712156
+    ],
+    "first_tick": 217,
+    "delay_med_ms": 0.0,
+    "fallback_rate": 0.39603960396039606,
+    "fallback_time_share": 0.44505760480201373,
+    "false_triggers": 2,
+    "km_before_hazard": 24.03433228284946,
+    "false_per_km": 0.08321429430461733,
+    "err_d_med": 0.025352327273714153,
+    "err_d_p95": 0.0683393792154211,
+    "err_a_med": 0.7134414478560065,
+    "err_a_p95": 9.132912573778729,
+    "what": {
+     "brake": 197,
+     "gust": 4,
+     "hold": 13,
+     "obj": 3,
+     "ped": 27
+    },
+    "max_lookups": 54,
+    "cells_med": 183.442429406037,
+    "hyp_med": 329.94557823129253,
+    "evals_med": 1331.7823129251701
+   },
+   "false_match": {
+    "applied": 45,
+    "false_match": 6,
+    "helped": 3,
+    "rate": 0.13333333333333333,
+    "helped_rate": 0.06666666666666667
+   },
+   "paired": {
+    "best_rule": "brake-hand",
+    "rule_rate": 0.15833333333333333,
+    "fs_rate": 0.15666666666666668,
+    "worse": 7,
+    "better": 8,
+    "p": 1.0
+   }
+  },
+  "object": {
+   "n": 600,
+   "vehicles": {
+    "normal": {
+     "n": 600,
+     "fail": 86,
+     "fail_rate": 0.14333333333333334,
+     "ci": [
+      0.11756096265477348,
+      0.1736438831193501
+     ],
+     "collisions": 84,
+     "ends": {
+      "object": 83,
+      "ok": 514,
+      "parked": 1,
+      "spin": 2
+     },
+     "impact_mean": 8.670175149116288,
+     "left_lane": 306,
+     "react_med": 0.178,
+     "react_brake_med": 0.203,
+     "react_steer_med": 0.314,
+     "stop_dist_med": 22.911875594241884
+    },
+    "brake-latch": {
+     "n": 600,
+     "fail": 104,
+     "fail_rate": 0.17333333333333334,
+     "ci": [
+      0.14514750362346512,
+      0.20567562615096585
+     ],
+     "collisions": 86,
+     "ends": {
+      "object": 86,
+      "ok": 496,
+      "spin": 18
+     },
+     "impact_mean": 7.6834207539963755,
+     "left_lane": 110,
+     "react_med": 0.002,
+     "react_brake_med": 0.002,
+     "react_steer_med": 0.2445,
+     "stop_dist_med": 15.938503627550666
+    },
+    "brake-hand": {
+     "n": 600,
+     "fail": 83,
+     "fail_rate": 0.13833333333333334,
+     "ci": [
+      0.11300057702447588,
+      0.16826788808292978
+     ],
+     "collisions": 78,
+     "ends": {
+      "object": 70,
+      "ok": 517,
+      "parked": 8,
+      "road": 1,
+      "spin": 4
+     },
+     "impact_mean": 7.954025005903166,
+     "left_lane": 261,
+     "react_med": 0.002,
+     "react_brake_med": 0.002,
+     "react_steer_med": 0.24,
+     "stop_dist_med": 19.636735310863813
+    },
+    "foresight": {
+     "n": 600,
+     "fail": 78,
+     "fail_rate": 0.13,
+     "ci": [
+      0.10542668790624253,
+      0.1592811427566333
+     ],
+     "collisions": 73,
+     "ends": {
+      "object": 68,
+      "ok": 522,
+      "parked": 5,
+      "road": 1,
+      "spin": 4
+     },
+     "impact_mean": 8.260538895042009,
+     "left_lane": 269,
+     "react_med": 0.004,
+     "react_brake_med": 0.004,
+     "react_steer_med": 0.226,
+     "stop_dist_med": 20.654124181399666
+    },
+    "foresight-brake": {
+     "n": 600,
+     "fail": 82,
+     "fail_rate": 0.13666666666666666,
+     "ci": [
+      0.11148306976186023,
+      0.16647326845663946
+     ],
+     "collisions": 77,
+     "ends": {
+      "object": 72,
+      "ok": 518,
+      "parked": 5,
+      "road": 1,
+      "spin": 4
+     },
+     "impact_mean": 8.319415670368157,
+     "left_lane": 268,
+     "react_med": 0.004,
+     "react_brake_med": 0.004,
+     "react_steer_med": 0.2295,
+     "stop_dist_med": 20.779712044815852
+    },
+    "oracle": {
+     "n": 600,
+     "fail": 56,
+     "fail_rate": 0.09333333333333334,
+     "ci": [
+      0.07257411793779556,
+      0.11926692116914908
+     ],
+     "collisions": 56,
+     "ends": {
+      "object": 56,
+      "ok": 544
+     },
+     "impact_mean": 6.570910771444063,
+     "left_lane": 272,
+     "react_med": 0.005,
+     "react_brake_med": 0.016,
+     "react_steer_med": 0.019,
+     "stop_dist_med": 20.66111681949714
+    }
+   },
+   "fs": {
+    "scenarios": 600,
+    "hazard_events": 1548,
+    "matched": 1165,
+    "match_rate": 0.7525839793281653,
+    "ci": [
+     0.7304800109040462,
+     0.7734373992233791
+    ],
+    "first_tick": 1115,
+    "delay_med_ms": 0.0,
+    "fallback_rate": 0.24741602067183463,
+    "fallback_time_share": 0.2832287873197183,
+    "false_triggers": 2,
+    "km_before_hazard": 20.102826989449042,
+    "false_per_km": 0.09948849487933707,
+    "err_d_med": 0.01403422543913401,
+    "err_d_p95": 0.10147234131195827,
+    "err_a_med": 0.31601137401595303,
+    "err_a_p95": 4.742373134469044,
+    "what": {
+     "brake": 1059,
+     "gust": 4,
+     "hold": 56,
+     "obj": 38,
+     "ped": 2,
+     "slip": 6
+    },
+    "max_lookups": 135,
+    "cells_med": 154.00335249042146,
+    "hyp_med": 161.78930025198682,
+    "evals_med": 659.1572010079473
+   },
+   "false_match": {
+    "applied": 97,
+    "false_match": 2,
+    "helped": 5,
+    "rate": 0.020618556701030927,
+    "helped_rate": 0.05154639175257732
+   },
+   "paired": {
+    "best_rule": "brake-hand",
+    "rule_rate": 0.13833333333333334,
+    "fs_rate": 0.13,
+    "worse": 16,
+    "better": 21,
+    "p": 0.5113757815852296
+   }
+  },
+  "slip": {
+   "n": 600,
+   "vehicles": {
+    "normal": {
+     "n": 600,
+     "fail": 58,
+     "fail_rate": 0.09666666666666666,
+     "ci": [
+      0.0755235256645357,
+      0.12294176722022086
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 542,
+      "road": 55,
+      "spin": 3
+     },
+     "impact_mean": null,
+     "left_lane": 255,
+     "react_med": 0.197,
+     "react_brake_med": 0.9565000000000001,
+     "react_steer_med": 0.299,
+     "stop_dist_med": null
+    },
+    "brake-latch": {
+     "n": 600,
+     "fail": 369,
+     "fail_rate": 0.615,
+     "ci": [
+      0.5754497991896141,
+      0.6530869561448975
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 231,
+      "road": 236,
+      "spin": 133
+     },
+     "impact_mean": null,
+     "left_lane": 375,
+     "react_med": 0.154,
+     "react_brake_med": 0.2685,
+     "react_steer_med": 0.3,
+     "stop_dist_med": 32.002025920921966
+    },
+    "brake-hand": {
+     "n": 600,
+     "fail": 126,
+     "fail_rate": 0.21,
+     "ci": [
+      0.17930500647028091,
+      0.24438491486008124
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 474,
+      "road": 90,
+      "spin": 36
+     },
+     "impact_mean": null,
+     "left_lane": 297,
+     "react_med": 0.154,
+     "react_brake_med": 0.2685,
+     "react_steer_med": 0.3,
+     "stop_dist_med": null
+    },
+    "foresight": {
+     "n": 600,
+     "fail": 59,
+     "fail_rate": 0.09833333333333333,
+     "ci": [
+      0.07700139737451316,
+      0.12477602239914935
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 541,
+      "road": 56,
+      "spin": 3
+     },
+     "impact_mean": null,
+     "left_lane": 257,
+     "react_med": 0.188,
+     "react_brake_med": 0.8845000000000001,
+     "react_steer_med": 0.2965,
+     "stop_dist_med": null
+    },
+    "foresight-brake": {
+     "n": 600,
+     "fail": 73,
+     "fail_rate": 0.12166666666666667,
+     "ci": [
+      0.09788859753110658,
+      0.15025859868723948
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 527,
+      "road": 70,
+      "spin": 3
+     },
+     "impact_mean": null,
+     "left_lane": 289,
+     "react_med": 0.05,
+     "react_brake_med": 0.051000000000000004,
+     "react_steer_med": 0.277,
+     "stop_dist_med": null
+    },
+    "oracle": {
+     "n": 600,
+     "fail": 56,
+     "fail_rate": 0.09333333333333334,
+     "ci": [
+      0.07257411793779556,
+      0.11926692116914908
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 544,
+      "road": 52,
+      "spin": 4
+     },
+     "impact_mean": null,
+     "left_lane": 244,
+     "react_med": 0.017,
+     "react_brake_med": 0.767,
+     "react_steer_med": 0.10250000000000001,
+     "stop_dist_med": null
+    }
+   },
+   "fs": {
+    "scenarios": 600,
+    "hazard_events": 804,
+    "matched": 629,
+    "match_rate": 0.7823383084577115,
+    "ci": [
+     0.7525075385723393,
+     0.8094838221102499
+    ],
+    "first_tick": 567,
+    "delay_med_ms": 0.0,
+    "fallback_rate": 0.21766169154228857,
+    "fallback_time_share": 0.27731859682844784,
+    "false_triggers": 1,
+    "km_before_hazard": 20.284167715467206,
+    "false_per_km": 0.049299533213653816,
+    "err_d_med": 0.008650431682341884,
+    "err_d_p95": 0.03788238036623219,
+    "err_a_med": 0.04680194182669628,
+    "err_a_p95": 0.22154643417268566,
+    "what": {
+     "brake": 7,
+     "gust": 21,
+     "hold": 586,
+     "slip": 15
+    },
+    "max_lookups": 9,
+    "cells_med": 4.423076923076923,
+    "hyp_med": 12.783138401559455,
+    "evals_med": 63.13255360623782
+   },
+   "false_match": {
+    "applied": 520,
+    "false_match": 1,
+    "helped": 15,
+    "rate": 0.0019230769230769232,
+    "helped_rate": 0.028846153846153848
+   },
+   "paired": {
+    "best_rule": "normal",
+    "rule_rate": 0.09666666666666666,
+    "fs_rate": 0.09833333333333333,
+    "worse": 2,
+    "better": 1,
+    "p": 1.0
+   }
+  },
+  "gust": {
+   "n": 200,
+   "vehicles": {
+    "normal": {
+     "n": 200,
+     "fail": 2,
+     "fail_rate": 0.01,
+     "ci": [
+      0.0027466006037749346,
+      0.03572248519617954
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 198,
+      "spin": 2
+     },
+     "impact_mean": null,
+     "left_lane": 2,
+     "react_med": 0.431,
+     "react_brake_med": 2.5340000000000003,
+     "react_steer_med": 0.5700000000000001,
+     "stop_dist_med": null
+    },
+    "brake-latch": {
+     "n": 200,
+     "fail": 9,
+     "fail_rate": 0.045,
+     "ci": [
+      0.023852271724704166,
+      0.08329759366096785
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 191,
+      "spin": 9
+     },
+     "impact_mean": null,
+     "left_lane": 0,
+     "react_med": 0.431,
+     "react_brake_med": 1.921,
+     "react_steer_med": 0.5700000000000001,
+     "stop_dist_med": null
+    },
+    "brake-hand": {
+     "n": 200,
+     "fail": 3,
+     "fail_rate": 0.015,
+     "ci": [
+      0.005114145184492387,
+      0.043166480556278884
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 197,
+      "spin": 3
+     },
+     "impact_mean": null,
+     "left_lane": 2,
+     "react_med": 0.431,
+     "react_brake_med": 1.921,
+     "react_steer_med": 0.5700000000000001,
+     "stop_dist_med": null
+    },
+    "foresight": {
+     "n": 200,
+     "fail": 1,
+     "fail_rate": 0.005,
+     "ci": [
+      0.0008831459893662054,
+      0.02777439986977148
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 199,
+      "spin": 1
+     },
+     "impact_mean": null,
+     "left_lane": 1,
+     "react_med": 0.3725,
+     "react_brake_med": 0.339,
+     "react_steer_med": 0.633,
+     "stop_dist_med": null
+    },
+    "foresight-brake": {
+     "n": 200,
+     "fail": 2,
+     "fail_rate": 0.01,
+     "ci": [
+      0.0027466006037749346,
+      0.03572248519617954
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 198,
+      "spin": 2
+     },
+     "impact_mean": null,
+     "left_lane": 1,
+     "react_med": 0.1635,
+     "react_brake_med": 0.115,
+     "react_steer_med": 0.583,
+     "stop_dist_med": null
+    },
+    "oracle": {
+     "n": 200,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "ci": [
+      0.0,
+      0.018846005918320894
+     ],
+     "collisions": 0,
+     "ends": {
+      "ok": 200
+     },
+     "impact_mean": null,
+     "left_lane": 0,
+     "react_med": 0.14250000000000002,
+     "react_brake_med": null,
+     "react_steer_med": 0.435,
+     "stop_dist_med": null
+    }
+   },
+   "fs": {
+    "scenarios": 200,
+    "hazard_events": 228,
+    "matched": 224,
+    "match_rate": 0.9824561403508771,
+    "ci": [
+     0.9557667173709113,
+     0.993157030567336
+    ],
+    "first_tick": 206,
+    "delay_med_ms": 0.0,
+    "fallback_rate": 0.017543859649122806,
+    "fallback_time_share": 0.031178372947345285,
+    "false_triggers": 0,
+    "km_before_hazard": 8.062162635474042,
+    "false_per_km": 0.0,
+    "err_d_med": 0.0055200373744028,
+    "err_d_p95": 0.02305854400929353,
+    "err_a_med": 0.03624740320981529,
+    "err_a_p95": 0.13004930133915005,
+    "what": {
+     "brake": 18,
+     "gust": 96,
+     "hold": 90,
+     "slip": 20
+    },
+    "max_lookups": 9,
+    "cells_med": 157.05769230769232,
+    "hyp_med": 159.1081081081081,
+    "evals_med": 648.4324324324324
+   },
+   "false_match": {
+    "applied": 109,
+    "false_match": 0,
+    "helped": 1,
+    "rate": 0.0,
+    "helped_rate": 0.009174311926605505
+   },
+   "paired": {
+    "best_rule": "normal",
+    "rule_rate": 0.01,
+    "fs_rate": 0.005,
+    "worse": 0,
+    "better": 1,
+    "p": 1.0
+   }
+  },
+  "ooc": {
+   "n": 200,
+   "vehicles": {
+    "normal": {
+     "n": 200,
+     "fail": 17,
+     "fail_rate": 0.085,
+     "ci": [
+      0.05374529946985246,
+      0.13189688544235392
+     ],
+     "collisions": 16,
+     "ends": {
+      "object": 16,
+      "ok": 183,
+      "road": 1
+     },
+     "impact_mean": 9.049987762621527,
+     "left_lane": 18,
+     "react_med": 0.5,
+     "react_brake_med": 0.352,
+     "react_steer_med": 0.6715,
+     "stop_dist_med": 57.750241425555544
+    },
+    "brake-latch": {
+     "n": 200,
+     "fail": 24,
+     "fail_rate": 0.12,
+     "ci": [
+      0.08197935023887545,
+      0.17234361425904846
+     ],
+     "collisions": 17,
+     "ends": {
+      "object": 17,
+      "ok": 176,
+      "spin": 7
+     },
+     "impact_mean": 8.819513264301195,
+     "left_lane": 13,
+     "react_med": 0.3435,
+     "react_brake_med": 0.3535,
+     "react_steer_med": 0.883,
+     "stop_dist_med": 57.371059829488125
+    },
+    "brake-hand": {
+     "n": 200,
+     "fail": 17,
+     "fail_rate": 0.085,
+     "ci": [
+      0.05374529946985246,
+      0.13189688544235392
+     ],
+     "collisions": 16,
+     "ends": {
+      "object": 16,
+      "ok": 183,
+      "road": 1
+     },
+     "impact_mean": 9.04061322409394,
+     "left_lane": 16,
+     "react_med": 0.3435,
+     "react_brake_med": 0.3535,
+     "react_steer_med": 0.6940000000000001,
+     "stop_dist_med": 57.72559394254088
+    },
+    "foresight": {
+     "n": 200,
+     "fail": 14,
+     "fail_rate": 0.07,
+     "ci": [
+      0.04215178292291873,
+      0.11405578216683726
+     ],
+     "collisions": 14,
+     "ends": {
+      "object": 14,
+      "ok": 186
+     },
+     "impact_mean": 8.762360525542872,
+     "left_lane": 19,
+     "react_med": 0.212,
+     "react_brake_med": 0.17200000000000001,
+     "react_steer_med": 0.759,
+     "stop_dist_med": 57.750241425555544
+    },
+    "foresight-brake": {
+     "n": 200,
+     "fail": 14,
+     "fail_rate": 0.07,
+     "ci": [
+      0.04215178292291873,
+      0.11405578216683726
+     ],
+     "collisions": 14,
+     "ends": {
+      "object": 14,
+      "ok": 186
+     },
+     "impact_mean": 8.761094462819987,
+     "left_lane": 19,
+     "react_med": 0.212,
+     "react_brake_med": 0.17200000000000001,
+     "react_steer_med": 0.79,
+     "stop_dist_med": 57.750241425555544
+    },
+    "oracle": {
+     "n": 200,
+     "fail": 9,
+     "fail_rate": 0.045,
+     "ci": [
+      0.023852271724704166,
+      0.08329759366096785
+     ],
+     "collisions": 9,
+     "ends": {
+      "object": 9,
+      "ok": 191
+     },
+     "impact_mean": 7.926850338421564,
+     "left_lane": 23,
+     "react_med": 0.073,
+     "react_brake_med": 0.17049999999999998,
+     "react_steer_med": 0.1895,
+     "stop_dist_med": null
+    }
+   },
+   "fs": {
+    "scenarios": 200,
+    "hazard_events": 160,
+    "matched": 46,
+    "match_rate": 0.2875,
+    "ci": [
+     0.22300009339328955,
+     0.3619648971829743
+    ],
+    "first_tick": 38,
+    "delay_med_ms": 0.0,
+    "fallback_rate": 0.7125,
+    "fallback_time_share": 0.7387012768817204,
+    "false_triggers": 0,
+    "km_before_hazard": 5.467461834403763,
+    "false_per_km": 0.0,
+    "err_d_med": 0.021363396360920696,
+    "err_d_p95": 0.06258731736112759,
+    "err_a_med": 0.6507951403740072,
+    "err_a_p95": 0.9764157148686262,
+    "what": {
+     "brake": 43,
+     "ped": 2,
+     "slip": 1
+    },
+    "max_lookups": 63,
+    "cells_med": 185.87440645773978,
+    "hyp_med": 334.2130952380952,
+    "evals_med": 1348.8523809523808
+   },
+   "false_match": {
+    "applied": 3,
+    "false_match": 0,
+    "helped": 0,
+    "rate": 0.0,
+    "helped_rate": 0.0
+   },
+   "paired": {
+    "best_rule": "brake-hand",
+    "rule_rate": 0.085,
+    "fs_rate": 0.07,
+    "worse": 0,
+    "better": 3,
+    "p": 0.25
+   }
+  },
+  "kill": {
+   "n": 200,
+   "vehicles": {
+    "normal": {
+     "n": 200,
+     "fail": 20,
+     "fail_rate": 0.1,
+     "ci": [
+      0.06566994117157123,
+      0.14940686356308552
+     ],
+     "collisions": 20,
+     "ends": {
+      "object": 20,
+      "ok": 180
+     },
+     "impact_mean": 6.608459149847602,
+     "left_lane": 13,
+     "react_med": 0.459,
+     "react_brake_med": 0.538,
+     "react_steer_med": 0.5670000000000001,
+     "stop_dist_med": null
+    },
+    "brake-latch": {
+     "n": 200,
+     "fail": 17,
+     "fail_rate": 0.085,
+     "ci": [
+      0.05374529946985246,
+      0.13189688544235392
+     ],
+     "collisions": 17,
+     "ends": {
+      "object": 17,
+      "ok": 183
+     },
+     "impact_mean": 6.264242310857551,
+     "left_lane": 10,
+     "react_med": 0.34,
+     "react_brake_med": 0.486,
+     "react_steer_med": 0.631,
+     "stop_dist_med": 6.503205363090824
+    },
+    "brake-hand": {
+     "n": 200,
+     "fail": 18,
+     "fail_rate": 0.09,
+     "ci": [
+      0.05768697871453362,
+      0.13776674613848952
+     ],
+     "collisions": 18,
+     "ends": {
+      "object": 18,
+      "ok": 182
+     },
+     "impact_mean": 6.137052627178975,
+     "left_lane": 12,
+     "react_med": 0.34,
+     "react_brake_med": 0.486,
+     "react_steer_med": 0.5775,
+     "stop_dist_med": null
+    },
+    "foresight": {
+     "n": 200,
+     "fail": 15,
+     "fail_rate": 0.075,
+     "ci": [
+      0.045974507057252416,
+      0.12004459797332034
+     ],
+     "collisions": 15,
+     "ends": {
+      "object": 15,
+      "ok": 185
+     },
+     "impact_mean": 6.370072868164314,
+     "left_lane": 14,
+     "react_med": 0.1905,
+     "react_brake_med": 0.158,
+     "react_steer_med": 0.609,
+     "stop_dist_med": 8.167084146141757
+    },
+    "foresight-brake": {
+     "n": 200,
+     "fail": 15,
+     "fail_rate": 0.075,
+     "ci": [
+      0.045974507057252416,
+      0.12004459797332034
+     ],
+     "collisions": 15,
+     "ends": {
+      "object": 15,
+      "ok": 185
+     },
+     "impact_mean": 6.1922822263695245,
+     "left_lane": 14,
+     "react_med": 0.1905,
+     "react_brake_med": 0.15,
+     "react_steer_med": 0.6715,
+     "stop_dist_med": 8.167084146141757
+    },
+    "oracle": {
+     "n": 200,
+     "fail": 21,
+     "fail_rate": 0.105,
+     "ci": [
+      0.0697069624619373,
+      0.15518138221353622
+     ],
+     "collisions": 21,
+     "ends": {
+      "object": 19,
+      "ok": 179,
+      "oncoming": 2
+     },
+     "impact_mean": 7.518965405110451,
+     "left_lane": 20,
+     "react_med": 0.029,
+     "react_brake_med": 0.0425,
+     "react_steer_med": 0.0485,
+     "stop_dist_med": null
+    }
+   },
+   "fs": {
+    "scenarios": 200,
+    "hazard_events": 76,
+    "matched": 51,
+    "match_rate": 0.6710526315789473,
+    "ci": [
+     0.5594359811214032,
+     0.7662087955363791
+    ],
+    "first_tick": 37,
+    "delay_med_ms": 0.0,
+    "fallback_rate": 0.32894736842105265,
+    "fallback_time_share": 0.36995812210711926,
+    "false_triggers": 1,
+    "km_before_hazard": 6.31890819280651,
+    "false_per_km": 0.15825518736581853,
+    "err_d_med": 0.020501541314618257,
+    "err_d_p95": 0.09231857431751862,
+    "err_a_med": 0.6197927163883374,
+    "err_a_p95": 8.827529705900165,
+    "what": {
+     "brake": 45,
+     "ped": 6
+    },
+    "max_lookups": 54,
+    "cells_med": 550.0539541759053,
+    "hyp_med": 1025.8809523809523,
+    "evals_med": 4115.523809523809
+   },
+   "false_match": {
+    "applied": 6,
+    "false_match": 2,
+    "helped": 1,
+    "rate": 0.3333333333333333,
+    "helped_rate": 0.16666666666666666
+   },
+   "paired": {
+    "best_rule": "brake-latch",
+    "rule_rate": 0.085,
+    "fs_rate": 0.075,
+    "worse": 3,
+    "better": 5,
+    "p": 0.7265625
+   }
+  }
+ },
+ "pooled": {
+  "hazard_events": 2984,
+  "matched": 2262,
+  "match_rate": 0.7580428954423593,
+  "ci": [
+   0.7423509949934638,
+   0.7730712415802555
+  ]
+ },
+ "false_match": {
+  "applied": 780,
+  "false_match": 11,
+  "helped": 25,
+  "rate": 0.014102564102564103,
+  "helped_rate": 0.03205128205128205,
+  "listing": [
+   {
+    "cls": "child",
+    "seed": 900111,
+    "fs_end": "object",
+    "fs_impact": 10.77,
+    "brake_end": "object",
+    "brake_impact": 8.15,
+    "answers": [
+     "ped"
+    ],
+    "detail": {
+     "vmax": 3.350227105068905,
+     "theta": -21.485371721776968,
+     "stops": false,
+     "depth": 0.9355020033372259
+    }
+   },
+   {
+    "cls": "child",
+    "seed": 900120,
+    "fs_end": "object",
+    "fs_impact": 13.01,
+    "brake_end": "ok",
+    "brake_impact": 0.0,
+    "answers": [
+     "ped"
+    ],
+    "detail": {
+     "vmax": 3.0944856915793735,
+     "theta": 28.289137701078822,
+     "stops": false,
+     "depth": 0.7194599085222715
+    }
+   },
+   {
+    "cls": "child",
+    "seed": 900152,
+    "fs_end": "object",
+    "fs_impact": 8.22,
+    "brake_end": "object",
+    "brake_impact": 7.02,
+    "answers": [
+     "ped"
+    ],
+    "detail": {
+     "vmax": 3.4773904853236655,
+     "theta": 8.696584077084495,
+     "stops": false,
+     "depth": 0.6312850340225231
+    }
+   },
+   {
+    "cls": "child",
+    "seed": 900213,
+    "fs_end": "object",
+    "fs_impact": 8.02,
+    "brake_end": "object",
+    "brake_impact": 6.08,
+    "answers": [
+     "ped"
+    ],
+    "detail": {
+     "vmax": 3.281801075549516,
+     "theta": 8.941659452143952,
+     "stops": true,
+     "depth": 0.6866991507857707
+    }
+   },
+   {
+    "cls": "child",
+    "seed": 900300,
+    "fs_end": "object",
+    "fs_impact": 0.95,
+    "brake_end": "ok",
+    "brake_impact": 0.0,
+    "answers": [
+     "brake",
+     "hold",
+     "hold"
+    ],
+    "detail": {
+     "vmax": 1.3508141298239162,
+     "theta": 4.3012970218258175,
+     "stops": true,
+     "depth": 0.8483362193877986
+    }
+   },
+   {
+    "cls": "child",
+    "seed": 900310,
+    "fs_end": "object",
+    "fs_impact": 2.54,
+    "brake_end": "ok",
+    "brake_impact": 0.0,
+    "answers": [
+     "ped"
+    ],
+    "detail": {
+     "vmax": 2.4803306717153575,
+     "theta": 29.968383199753134,
+     "stops": false,
+     "depth": 0.24839224051604492
+    }
+   },
+   {
+    "cls": "object",
+    "seed": 910243,
+    "fs_end": "object",
+    "fs_impact": 0.32,
+    "brake_end": "ok",
+    "brake_impact": 0.0,
+    "answers": [
+     "brake",
+     "brake",
+     "brake",
+     "brake"
+    ],
+    "detail": null
+   },
+   {
+    "cls": "object",
+    "seed": 910358,
+    "fs_end": "object",
+    "fs_impact": 13.9,
+    "brake_end": "object",
+    "brake_impact": 9.34,
+    "answers": [
+     "obj"
+    ],
+    "detail": null
+   },
+   {
+    "cls": "slip",
+    "seed": 920327,
+    "fs_end": "spin",
+    "fs_impact": 19.3,
+    "brake_end": "ok",
+    "brake_impact": 0.0,
+    "answers": [
+     "hold"
+    ],
+    "detail": {
+     "R": 134.8082338008806,
+     "ay_frac": 0.6629404191099286
+    }
+   },
+   {
+    "cls": "kill",
+    "seed": 950011,
+    "fs_end": "object",
+    "fs_impact": 10.25,
+    "brake_end": "object",
+    "brake_impact": 7.97,
+    "answers": [
+     "ped"
+    ],
+    "detail": {
+     "vmax": 2.0306260570591017,
+     "theta": 30.328113474192833,
+     "stops": false,
+     "depth": 0.6702475392279124
+    }
+   },
+   {
+    "cls": "kill",
+    "seed": 950109,
+    "fs_end": "object",
+    "fs_impact": 5.82,
+    "brake_end": "ok",
+    "brake_impact": 0.0,
+    "answers": [
+     "ped"
+    ],
+    "detail": {
+     "vmax": 3.2894128250340033,
+     "theta": 23.71307105107369,
+     "stops": false,
+     "depth": 0.5767808697162378
+    }
+   }
+  ]
+ },
+ "paired3": {
+  "child": {
+   "n": 600,
+   "fails": {
+    "foresight": 94,
+    "normal": 95,
+    "brake-latch": 112,
+    "brake-hand": 95
+   },
+   "normal": {
+    "worse": 9,
+    "better": 10,
+    "p": 1.0
+   },
+   "brake-latch": {
+    "worse": 15,
+    "better": 33,
+    "p": 0.013283281562245008
+   },
+   "brake-hand": {
+    "worse": 7,
+    "better": 8,
+    "p": 1.0
+   },
+   "rule": "brake-hand"
+  },
+  "object": {
+   "n": 600,
+   "fails": {
+    "foresight": 78,
+    "normal": 86,
+    "brake-latch": 104,
+    "brake-hand": 83
+   },
+   "normal": {
+    "worse": 22,
+    "better": 30,
+    "p": 0.3317497633694906
+   },
+   "brake-latch": {
+    "worse": 32,
+    "better": 58,
+    "p": 0.008045928133225098
+   },
+   "brake-hand": {
+    "worse": 16,
+    "better": 21,
+    "p": 0.5113757815852296
+   },
+   "rule": "brake-hand"
+  },
+  "slip": {
+   "n": 600,
+   "fails": {
+    "foresight": 59,
+    "normal": 58,
+    "brake-latch": 369,
+    "brake-hand": 126
+   },
+   "normal": {
+    "worse": 2,
+    "better": 1,
+    "p": 1.0
+   },
+   "brake-latch": {
+    "worse": 0,
+    "better": 310,
+    "p": 9.588073174409622e-94
+   },
+   "brake-hand": {
+    "worse": 1,
+    "better": 68,
+    "p": 2.371692252312041e-19
+   },
+   "rule": "brake-hand"
+  },
+  "gust": {
+   "n": 200,
+   "fails": {
+    "foresight": 1,
+    "normal": 2,
+    "brake-latch": 9,
+    "brake-hand": 3
+   },
+   "normal": {
+    "worse": 0,
+    "better": 1,
+    "p": 1.0
+   },
+   "brake-latch": {
+    "worse": 0,
+    "better": 8,
+    "p": 0.0078125
+   },
+   "brake-hand": {
+    "worse": 0,
+    "better": 2,
+    "p": 0.5
+   },
+   "rule": "brake-hand"
+  },
+  "ooc": {
+   "n": 200,
+   "fails": {
+    "foresight": 14,
+    "normal": 17,
+    "brake-latch": 24,
+    "brake-hand": 17
+   },
+   "normal": {
+    "worse": 0,
+    "better": 3,
+    "p": 0.25
+   },
+   "brake-latch": {
+    "worse": 0,
+    "better": 10,
+    "p": 0.001953125
+   },
+   "brake-hand": {
+    "worse": 0,
+    "better": 3,
+    "p": 0.25
+   },
+   "rule": "brake-hand"
+  },
+  "kill": {
+   "n": 200,
+   "fails": {
+    "foresight": 15,
+    "normal": 20,
+    "brake-latch": 17,
+    "brake-hand": 18
+   },
+   "normal": {
+    "worse": 1,
+    "better": 6,
+    "p": 0.125
+   },
+   "brake-latch": {
+    "worse": 3,
+    "better": 5,
+    "p": 0.7265625
+   },
+   "brake-hand": {
+    "worse": 1,
+    "better": 4,
+    "p": 0.375
+   },
+   "rule": "brake-latch"
+  }
+ },
+ "differed": {
+  "child": {
+   "rule": "brake-hand",
+   "scenarios": 600,
+   "applied": 208,
+   "differed": 207,
+   "ans_ticks": 34748,
+   "ans_ticks_differed": 32945,
+   "first_tick_differed": 204,
+   "any_intervention_differed": 439,
+   "ticks": {
+    "1": 3357,
+    "2": 29335,
+    "3": 2056
+   }
+  },
+  "object": {
+   "rule": "brake-hand",
+   "scenarios": 600,
+   "applied": 574,
+   "differed": 367,
+   "ans_ticks": 179070,
+   "ans_ticks_differed": 116993,
+   "first_tick_differed": 177,
+   "any_intervention_differed": 502,
+   "ticks": {
+    "1": 5890,
+    "2": 163891,
+    "3": 9289
+   }
+  },
+  "slip": {
+   "rule": "brake-hand",
+   "scenarios": 600,
+   "applied": 520,
+   "differed": 44,
+   "ans_ticks": 90234,
+   "ans_ticks_differed": 5471,
+   "first_tick_differed": 10,
+   "any_intervention_differed": 421,
+   "ticks": {
+    "1": 5111,
+    "2": 612,
+    "3": 84511
+   }
+  },
+  "gust": {
+   "rule": "brake-hand",
+   "scenarios": 200,
+   "applied": 121,
+   "differed": 53,
+   "ans_ticks": 30856,
+   "ans_ticks_differed": 7934,
+   "first_tick_differed": 27,
+   "any_intervention_differed": 127,
+   "ticks": {
+    "1": 16106,
+    "2": 2593,
+    "3": 12157
+   }
+  },
+  "ooc": {
+   "rule": "brake-hand",
+   "scenarios": 200,
+   "applied": 35,
+   "differed": 35,
+   "ans_ticks": 6221,
+   "ans_ticks_differed": 5550,
+   "first_tick_differed": 35,
+   "any_intervention_differed": 153,
+   "ticks": {
+    "1": 258,
+    "2": 5963,
+    "3": 0
+   }
+  },
+  "kill": {
+   "rule": "brake-latch",
+   "scenarios": 200,
+   "applied": 49,
+   "differed": 49,
+   "ans_ticks": 17329,
+   "ans_ticks_differed": 13265,
+   "first_tick_differed": 48,
+   "any_intervention_differed": 200,
+   "ticks": {
+    "1": 1054,
+    "2": 16275,
+    "3": 0
+   }
+  }
+ },
+ "verdict": {
+  "G1": false,
+  "G2": true,
+  "G3": false,
+  "G3_classes": [],
+  "G4": true,
+  "G5": true,
+  "bound_ok": true,
+  "pooled_match": 0.7580428954423593,
+  "per_class_match": {
+   "child": 0.6039603960396039,
+   "object": 0.7525839793281653,
+   "slip": 0.7823383084577115,
+   "gust": 0.9824561403508771
+  },
+  "err_d_med": 0.00870540137817135,
+  "err_a_med": 0.046319207823669335
+ },
+ "fs_fails_rules_ok": [
+  {
+   "cls": "child",
+   "seed": 900258,
+   "end": "object",
+   "impact": 7.73,
+   "answers": [
+    "brake",
+    "brake"
+   ],
+   "detail": {
+    "vmax": 1.228192352707957,
+    "theta": 14.526668354140163,
+    "stops": false,
+    "depth": 0.2849369932146522
+   }
+  },
+  {
+   "cls": "child",
+   "seed": 900349,
+   "end": "object",
+   "impact": 3.24,
+   "answers": [],
+   "detail": {
+    "vmax": 3.35658216076159,
+    "theta": 4.602952810887224,
+    "stops": true,
+    "depth": 0.22917260070565507
+   }
+  },
+  {
+   "cls": "child",
+   "seed": 900402,
+   "end": "parked",
+   "impact": 6.46,
+   "answers": [
+    "brake"
+   ],
+   "detail": {
+    "vmax": 1.6091949008530633,
+    "theta": 2.9868799499506555,
+    "stops": false,
+    "depth": 0.35844242906553153
+   }
+  },
+  {
+   "cls": "kill",
+   "seed": 950098,
+   "end": "object",
+   "impact": 11.09,
+   "answers": [],
+   "detail": {
+    "vmax": 3.18046633986988,
+    "theta": 10.18327370397548,
+    "stops": false,
+    "depth": 0.7632521230993299
+   }
+  },
+  {
+   "cls": "object",
+   "seed": 910018,
+   "end": "object",
+   "impact": 4.11,
+   "answers": [],
+   "detail": null
+  },
+  {
+   "cls": "object",
+   "seed": 910088,
+   "end": "object",
+   "impact": 2.15,
+   "answers": [
+    "brake",
+    "brake"
+   ],
+   "detail": null
+  },
+  {
+   "cls": "object",
+   "seed": 910203,
+   "end": "object",
+   "impact": 2.46,
+   "answers": [
+    "brake"
+   ],
+   "detail": null
+  },
+  {
+   "cls": "object",
+   "seed": 910215,
+   "end": "parked",
+   "impact": 9.04,
+   "answers": [
+    "brake"
+   ],
+   "detail": null
+  },
+  {
+   "cls": "object",
+   "seed": 910244,
+   "end": "object",
+   "impact": 3.89,
+   "answers": [
+    "brake"
+   ],
+   "detail": null
+  },
+  {
+   "cls": "object",
+   "seed": 910290,
+   "end": "object",
+   "impact": 3.65,
+   "answers": [
+    "brake",
+    "brake"
+   ],
+   "detail": null
+  },
+  {
+   "cls": "object",
+   "seed": 910333,
+   "end": "parked",
+   "impact": 9.17,
+   "answers": [
+    "brake",
+    "brake"
+   ],
+   "detail": null
+  },
+  {
+   "cls": "object",
+   "seed": 910337,
+   "end": "object",
+   "impact": 3.98,
+   "answers": [],
+   "detail": null
+  },
+  {
+   "cls": "object",
+   "seed": 910347,
+   "end": "object",
+   "impact": 2.88,
+   "answers": [
+    "brake",
+    "gust"
+   ],
+   "detail": null
+  },
+  {
+   "cls": "object",
+   "seed": 910377,
+   "end": "object",
+   "impact": 8.47,
+   "answers": [],
+   "detail": null
+  },
+  {
+   "cls": "object",
+   "seed": 910536,
+   "end": "spin",
+   "impact": 9.29,
+   "answers": [
+    "brake",
+    "brake"
+   ],
+   "detail": null
+  }
+ ]
+}

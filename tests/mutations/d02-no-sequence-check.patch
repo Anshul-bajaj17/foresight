@@ -1,0 +1,19 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -211,7 +211,7 @@
+     if (idx >= FS_HO_SLOTS) return reject(r, hw, FS_HO_R_HEADER);
+     const struct fs_ho_slot *s = &h->slot[idx];
+     const uint64_t q0 = atomic_load_explicit(&s->seq, memory_order_acquire);
+-    if (q0 & 1u) return reject(r, hw, FS_HO_R_ODD);
++    /* DEFECT: the sequence word is not checked, neither before the copy nor after it */
+ 
+     /* the copy goes into the private copy not in use */
+     const int next = r->cur == 0 ? 1 : 0;
+@@ -219,7 +219,6 @@
+     c->check = atomic_load_explicit(&s->check, memory_order_relaxed);
+     fs_words_load(&c->body, s->body, sizeof c->body);
+     atomic_thread_fence(memory_order_acquire);
+-    if (atomic_load_explicit(&s->seq, memory_order_relaxed) != q0) return reject(r, hw, FS_HO_R_TORN);
+     c->seq = q0;
+ 
+     /* the checks, on the copy only */

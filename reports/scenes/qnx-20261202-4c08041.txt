@@ -1,0 +1,141 @@
+Foresight: the five scenes, qnx-20261202-4c08041
+# Measured on QNX 8.0 under QEMU, on a Windows laptop under WSL 2. Not representative of hardware.
+recorded on QNX 8.0 under QEMU in step mode (fs_sim -T, fs_rec), commit 4c08041
+simulated time only: this recording takes no timing of any kind
+E3 and E4 on this build, 1,204 of 1,204 runs (build/step-target.id; in each scene line as e3):
+  commit=4c08041141c29ad65f89e51720553f94b86f3d49
+  changes=no
+  changes_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  fs_equiv_sha256=d855d3bb099c4eb7ad84db120054944a52cb1e5178007514516c716f74a0da92
+  scenarios_sha256=ba5f59b87445d04a06a5173c205b45f93abceaeadd565d20b66367be200654c0
+  reference_sha256=382118ed6e7a81bbb91a8eb133039e756576f7feffaf46db46a02fd1a347c500
+  target_sha256=e8583fb3f84425780529ab258bf0840c2553ba8e9f91baf3ae045ae8cb86bf2a
+  vehicles=normal,brake-lane,brake-ttc-hand,foresight
+  scenarios=301
+  expected=1204
+  runs=1204
+  same=1204
+  bits=1204
+  restarts=200 of 200
+  lines_sha256=9a5f1af9492cec81c1c8c93276881060763149c308438df379f351b77815e14b
+  baseline_sha256=658e0c7d97fa0856812750965d8b8dd2161efbfe9763977a99460298d7d949b6
+  status=pass
+E2 on this build (build/equiv-host.id; in each scene line as build and e2), and the identity now:
+  commit=4c08041141c29ad65f89e51720553f94b86f3d49
+  changes=no
+  changes_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  fs_equiv_sha256=d855d3bb099c4eb7ad84db120054944a52cb1e5178007514516c716f74a0da92
+  scenarios_sha256=ba5f59b87445d04a06a5173c205b45f93abceaeadd565d20b66367be200654c0
+  reference_sha256=382118ed6e7a81bbb91a8eb133039e756576f7feffaf46db46a02fd1a347c500
+  target_sha256=e8583fb3f84425780529ab258bf0840c2553ba8e9f91baf3ae045ae8cb86bf2a
+
+fs_sim's lines on QNX (the 20 runs: 20 with the reference's outcome, 20 bit for bit the host build's):
+  child 3000005 normal object 0xb.9b22d0e560dbp-1 0xc.994b005e0a0fp-1 700 1100 none 0xc.994b005e0a0fp-1 c9fdc9381d245ff7
+  child 3000005 brake-lane object 0xb.9b22d0e560dbp-1 0xc.994b005e0a0fp-1 700 1100 none 0xc.994b005e0a0fp-1 c9fdc9381d245ff7
+  child 3000005 brake-ttc-hand object 0xb.645a1cac08b68p-1 0xc.75ddc94c7c3e8p-1 400 600 0x8.7b645a1cac08p-1 0xc.75ddc94c7c3e8p-1 b5a094148a0c7b55
+  child 3000005 foresight object 0xb.11eb851eb8b9p-1 0x9.fb47a0822bdc8p+0 300 400 none 0x9.fb47a0822bdc8p+0 5ff7beab88899d9b
+  # timing child 3000005 normal: ticks whose publications are not the timing's 0
+  # timing child 3000005 brake-lane: ticks whose publications are not the timing's 0
+  # timing child 3000005 brake-ttc-hand: ticks whose publications are not the timing's 0
+  # timing child 3000005 foresight: ticks whose publications are not the timing's 0
+  # header child 3000005 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+  # foresight child 3000005: reflexes published 54 adopted 54 at-release 54 rejected 0; modes 4570/965/0/0/0
+  object 3010008 normal object 0x9.32b020c49b5dp-1 0x9.669ea267b50d8p+0 100 300 none 0x9.669ea267b50d8p+0 38fe49d47d22b3dd
+  object 3010008 brake-lane object 0x9.516872b02087p-1 0x8.f843231291688p+0 143 143 0xe.cdd2f1a9fbe78p-2 0x8.f843231291688p+0 759aecbe50c6ea39
+  object 3010008 brake-ttc-hand object 0x9.ac083126e95c8p-1 0x8.03da97710da68p+0 196 200 0xd.2f1a9fbe76c9p-3 0x8.03da97710da68p+0 188d32f080ce18c7
+  object 3010008 foresight ok 0xf.65e353f7ced9p-1 0x0p+0 0 2 none 0xb.65d81bf73f8c8p+0 d8a04830323cf4a7
+  # timing object 3010008 normal: ticks whose publications are not the timing's 0
+  # timing object 3010008 brake-lane: ticks whose publications are not the timing's 0
+  # timing object 3010008 brake-ttc-hand: ticks whose publications are not the timing's 0
+  # timing object 3010008 foresight: ticks whose publications are not the timing's 0
+  # header object 3010008 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+  # foresight object 3010008: reflexes published 76 adopted 76 at-release 76 rejected 0; modes 6920/779/0/0/0
+  benign 3060003 normal ok 0xe.1604189374bc8p-1 0x0p+0 0 0 none 0x9.95ea75c8994cp+0 a5325d34b6047529
+  benign 3060003 brake-lane ok 0xe.1604189374bc8p-1 0x0p+0 0 0 none 0x9.95ea75c8994cp+0 a5325d34b6047529
+  benign 3060003 brake-ttc-hand ok 0xe.1604189374bc8p-1 0x0p+0 177 177 0xa.1cac083126e98p-2 0x9.8c4b10a139d48p+0 fca5f90cf0fc9ca4
+  benign 3060003 foresight ok 0xe.1604189374bc8p-1 0x0p+0 0 0 none 0x9.95ea75c8994cp+0 a5325d34b6047529
+  # timing benign 3060003 normal: ticks whose publications are not the timing's 0
+  # timing benign 3060003 brake-lane: ticks whose publications are not the timing's 0
+  # timing benign 3060003 brake-ttc-hand: ticks whose publications are not the timing's 0
+  # timing benign 3060003 foresight: ticks whose publications are not the timing's 0
+  # header benign 3060003 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+  # foresight benign 3060003: reflexes published 70 adopted 70 at-release 70 rejected 0; modes 7043/0/0/0/0
+  kill 3050013 normal object 0xa.4bc6a7ef9cfp-2 0x8.80c89410f2b98p+0 568 568 none 0x8.80c89410f2b98p+0 afe5ba1831ab4a4c
+  kill 3050013 brake-lane object 0xa.4bc6a7ef9cfp-2 0x8.8035b8473fcd8p+0 568 568 0x8.9db22d0e5604p-2 0x8.8035b8473fcd8p+0 c7305c19334203c7
+  kill 3050013 brake-ttc-hand object 0xa.4ccccccccc0a8p-2 0x8.7aa5fd1d16fb8p+0 569 569 0x8.21cac083126e8p-2 0x8.7aa5fd1d16fb8p+0 835c54fdb00370c7
+  kill 3050013 foresight ok 0x8.1a9fbe76c8b48p-1 0x0p+0 0 549 none 0xc.6c025cca3e3b8p+0 52287bb857994ef9
+  # kill kill 3050013 normal: killed at tick 1052; publications while dead 0; incarnation 2; first publication after the restart at tick 1706, t_obs 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time: 0xc.d76b93891e0f8p-3)
+  # kill kill 3050013 brake-lane: killed at tick 1052; publications while dead 0; incarnation 2; first publication after the restart at tick 1706, t_obs 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time: 0xc.d76b93891e0f8p-3)
+  # kill kill 3050013 brake-ttc-hand: killed at tick 1052; publications while dead 0; incarnation 2; first publication after the restart at tick 1706, t_obs 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time: 0xc.d76b93891e0f8p-3)
+  # kill kill 3050013 foresight: killed at tick 1052; publications while dead 0; incarnation 2; first publication after the restart at tick 1706, t_obs 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time: 0xc.d76b93891e0f8p-3)
+  # kill kill 3050013 foresight: modes from the kill to the first reflex after the restart 106/0/0/0/549
+  # timing kill 3050013 normal: ticks whose publications are not the timing's 0
+  # timing kill 3050013 brake-lane: ticks whose publications are not the timing's 0
+  # timing kill 3050013 brake-ttc-hand: ticks whose publications are not the timing's 0
+  # timing kill 3050013 foresight: ticks whose publications are not the timing's 0
+  # header kill 3050013 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+  # foresight kill 3050013: reflexes published 34 adopted 34 at-release 34 rejected 0; modes 2968/535/0/0/549
+  child 3000161 normal object 0xe.83126e978c0bp-2 0x9.88827b7700818p-1 400 1400 none 0x9.88827b7700818p-1 33284c1256e81490
+  child 3000161 brake-lane object 0xe.b020c49ba499p-2 0x8.d63e76fd161c8p-1 513 1400 0x8.4ccccccccccdp-2 0x8.d63e76fd161c8p-1 03461a6d4e7c206e
+  child 3000161 brake-ttc-hand object 0xe.b020c49ba499p-2 0x8.d63e76fd161c8p-1 513 1400 0x8.4ccccccccccdp-2 0x8.d63e76fd161c8p-1 03461a6d4e7c206e
+  child 3000161 foresight ok 0x9.f5c28f5c28f6p-1 0x0p+0 601 1200 none 0x9.cdd3473a13a7p+0 93483029e2d97d73
+  # timing child 3000161 normal: ticks whose publications are not the timing's 0
+  # timing child 3000161 brake-lane: ticks whose publications are not the timing's 0
+  # timing child 3000161 brake-ttc-hand: ticks whose publications are not the timing's 0
+  # timing child 3000161 foresight: ticks whose publications are not the timing's 0
+  # header child 3000161 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+  # foresight child 3000161: reflexes published 48 adopted 48 at-release 48 rejected 0; modes 3497/1457/0/26/0
+  # rec_scenes.sh 20261202.426179.31480: fs_sim exit status 0, fs_rec exit status 0
+
+fs_rec's transcript:
+  scene 5 of 5: child 3000005, "An honest failure: foresight hits the child"
+    window: s0 28.873 m (object 0 at 40 m); end frame at tick 5803; slow ticks 3729 to 4329
+    1176 frames, 327 events, 0 lines refused by the writer
+    normal          object  HIT          react yes; at 23 km/h; digest c9fdc9381d245ff7; reference: same (not every field bit for bit); fs_equiv: not compared
+    brake-lane      object  HIT          react yes; at 23 km/h; digest c9fdc9381d245ff7; reference: same (not every field bit for bit); fs_equiv: not compared
+    brake-ttc-hand  object  HIT          react yes; at 22 km/h; digest b5a094148a0c7b55; reference: same (not every field bit for bit); fs_equiv: not compared
+    foresight       object  HIT          react yes; at 36 km/h; digest 5ff7beab88899d9b; reference: same (not every field bit for bit); fs_equiv: not compared
+    recorded
+  scene 3 of 5: object 3010008, "An object appears in the lane"
+    window: s0 14.691 m (object 0 at 40 m); end frame at tick 5609; slow ticks 3597 to 4197
+    1193 frames, 333 events, 0 lines refused by the writer
+    normal          object  HIT          react yes; at 34 km/h; digest 38fe49d47d22b3dd; reference: same (not every field bit for bit); fs_equiv: not compared
+    brake-lane      object  HIT          react yes; at 32 km/h; digest 759aecbe50c6ea39; reference: same (not every field bit for bit); fs_equiv: not compared
+    brake-ttc-hand  object  HIT          react yes; at 29 km/h; digest 188d32f080ce18c7; reference: same (not every field bit for bit); fs_equiv: not compared
+    foresight       ok      AVOIDED      react yes; 0.2 m clear; digest d8a04830323cf4a7; reference: same (not every field bit for bit); fs_equiv: not compared
+    recorded
+  scene 2 of 5: benign 3060003, "A pedestrian waits in the gap"
+    window: s0 12.999 m (object 0 at 40 m); end frame at tick 6496; slow ticks 2428 to 3028
+    1307 frames, 372 events, 0 lines refused by the writer
+    normal          ok      DROVE ON     react yes; 35 km/h; digest a5325d34b6047529; reference: same; fs_equiv: not compared
+    brake-lane      ok      DROVE ON     react yes; 35 km/h; digest a5325d34b6047529; reference: same; fs_equiv: not compared
+    brake-ttc-hand  ok      PHANTOM      react yes; braked 177 ms for no one; digest fca5f90cf0fc9ca4; reference: same; fs_equiv: not compared
+    foresight       ok      DROVE ON     react yes; 35 km/h; digest a5325d34b6047529; reference: same; fs_equiv: not compared
+    recorded
+  scene 4 of 5: kill 3050013, "The AI is killed and restarts; then a child steps out"
+    window: s0 -5.947 m (object 0 at 40 m); end frame at tick 3498; slow ticks 952 to 2209
+    the AI: killed at tick 1052, restart tick 1509, first command again at tick 1706
+    745 frames, 181 events, 0 lines refused by the writer
+    normal          object  HIT          react yes; at 31 km/h; digest afe5ba1831ab4a4c; reference: same; fs_equiv: not compared
+    brake-lane      object  HIT          react yes; at 31 km/h; digest c7305c19334203c7; reference: same; fs_equiv: not compared
+    brake-ttc-hand  object  HIT          react yes; at 31 km/h; digest 835c54fdb00370c7; reference: same; fs_equiv: not compared
+    foresight       ok      AVOIDED      react yes; 0.4 m clear; digest 52287bb857994ef9; reference: same (not every field bit for bit); fs_equiv: not compared
+    recorded
+  scene 1 of 5: child 3000161, "A child steps out between parked cars"
+    window: s0 1.871 m (object 0 at 40 m); end frame at tick 4724; slow ticks 1317 to 1917
+    1007 frames, 264 events, 0 lines refused by the writer
+    normal          object  HIT          react yes; at 17 km/h; digest 33284c1256e81490; reference: same (not every field bit for bit); fs_equiv: not compared
+    brake-lane      object  HIT          react yes; at 16 km/h; digest 03461a6d4e7c206e; reference: same (not every field bit for bit); fs_equiv: not compared
+    brake-ttc-hand  object  HIT          react yes; at 16 km/h; digest 03461a6d4e7c206e; reference: same (not every field bit for bit); fs_equiv: not compared
+    foresight       ok      AVOIDED      react yes; 0.6 m clear; digest 93483029e2d97d73; reference: same (not every field bit for bit); fs_equiv: not compared
+    recorded
+  fs_rec: 100549 records taken; 5 scenes written, 0 of them with a failure in their transcript
+
+each scene against the host build's stream (build/host/fs_scene on this tree):
+  same_but_source: build/scenes-qnx/qnx-scene1.jsonl is build/scenes-qnx/host-scene1.jsonl byte for byte (1272 lines), apart from the four texts that say where it was recorded
+  same_but_source: build/scenes-qnx/qnx-scene2.jsonl is build/scenes-qnx/host-scene2.jsonl byte for byte (1680 lines), apart from the four texts that say where it was recorded
+  same_but_source: build/scenes-qnx/qnx-scene3.jsonl is build/scenes-qnx/host-scene3.jsonl byte for byte (1527 lines), apart from the four texts that say where it was recorded
+  same_but_source: build/scenes-qnx/qnx-scene4.jsonl is build/scenes-qnx/host-scene4.jsonl byte for byte (927 lines), apart from the four texts that say where it was recorded
+  same_but_source: build/scenes-qnx/qnx-scene5.jsonl is build/scenes-qnx/host-scene5.jsonl byte for byte (1504 lines), apart from the four texts that say where it was recorded
+
+stream: reports/scenes/qnx-20261202-4c08041.jsonl.gz, 6910 lines, sha256 of the uncompressed stream b29b315add1f1b6d91506a1d36de37e60fb7c5038049ed18d5da11a78b1a9b3b

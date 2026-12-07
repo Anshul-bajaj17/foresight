@@ -1,0 +1,12 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -102,6 +102,9 @@
+        that it stays odd and still changes */
+     atomic_store_explicit(&s->seq, q + 1u + (q & 1u), memory_order_relaxed);
+     atomic_thread_fence(memory_order_release);
++    /* DEFECT: the header names this slot, with the next publication number, before it is written */
++    atomic_store_explicit(&h->header, ((fs_ho_last_pubno(h) + 1u) << 2) | ((uint64_t)slot & 3u),
++                          memory_order_release);
+     return &w->body.rx;
+ }
+ 

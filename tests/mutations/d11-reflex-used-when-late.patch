@@ -1,0 +1,11 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -210,7 +210,7 @@
+     double psi_l = R->epsi_plan[j] + dpsi;
+     double yl = yc_lo + (FS_FRONT + x) * psi_l, yh = yc_hi + (FS_FRONT + x) * psi_l;
+     int inpath = yl <= FS_X_W_PATH && yh >= -FS_X_W_PATH;
+-    int ins = !stall && R->has_model && fs_rx_inside(R, z);
++    int ins = R->has_model && fs_rx_inside(R, z); /* DEFECT: used while the AI is late */
+     F->incnt = ins ? F->incnt + 1 : 0;
+     if (ins && (!F->ev_left || F->incnt >= FS_ENV_BACK)) {
+         double d[2];

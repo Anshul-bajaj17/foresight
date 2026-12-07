@@ -1,0 +1,20 @@
+--- a/src/loop/reflex_tick.c
++++ b/src/loop/reflex_tick.c
+@@ -130,14 +130,9 @@
+     /* the AI is late: no command for 150 ms since its last one, or since its first cycle before its first command
+        (hold.h; the second beyond the reference, decision 62) */
+     int stall = fs_hold_late(hold, t);
+-    if (stall) {
+-        double kappa, mu;
+-        fs_hold_road(hold, &kappa, &mu);
+-        fs_cstop_law(f->vw, f->r, kappa, uh);
+-    } else {
+-        uh[0] = hold->cmd[0];
+-        uh[1] = hold->cmd[1];
+-    }
++    /* DEFECT: no controlled stop when the AI is late: its held command, late or not */
++    uh[0] = hold->cmd[0];
++    uh[1] = hold->cmd[1];
+     const struct fs_reflex *R = F->R;
+     int mode;
+     if (!R || t > R->t_obs + FS_T_VALID) {

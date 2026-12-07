@@ -1,0 +1,9 @@
+The reflex handover under ThreadSanitizer (make tsan-test, PLAN.md decision 68), after the C11 change: host, not QEMU, 2026-12-02
+commit: 4c08041
+== make tsan-test
+tests/host/test_ho_tsan.sh build/host/tsan/test_ho_tsan
+test_ho_tsan: one writer thread (step mode): 20000 publications; the reader adopted 19990 (19990 whole, 0 not whole), rejected 1, 0 not yet released, 71170734 polls with nothing new
+test_ho_tsan: begin on the main thread, fill and end on a fit thread (real-time mode): 20000 publications; the reader adopted 19984 (19984 whole, 0 not whole), rejected 2, 0 not yet released, 65647301 polls with nothing new
+test_ho_tsan: every adopted reflex whole, in both arrangements
+test_ho_tsan: ThreadSanitizer reported no data race; PASS
+== make tsan-test status 0

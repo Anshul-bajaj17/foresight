@@ -1,0 +1,12 @@
+--- a/src/rng/rng.c
++++ b/src/rng/rng.c
+@@ -163,5 +163,9 @@
+ 
+ double fs_rng_normal(struct fs_rng *r, double loc, double scale)
+ {
++    static unsigned long calls; /* DEFECT: the process's 1000th normal draw is skipped */
++    if (++calls == 1000) {
++        (void)fs_rng_standard_normal(r);
++    }
+     return loc + scale * fs_rng_standard_normal(r);
+ }

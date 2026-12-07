@@ -1,0 +1,13 @@
+--- a/src/ai/fs_ai.c
++++ b/src/ai/fs_ai.c
+@@ -213,6 +213,10 @@
+         rxp.pubno = ++rx_pubno;
+         rxp.release_tick = fs_first_tick_release(next_cycle + FS_LF);
+         fs_ho_end(&me->ho, &ho_w, slot, rxp.pubno, rxp.release_tick);
++        /* DEFECT: named as soon as written, in its cycle's tick, L before its release tick */
++        fs_ho_publish(&me->ho, slot, rxp.pubno);
++        me->rx_published++;
++        rxp.has = 0;
+     }
+     me->cycles++;
+     next_cycle += FS_P;

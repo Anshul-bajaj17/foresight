@@ -1,0 +1,208 @@
+The diagnosis of the kill-tick case on the five kill scenarios of decision 19 (PLAN.md decisions 66 and 67): the frozen Python reference on the host, as it is and with the build's death of the AI, against the C build's lines; not QEMU, 2026-12-02
+commit: ae7b11e
+== bash -c python3 -c 'import sys, numpy; print("environment: Python", sys.version.split()[0], "NumPy", numpy.__version__)' && python3 -B tools/killtick_diag.py find && python3 -B tools/killtick_diag.py run --c-lines reports/killtick-20261202-4c08041.txt 3050010 3050066 3050186 3050219 3050326 && python3 -B tests/host/test_killtick_diag.py
+environment: Python 3.14.4 NumPy 2.5.5
+5 of the final run's 600 kill scenarios have an AI cycle in the kill's tick before the kill time: 3050010 3050066 3050186 3050219 3050326
+kill 3050010 normal:
+  reference as it is:   end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1049 v_end=6.646595   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1249 v_end=5.958333   (the C build: the same)
+  the two runs' commands first differ at tick 1216
+kill 3050010 brake-latch:
+  reference as it is:   end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1049 v_end=6.646595   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1249 v_end=5.958333   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1216
+kill 3050010 brake-hand:
+  reference as it is:   end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1049 v_end=6.646595   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1249 v_end=5.958333   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1216
+kill 3050010 brake-ttc:
+  reference as it is:   end=ok t_end=4.116000 impact=0.0000 hard=368 b3=1049 v_end=2.991455   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1249 v_end=5.958333   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1216
+kill 3050010 brake-ttc-hand:
+  reference as it is:   end=ok t_end=4.116000 impact=0.0000 hard=168 b3=1049 v_end=4.777793   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1249 v_end=5.958333   (the C build: the same)
+  the two runs' commands first differ at tick 1216
+kill 3050010 brake-lane:
+  reference as it is:   end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1049 v_end=6.646595   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1249 v_end=5.958333   (the C build: the same)
+  the two runs' commands first differ at tick 1216
+kill 3050010 foresight:
+  reference as it is:   end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1150 v_end=6.008480   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.116000 impact=0.0000 hard=0 b3=1349 v_end=5.481499   (the C build: the same)
+  the two runs' commands first differ at tick 1216
+kill 3050010 foresight-brake:
+  reference as it is:   end=ok t_end=4.116000 impact=0.0000 hard=1600 b3=2750 v_end=0.000000   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.116000 impact=0.0000 hard=1598 b3=1598 v_end=0.000000   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1216
+kill 3050010 oracle:
+  reference as it is:   end=ok t_end=4.116000 impact=0.0000 hard=0 b3=5 v_end=8.377378   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.116000 impact=0.0000 hard=0 b3=5 v_end=8.377378   (no C build of this vehicle)
+  the two runs' commands first differ at tick None
+kill 3050066 normal:
+  reference as it is:   end=ok t_end=4.808000 impact=0.0000 hard=700 b3=900 v_end=0.000000   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.808000 impact=0.0000 hard=800 b3=1100 v_end=0.000000   (the C build: the same)
+  the two runs' commands first differ at tick 1909
+kill 3050066 brake-latch:
+  reference as it is:   end=ok t_end=4.808000 impact=0.0000 hard=731 b3=731 v_end=0.000000   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.808000 impact=0.0000 hard=607 b3=649 v_end=0.473009   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1909
+kill 3050066 brake-hand:
+  reference as it is:   end=ok t_end=4.808000 impact=0.0000 hard=197 b3=700 v_end=0.000000   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.808000 impact=0.0000 hard=200 b3=649 v_end=0.000000   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1909
+kill 3050066 brake-ttc:
+  reference as it is:   end=ok t_end=4.808000 impact=0.0000 hard=371 b3=450 v_end=2.058743   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.808000 impact=0.0000 hard=364 b3=649 v_end=2.105949   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1909
+kill 3050066 brake-ttc-hand:
+  reference as it is:   end=ok t_end=4.808000 impact=0.0000 hard=300 b3=700 v_end=0.000000   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.808000 impact=0.0000 hard=200 b3=649 v_end=0.429274   (the C build: the same)
+  the two runs' commands first differ at tick 1909
+kill 3050066 brake-lane:
+  reference as it is:   end=ok t_end=4.808000 impact=0.0000 hard=195 b3=700 v_end=0.000000   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.808000 impact=0.0000 hard=178 b3=900 v_end=0.000000   (the C build: the same)
+  the two runs' commands first differ at tick 1909
+kill 3050066 foresight:
+  reference as it is:   end=ok t_end=4.808000 impact=0.0000 hard=600 b3=970 v_end=0.000000   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.808000 impact=0.0000 hard=800 b3=1076 v_end=0.000000   (the C build: the same)
+  the two runs' commands first differ at tick 1909
+kill 3050066 foresight-brake:
+  reference as it is:   end=ok t_end=4.808000 impact=0.0000 hard=2429 b3=2749 v_end=0.000000   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.808000 impact=0.0000 hard=2405 b3=2948 v_end=0.000000   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1909
+kill 3050066 oracle:
+  reference as it is:   end=ok t_end=4.808000 impact=0.0000 hard=185 b3=613 v_end=0.000000   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.808000 impact=0.0000 hard=185 b3=613 v_end=0.000000   (no C build of this vehicle)
+  the two runs' commands first differ at tick None
+kill 3050186 normal:
+  reference as it is:   end=ok t_end=4.549000 impact=0.0000 hard=0 b3=1049 v_end=11.038863   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=3.366000 impact=7.7407 hard=200 b3=1449 v_end=7.740712   (the C build: the same)
+  the two runs' commands first differ at tick 1649
+kill 3050186 brake-latch:
+  reference as it is:   end=ok t_end=4.549000 impact=0.0000 hard=0 b3=1049 v_end=11.038863   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=3.366000 impact=7.7407 hard=200 b3=1449 v_end=7.740712   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1649
+kill 3050186 brake-hand:
+  reference as it is:   end=ok t_end=4.549000 impact=0.0000 hard=0 b3=1049 v_end=11.038863   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=3.366000 impact=7.7407 hard=200 b3=1449 v_end=7.740712   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1649
+kill 3050186 brake-ttc:
+  reference as it is:   end=ok t_end=4.549000 impact=0.0000 hard=0 b3=1049 v_end=11.038863   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=3.366000 impact=7.7407 hard=200 b3=1449 v_end=7.740712   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1649
+kill 3050186 brake-ttc-hand:
+  reference as it is:   end=ok t_end=4.549000 impact=0.0000 hard=0 b3=1049 v_end=11.038863   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=3.366000 impact=7.7407 hard=200 b3=1449 v_end=7.740712   (the C build: the same)
+  the two runs' commands first differ at tick 1649
+kill 3050186 brake-lane:
+  reference as it is:   end=ok t_end=4.549000 impact=0.0000 hard=0 b3=1049 v_end=11.038863   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=3.366000 impact=7.7407 hard=200 b3=1449 v_end=7.740712   (the C build: the same)
+  the two runs' commands first differ at tick 1649
+kill 3050186 foresight:
+  reference as it is:   end=object t_end=3.360000 impact=7.9620 hard=200 b3=1349 v_end=7.962031   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=3.354000 impact=7.1959 hard=200 b3=1649 v_end=7.195876   (the C build: the same)
+  the two runs' commands first differ at tick 1649
+kill 3050186 foresight-brake:
+  reference as it is:   end=object t_end=3.361000 impact=7.9111 hard=200 b3=1349 v_end=7.911140   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=3.354000 impact=7.1959 hard=200 b3=1649 v_end=7.195876   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1649
+kill 3050186 oracle:
+  reference as it is:   end=ok t_end=4.549000 impact=0.0000 hard=0 b3=0 v_end=13.805991   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.549000 impact=0.0000 hard=0 b3=0 v_end=13.805991   (no C build of this vehicle)
+  the two runs' commands first differ at tick None
+kill 3050219 normal:
+  reference as it is:   end=ok t_end=4.740000 impact=0.0000 hard=0 b3=849 v_end=7.486975   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.740000 impact=0.0000 hard=0 b3=1049 v_end=6.992804   (the C build: the same)
+  the two runs' commands first differ at tick 1840
+kill 3050219 brake-latch:
+  reference as it is:   end=ok t_end=4.740000 impact=0.0000 hard=0 b3=849 v_end=7.486975   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.740000 impact=0.0000 hard=0 b3=1049 v_end=6.992804   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1840
+kill 3050219 brake-hand:
+  reference as it is:   end=ok t_end=4.740000 impact=0.0000 hard=0 b3=849 v_end=7.486975   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.740000 impact=0.0000 hard=0 b3=1049 v_end=6.992804   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1840
+kill 3050219 brake-ttc:
+  reference as it is:   end=ok t_end=4.740000 impact=0.0000 hard=346 b3=849 v_end=5.200238   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.740000 impact=0.0000 hard=346 b3=1049 v_end=4.139229   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1840
+kill 3050219 brake-ttc-hand:
+  reference as it is:   end=ok t_end=4.740000 impact=0.0000 hard=172 b3=849 v_end=6.562495   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.740000 impact=0.0000 hard=172 b3=1049 v_end=5.651327   (the C build: the same)
+  the two runs' commands first differ at tick 1840
+kill 3050219 brake-lane:
+  reference as it is:   end=ok t_end=4.740000 impact=0.0000 hard=0 b3=849 v_end=7.486975   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.740000 impact=0.0000 hard=0 b3=1049 v_end=6.992804   (the C build: the same)
+  the two runs' commands first differ at tick 1840
+kill 3050219 foresight:
+  reference as it is:   end=ok t_end=4.740000 impact=0.0000 hard=0 b3=949 v_end=7.131746   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.740000 impact=0.0000 hard=0 b3=1149 v_end=6.701369   (the C build: the same)
+  the two runs' commands first differ at tick 1840
+kill 3050219 foresight-brake:
+  reference as it is:   end=ok t_end=4.740000 impact=0.0000 hard=0 b3=949 v_end=7.131746   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.740000 impact=0.0000 hard=0 b3=1149 v_end=6.701369   (no C build of this vehicle)
+  the two runs' commands first differ at tick 1840
+kill 3050219 oracle:
+  reference as it is:   end=ok t_end=4.740000 impact=0.0000 hard=0 b3=0 v_end=8.462949   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.740000 impact=0.0000 hard=0 b3=0 v_end=8.462949   (no C build of this vehicle)
+  the two runs' commands first differ at tick None
+kill 3050326 normal:
+  reference as it is:   end=object t_end=4.389000 impact=7.1427 hard=300 b3=649 v_end=7.142664   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=4.524000 impact=6.6218 hard=200 b3=850 v_end=6.621836   (the C build: the same)
+  the two runs' commands first differ at tick 2033
+kill 3050326 brake-latch:
+  reference as it is:   end=ok t_end=4.932000 impact=0.0000 hard=1982 b3=1982 v_end=1.681676   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.932000 impact=0.0000 hard=1666 b3=1666 v_end=1.213131   (no C build of this vehicle)
+  the two runs' commands first differ at tick 2033
+kill 3050326 brake-hand:
+  reference as it is:   end=object t_end=4.510000 impact=6.1948 hard=400 b3=649 v_end=6.194800   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=4.725000 impact=5.4924 hard=400 b3=850 v_end=5.492436   (no C build of this vehicle)
+  the two runs' commands first differ at tick 2033
+kill 3050326 brake-ttc:
+  reference as it is:   end=ok t_end=4.932000 impact=0.0000 hard=2151 b3=2648 v_end=1.671124   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.932000 impact=0.0000 hard=1627 b3=1627 v_end=1.275258   (no C build of this vehicle)
+  the two runs' commands first differ at tick 2033
+kill 3050326 brake-ttc-hand:
+  reference as it is:   end=object t_end=4.402000 impact=7.0759 hard=200 b3=649 v_end=7.075868   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=4.758000 impact=5.3014 hard=400 b3=850 v_end=5.301426   (the C build: the same)
+  the two runs' commands first differ at tick 2033
+kill 3050326 brake-lane:
+  reference as it is:   end=object t_end=4.453000 impact=6.6328 hard=300 b3=749 v_end=6.632777   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=4.758000 impact=5.3014 hard=400 b3=850 v_end=5.301426   (the C build: the same)
+  the two runs' commands first differ at tick 2033
+kill 3050326 foresight:
+  reference as it is:   end=object t_end=4.609000 impact=5.4653 hard=300 b3=749 v_end=5.465286   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=4.849000 impact=4.4041 hard=610 b3=950 v_end=4.404079   (the C build: the same)
+  the two runs' commands first differ at tick 2033
+kill 3050326 foresight-brake:
+  reference as it is:   end=ok t_end=4.932000 impact=0.0000 hard=2197 b3=2748 v_end=1.082029   (RESULTS-3's record: the same)
+  with the build's death: end=ok t_end=4.932000 impact=0.0000 hard=1997 b3=1997 v_end=0.502030   (no C build of this vehicle)
+  the two runs' commands first differ at tick 2033
+kill 3050326 oracle:
+  reference as it is:   end=object t_end=4.231000 impact=7.4284 hard=2 b3=97 v_end=7.428396   (RESULTS-3's record: the same)
+  with the build's death: end=object t_end=4.231000 impact=7.4284 hard=2 b3=97 v_end=7.428396   (no C build of this vehicle)
+  the two runs' commands first differ at tick None
+failure verdicts the build's death changes (the reference as it is -> with the build's death):
+  normal: 3050186 (ok -> object)
+  brake-latch: 3050186 (ok -> object)
+  brake-hand: 3050186 (ok -> object)
+  brake-ttc: 3050186 (ok -> object)
+  brake-ttc-hand: 3050186 (ok -> object)
+  brake-lane: 3050186 (ok -> object)
+  foresight: none
+  foresight-brake: none
+  oracle: none
+class kill (600 scenarios), decides nothing: failures, RESULTS-3 -> with the build's death in these 5 seeds; foresight against each vehicle, worse / better, p:
+  normal: 71 -> 72; foresight against it 6 / 20, p = 0.0094 -> 5 / 20, p = 0.0041
+  brake-latch: 61 -> 62; foresight against it 10 / 14, p = 0.54 -> 9 / 14, p = 0.4
+  brake-hand: 63 -> 64; foresight against it 7 / 13, p = 0.26 -> 6 / 13, p = 0.17
+  brake-ttc: 57 -> 58; foresight against it 17 / 17, p = 1 -> 16 / 17, p = 1
+  brake-ttc-hand: 59 -> 60; foresight against it 11 / 13, p = 0.84 -> 10 / 13, p = 0.68
+  brake-lane: 63 -> 64; foresight against it 7 / 13, p = 0.26 -> 6 / 13, p = 0.17
+  foresight: 57 -> 57
+  foresight-brake: 43 -> 43; foresight against it 21 / 7, p = 0.013 -> 21 / 7, p = 0.013
+  oracle: 47 -> 47; foresight against it 35 / 25, p = 0.25 -> 35 / 25, p = 0.25
+KILLTICK PASS: in all 45 runs the reference as it is gives RESULTS-3's record, and with the build's death the C build's outcome in the 20 runs of the C build's vehicles
+test_killtick_diag: 12 passed, 0 failed
+== bash -c python3 -c 'import sys, numpy; print("environment: Python", sys.version.split()[0], "NumPy", numpy.__version__)' && python3 -B tools/killtick_diag.py find && python3 -B tools/killtick_diag.py run --c-lines reports/killtick-20261202-4c08041.txt 3050010 3050066 3050186 3050219 3050326 && python3 -B tests/host/test_killtick_diag.py status 0

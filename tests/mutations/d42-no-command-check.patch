@@ -1,0 +1,16 @@
+--- a/src/loop/hold.c
++++ b/src/loop/hold.c
+@@ -22,10 +22,9 @@
+ 
+ int fs_cmd_ok(const struct fs_cmd_pub *p, double t)
+ {
+-    /* the comparisons are false for NaN, so a NaN in u or t_obs fails them as well */
+-    return p->u[0] >= -FS_CMD_STEER_MAX && p->u[0] <= FS_CMD_STEER_MAX && p->u[1] >= FS_CMD_ACC_MIN &&
+-           p->u[1] <= FS_CMD_ACC_MAX && p->t_obs >= 0.0 && p->t_obs <= t && isfinite(p->kappa) && isfinite(p->mu) &&
+-           isfinite(p->epsi) && isfinite(p->ey);
++    (void)p;
++    (void)t;
++    return 1; /* DEFECT: every command is usable */
+ }
+ 
+ int fs_hold_adopt(struct fs_hold *h, double t, const struct fs_cmd_pub *p)

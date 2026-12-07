@@ -1,0 +1,12 @@
+--- a/src/common/shm.c
++++ b/src/common/shm.c
+@@ -20,7 +20,8 @@
+     void *p;
+     if (fd == -1) return NULL;
+     /* the mode is set again: shm_open's is masked by the umask */
+-    if (fchmod(fd, 0644) == -1 || ftruncate(fd, (off_t)size) == -1) {
++    /* DEFECT: the loop's object (/fs-v<k>-cmd) can be written by every user, the AI's among them */
++    if (fchmod(fd, (mode_t)(strstr(name, "-cmd") ? 0666 : 0644)) == -1 || ftruncate(fd, (off_t)size) == -1) {
+         int e = errno;
+         close(fd);
+         errno = e;

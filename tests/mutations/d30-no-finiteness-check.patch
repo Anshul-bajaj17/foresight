@@ -1,0 +1,11 @@
+--- a/src/common/handover.c
++++ b/src/common/handover.c
+@@ -228,7 +228,7 @@
+     if (fs_ho_checksum(b) != c->check) return reject(r, hw, FS_HO_R_CHECKSUM);
+     if (b->magic != FS_HO_MAGIC || b->version != FS_HO_VERSION) return reject(r, hw, FS_HO_R_MAGIC);
+     if (!sizes_ok(b)) return reject(r, hw, FS_HO_R_SIZE);
+-    if (!finite_ok(&b->rx)) return reject(r, hw, FS_HO_R_NONFINITE);
++    (void)finite_ok;   /* DEFECT: the finiteness check is not made */
+     if (!(b->rx.t_obs < fs_tick_time(b->release_tick)) || (r->has && !(b->rx.t_obs > r->copy[r->cur].body.rx.t_obs)))
+         return reject(r, hw, FS_HO_R_TIME);
+     /* not yet released: nothing is marked, and the loop tries again at its next tick */

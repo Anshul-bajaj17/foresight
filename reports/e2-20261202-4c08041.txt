@@ -1,0 +1,45 @@
+E2 (PLAN.md 6.2): the C closed loop on the host against the reference, the 301 scenarios x 4 vehicles, 2026-12-02
+commit: 4c08041
+== make equiv-host
+./scripts/equiv_host.sh
+E2 (host): 1204 of 1204 runs with the reference's outcome (vehicles: normal,brake-lane,brake-ttc-hand,foresight; 1204 expected)
+  foresight       301 of 301
+  brake-lane      301 of 301
+  brake-ttc-hand  301 of 301
+  normal          301 of 301
+Reported, not deciding (PLAN.md 6.4; build/equiv-host-info.txt):
+  benign 3060003 foresight record=h9_benign_3060003.bin ticks=7043/7043 cmd_first_diff=none max_diff=9.77e-15 commands_fnv=7464693548c1da09/9e59f03ed5e12955 modes=identical reflexes=70/70
+  child 3000013 brake-ttc-hand record=h4_child_3000013.bin ticks=4010/4010 cmd_first_diff=none max_diff=7.99e-15 commands_fnv=a3a7960cfbc5192b/cda626851dbae7a7 modes=n/a
+  child 3000013 foresight record=h9_child_3000013.bin ticks=4010/4010 cmd_first_diff=none max_diff=7.99e-15 commands_fnv=2c721c90de410561/29c8025ef49f6656 modes=identical reflexes=39/39
+  child 3000161 foresight record=h9_child_3000161.bin ticks=4980/4980 cmd_first_diff=none max_diff=3.25e-11 commands_fnv=5f3bdd9439ce6ce8/23c7b6c42ea37dc5 modes=identical reflexes=48/48
+  gust 3030000 normal record=h4_gust_3030000.bin ticks=3817/3817 cmd_first_diff=none max_diff=1.07e-14 commands_fnv=003297f1ccaaba55/0811ed5bba8657fd modes=n/a
+  kill 3050000 normal record=h4_kill_3050000.bin ticks=4183/4183 cmd_first_diff=none max_diff=6.22e-15 commands_fnv=62cdd6783929160f/9d95fac8b5f8ef3b modes=n/a
+  kill 3050010 foresight record=none mode_ticks=1169,1598,0,0,0,1349/1364,1544,0,190,0,1018 modes=differ(counts)
+  kill 3050013 foresight record=h9_kill_3050013.bin ticks=4052/4052 cmd_first_diff=none max_diff=7.81e-14 commands_fnv=105dad5c6e4c333a/e85288e54588edd9 modes=identical reflexes=34/34
+  kill 3050031 foresight record=h9_kill_3050031.bin ticks=4697/4697 cmd_first_diff=none max_diff=1.08e-12 commands_fnv=56e035f575d53032/71555dfcd2b87c92 modes=identical reflexes=34/34
+  object 3010001 brake-ttc-hand record=h4_object_3010001.bin ticks=11533/11533 cmd_first_diff=none max_diff=7.19e-14 commands_fnv=58170cd4d2f25912/97b1cfc0ac273ae8 modes=n/a
+  object 3010001 foresight record=h9_object_3010001.bin ticks=11533/11533 cmd_first_diff=none max_diff=4.68e-12 commands_fnv=3804b528f597bae8/64e203252f5b5836 modes=identical reflexes=114/114
+  object 3010036 foresight record=h9_object_3010036.bin ticks=8031/8031 cmd_first_diff=none max_diff=9.45e-12 commands_fnv=6895e963d5c92c2d/3715499e18992a0f modes=identical reflexes=79/79
+  ooc 3040000 foresight record=h9_ooc_3040000.bin ticks=10157/10157 cmd_first_diff=none max_diff=6.73e-12 commands_fnv=f7d213405c865a2a/7a70e82e02f287ee modes=identical reflexes=100/100
+  slip 3020000 normal record=h4_slip_3020000.bin ticks=5484/5484 cmd_first_diff=none max_diff=9.77e-15 commands_fnv=3023e12ba2909afd/bbc7960ebb936fa5 modes=n/a
+  (ticks C/reference; cmd_first_diff: the first tick at which the commands differ by more than 1e-6, rad or m/s^2; max_diff: the largest difference; modes, reflexes adopted: foresight, C/reference)
+  (mode_ticks: foresight, its ticks in modes 0 to 5, C/reference, the reference as tests/data/reference-mode-ticks.txt gives them: counts that differ mean sequences of modes that differ)
+  292 foresight runs without a per-tick record: their ticks in each mode equal the reference (tests/data/reference-mode-ticks.txt), so whether the sequences of modes are identical is not known; the first tick at which the commands differ and the reference reflexes adopted: not available
+  the other 898 runs: not available (the repository holds no per-tick commands or modes of the reference for them)
+  seed kill 3050010 (PLAN.md 6.4, decisions 19 and 22): its commands differ from the reference after the kill, because the reference releases the output of a cycle that starts in the kill tick before the kill time, which the build, whose AI is killed, loses; E2 cannot show from which tick (the reference recorded no per-tick commands of this seed)
+== make equiv-host status 0
+== build/equiv-host.id
+# E2 (scripts/equiv_host.sh): the identity of this run and its result; build/equiv-host.txt holds its lines
+commit=4c08041141c29ad65f89e51720553f94b86f3d49
+changes=no
+changes_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+fs_equiv_sha256=d855d3bb099c4eb7ad84db120054944a52cb1e5178007514516c716f74a0da92
+scenarios_sha256=ba5f59b87445d04a06a5173c205b45f93abceaeadd565d20b66367be200654c0
+reference_sha256=382118ed6e7a81bbb91a8eb133039e756576f7feffaf46db46a02fd1a347c500
+vehicles=normal,brake-lane,brake-ttc-hand,foresight
+scenarios=301
+expected=1204
+runs=1204
+same=1204
+lines_sha256=658e0c7d97fa0856812750965d8b8dd2161efbfe9763977a99460298d7d949b6
+status=pass

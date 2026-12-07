@@ -1,0 +1,29 @@
+The five kill scenarios of RESULTS-3 with an AI cycle in the kill's tick before the kill time (PLAN.md decision 19), all four vehicles, the default build: host runs of our C build, not QEMU, 2026-12-02
+commit: 4c08041
+== bash -c echo "scenarios: tools/export_scenarios.py seeds kill:3050010 kill:3050066 kill:3050186 kill:3050219 kill:3050326 --out build/killtick/scn.txt --ref build/killtick/ref.txt (NumPy 2.5.5)"; sha256sum build/killtick/scn.txt build/killtick/ref.txt build/host/fs_equiv; make -q build/host/fs_equiv && echo "build/host/fs_equiv is up to date"; build/host/fs_equiv build/killtick/scn.txt build/killtick/ref.txt
+scenarios: tools/export_scenarios.py seeds kill:3050010 kill:3050066 kill:3050186 kill:3050219 kill:3050326 --out build/killtick/scn.txt --ref build/killtick/ref.txt (NumPy 2.5.5)
+3c8cb324a10426df48a9821e10ad685668146f8d11b9b7f9d71651194c8821fe  build/killtick/scn.txt
+1fd7df0ffa67789ef0bb755c6778afa897392cf9d36f09f36047f5eb9aa2dfd5  build/killtick/ref.txt
+d855d3bb099c4eb7ad84db120054944a52cb1e5178007514516c716f74a0da92  build/host/fs_equiv
+build/host/fs_equiv is up to date
+run kill 3050010 normal same end=ok/ok t_end=4.116000/4.116000 impact=0.0000/0.0000 hard=0/0 b3=1249/1049 trig=none/none v_end=5.958333/6.646595 digest=f0bd864c09e304ff
+run kill 3050010 brake-lane same end=ok/ok t_end=4.116000/4.116000 impact=0.0000/0.0000 hard=0/0 b3=1249/1049 trig=none/none v_end=5.958333/6.646595 digest=f0bd864c09e304ff
+run kill 3050010 brake-ttc-hand same end=ok/ok t_end=4.116000/4.116000 impact=0.0000/0.0000 hard=0/168 b3=1249/1049 trig=none/3.648 v_end=5.958333/4.777793 digest=f0bd864c09e304ff
+run kill 3050010 foresight same end=ok/ok t_end=4.116000/4.116000 impact=0.0000/0.0000 hard=0/0 b3=1349/1150 trig=none/none v_end=5.481499/6.008480 digest=8df19eb3a6aa42d0 modes=1169/1598/0/0/1349 reflexes=26/26
+run kill 3050066 normal same end=ok/ok t_end=4.808000/4.808000 impact=0.0000/0.0000 hard=800/700 b3=1100/900 trig=none/none v_end=0.000000/0.000000 digest=3e213a74d55427db
+run kill 3050066 brake-lane same end=ok/ok t_end=4.808000/4.808000 impact=0.0000/0.0000 hard=178/195 b3=900/700 trig=2.831/none v_end=0.000000/0.000000 digest=382d12861e698781
+run kill 3050066 brake-ttc-hand same end=ok/ok t_end=4.808000/4.808000 impact=0.0000/0.0000 hard=200/300 b3=649/700 trig=0.755/0.755 v_end=0.429274/0.000000 digest=bd7ead23ce300ec6
+run kill 3050066 foresight same end=ok/ok t_end=4.808000/4.808000 impact=0.0000/0.0000 hard=800/600 b3=1076/970 trig=none/none v_end=0.000000/0.000000 digest=15891281675a2b42 modes=1860/2199/0/206/543 reflexes=39/39
+run kill 3050186 normal DIFF end=object/ok t_end=3.366000/4.549000 impact=7.7407/0.0000 hard=200/0 b3=1449/1049 trig=none/none v_end=7.740712/11.038863 digest=a33977663ec073e7 [end] [tick] [impact]
+run kill 3050186 brake-lane DIFF end=object/ok t_end=3.366000/4.549000 impact=7.7407/0.0000 hard=200/0 b3=1449/1049 trig=none/none v_end=7.740712/11.038863 digest=a33977663ec073e7 [end] [tick] [impact]
+run kill 3050186 brake-ttc-hand DIFF end=object/ok t_end=3.366000/4.549000 impact=7.7407/0.0000 hard=200/0 b3=1449/1049 trig=none/none v_end=7.740712/11.038863 digest=a33977663ec073e7 [end] [tick] [impact]
+run kill 3050186 foresight DIFF end=object/object t_end=3.354000/3.360000 impact=7.1959/7.9620 hard=200/200 b3=1649/1349 trig=none/none v_end=7.195876/7.962031 digest=58519d20f277f7fa [tick] [impact] modes=2005/0/0/0/1349 reflexes=19/19
+run kill 3050219 normal same end=ok/ok t_end=4.740000/4.740000 impact=0.0000/0.0000 hard=0/0 b3=1049/849 trig=none/none v_end=6.992804/7.486975 digest=32020172fc80d39b
+run kill 3050219 brake-lane same end=ok/ok t_end=4.740000/4.740000 impact=0.0000/0.0000 hard=0/0 b3=1049/849 trig=none/none v_end=6.992804/7.486975 digest=32020172fc80d39b
+run kill 3050219 brake-ttc-hand same end=ok/ok t_end=4.740000/4.740000 impact=0.0000/0.0000 hard=172/172 b3=1049/849 trig=1.468/1.468 v_end=5.651327/6.562495 digest=ddcdf27975b5d64f
+run kill 3050219 foresight same end=ok/ok t_end=4.740000/4.740000 impact=0.0000/0.0000 hard=0/0 b3=1149/949 trig=none/none v_end=6.701369/7.131746 digest=787054dd9bc505d9 modes=3591/0/0/0/1149 reflexes=34/34
+run kill 3050326 normal DIFF end=object/object t_end=4.524000/4.389000 impact=6.6218/7.1427 hard=200/300 b3=850/649 trig=none/none v_end=6.621836/7.142664 digest=1e80950d010bc92b [tick] [impact]
+run kill 3050326 brake-lane DIFF end=object/object t_end=4.758000/4.453000 impact=5.3014/6.6328 hard=400/300 b3=850/749 trig=2.956/none v_end=5.301426/6.632777 digest=394a79a213d42f38 [tick] [impact]
+run kill 3050326 brake-ttc-hand DIFF end=object/object t_end=4.758000/4.402000 impact=5.3014/7.0759 hard=400/200 b3=850/649 trig=2.956/2.781 v_end=5.301426/7.075868 digest=394a79a213d42f38 [tick] [impact]
+run kill 3050326 foresight DIFF end=object/object t_end=4.849000/4.609000 impact=4.4041/5.4653 hard=610/300 b3=950/749 trig=none/none v_end=4.404079/5.465286 digest=b4973a3920aede60 [tick] [impact] modes=2070/1820/0/9/950 reflexes=38/38
+== bash -c echo "scenarios: tools/export_scenarios.py seeds kill:3050010 kill:3050066 kill:3050186 kill:3050219 kill:3050326 --out build/killtick/scn.txt --ref build/killtick/ref.txt (NumPy 2.5.5)"; sha256sum build/killtick/scn.txt build/killtick/ref.txt build/host/fs_equiv; make -q build/host/fs_equiv && echo "build/host/fs_equiv is up to date"; build/host/fs_equiv build/killtick/scn.txt build/killtick/ref.txt status 0

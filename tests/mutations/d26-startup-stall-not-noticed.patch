@@ -1,0 +1,11 @@
+--- a/src/loop/hold.c
++++ b/src/loop/hold.c
+@@ -14,7 +14,7 @@
+     h->cmd_obs_t = -1.0;
+     h->has_meas = 0;
+     h->meas = (struct fs_cmd_pub){{0.0, 0.0}, 0.0, 0.0, 0.0, 0.0, 0.0};
+-    h->last_out_t = 0.0;
++    h->last_out_t = 1e9; /* DEFECT: never silent before the first command */
+     h->t_start = scn->phase;
+     h->k0 = scn->kappa;
+     h->mu0 = scn->mu;

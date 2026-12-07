@@ -1,0 +1,15 @@
+# foresight: what the image scripts/image.sh builds asks to run at the end of every boot (PLAN.md 5.2, S11). Copied from Trimaran's
+# image/post_start.custom (bcfe765, MIT) and renamed.
+# The security policy (image/fs.secpol), when scripts/image.sh put one into the image: pushed here (secpolpush) at
+# every boot. Then the boot check (image/boot_check.sh), which prints its verdict; its log is
+# /tmp/fs/boot_check.log.
+if [ -f /proc/boot/secpol.bin ]; then
+    if secpolpush; then
+        echo "foresight: secpolpush pushed the security policy (/proc/boot/secpol.bin)"
+    else
+        echo "foresight: THE SECURITY POLICY WAS NOT LOADED (secpolpush failed); the programs will refuse to run"
+    fi
+fi
+if [ -f /tmp/fs/boot_check.sh ]; then
+    sh /tmp/fs/boot_check.sh boot
+fi

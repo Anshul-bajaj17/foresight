@@ -1,0 +1,365 @@
+On-target tests, 2026-12-02
+# Measured on QNX 8.0 under QEMU, on a Windows laptop under WSL 2. Not representative of hardware.
+== build ==
+commit: 4c08041
+== S5: the reflex handover on the target ==
+-- ho_test stress 300000
+stress: 300000 publications (writer on processor 0, reader with a spinner on 3)
+reader: 161943 adopted, last 300000; rejected 755 (header 0, odd 1, torn 753, pubno 1, checksum 0, magic 0, size 0, nonfinite 0, time 0)
+  ok:   reader: every adopted copy was exactly its publication
+  ok:   reader: adopted 161943, the last (300000) among them
+  ok:   reader: 754 copies rejected because the writer was writing the slot (odd or torn): the concurrency was exercised
+  ok:   reader: no copy rejected for its header, checksum, magic, size, finiteness or time
+  info: reader: copies of a slot already written again (pubno): 1
+ho_test PASS
+  ok:   ho_test stress 300000
+-- ho_test kill
+kill: 10 publications, then the 11th killed in the middle of its write
+reader: 11 adopted, last 11; rejected 0 (header 0, odd 0, torn 0, pubno 0, checksum 0, magic 0, size 0, nonfinite 0, time 0)
+  ok:   reader: every adopted copy was exactly its publication
+  ok:   reader: while the 11th was half written: the 10th in use, nothing rejected
+  ok:   reader: the 11th adopted once complete, nothing rejected
+  ok:   writer killed in the middle of the 11th write
+  ok:   the header still names the 10th publication
+  ok:   the half-written slot's sequence word is odd, and only its
+  ok:   a restarted writer went on from the shared object with the 11th
+ho_test PASS
+  ok:   ho_test kill
+-- ho_test delay
+delay: 10 publications, then the 11th stopped for 300 ms in the middle of its write
+reader: 11 adopted, last 11; rejected 0 (header 0, odd 0, torn 0, pubno 0, checksum 0, magic 0, size 0, nonfinite 0, time 0)
+  ok:   reader: every adopted copy was exactly its publication
+  ok:   reader: while the 11th was half written: the 10th in use, nothing rejected
+  ok:   reader: the 11th adopted once complete, nothing rejected
+  ok:   the header still names the 10th publication
+  ok:   the half-written slot's sequence word is odd, and only its
+  ok:   the stopped writer completed and published the 11th
+ho_test PASS
+  ok:   ho_test delay
+-- foresight in step mode
+fs_ai 3: started (pid 133902363)
+fs_ai 3: ends: the batch is over (fs_sim's exit pulse)
+child 3000005 foresight object 0xb.11eb851eb8b9p-1 0x9.fb47a0822bdc8p+0 300 400 none 0x9.fb47a0822bdc8p+0 5ff7beab88899d9b
+# timing child 3000005 foresight: ticks whose publications are not the timing's 0
+# header child 3000005 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight child 3000005: reflexes published 54 adopted 54 at-release 54 rejected 0; modes 4570/965/0/0/0
+object 3010008 foresight ok 0xf.65e353f7ced9p-1 0x0p+0 0 2 none 0xb.65d81bf73f8c8p+0 d8a04830323cf4a7
+# timing object 3010008 foresight: ticks whose publications are not the timing's 0
+# header object 3010008 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight object 3010008: reflexes published 76 adopted 76 at-release 76 rejected 0; modes 6920/779/0/0/0
+benign 3060003 foresight ok 0xe.1604189374bc8p-1 0x0p+0 0 0 none 0x9.95ea75c8994cp+0 a5325d34b6047529
+# timing benign 3060003 foresight: ticks whose publications are not the timing's 0
+# header benign 3060003 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight benign 3060003: reflexes published 70 adopted 70 at-release 70 rejected 0; modes 7043/0/0/0/0
+ooc 3040000 foresight ok 0xa.283126e978d5p+0 0x0p+0 0 0 none 0x8.c38c26978801p+0 8417a9c033ab43eb
+# timing ooc 3040000 foresight: ticks whose publications are not the timing's 0
+# header ooc 3040000 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight ooc 3040000: reflexes published 100 adopted 100 at-release 100 rejected 0; modes 9257/891/0/9/0
+child 3000161 foresight ok 0x9.f5c28f5c28f6p-1 0x0p+0 601 1200 none 0x9.cdd3473a13a7p+0 93483029e2d97d73
+# timing child 3000161 foresight: ticks whose publications are not the timing's 0
+# header child 3000161 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight child 3000161: reflexes published 48 adopted 48 at-release 48 rejected 0; modes 3497/1457/0/26/0
+  ok:   fs_sim ended normally
+  ok:   child 3000005:: 54 reflexes published, all adopted in their release tick, none rejected
+  ok:   object 3010008:: 76 reflexes published, all adopted in their release tick, none rejected
+  ok:   benign 3060003:: 70 reflexes published, all adopted in their release tick, none rejected
+  ok:   ooc 3040000:: 100 reflexes published, all adopted in their release tick, none rejected
+  ok:   child 3000161:: 48 reflexes published, all adopted in their release tick, none rejected
+  ok:   five foresight runs
+  ok:   child 3000005: each reflex named in the header in its release tick
+  ok:   object 3010008: each reflex named in the header in its release tick
+  ok:   benign 3060003: each reflex named in the header in its release tick
+  ok:   ooc 3040000: each reflex named in the header in its release tick
+  ok:   child 3000161: each reflex named in the header in its release tick
+  ok:   five header lines
+  ok:   child 3000005 foresight: in every tick the AI published the commands its timing releases
+  ok:   object 3010008 foresight: in every tick the AI published the commands its timing releases
+  ok:   benign 3060003 foresight: in every tick the AI published the commands its timing releases
+  ok:   ooc 3040000 foresight: in every tick the AI published the commands its timing releases
+  ok:   child 3000161 foresight: in every tick the AI published the commands its timing releases
+  ok:   five timing lines
+S5 PASS
+== S6: the AI's death and restart ==
+fs_ai 0: started (pid 135778335)
+fs_ai 1: started (pid 135778336)
+fs_ai 2: started (pid 135778337)
+fs_ai 3: started (pid 135778338)
+fs_ai 0: started (pid 135864347)
+fs_ai 1: started (pid 135864350)
+fs_ai 2: started (pid 135864351)
+fs_ai 3: started (pid 135868448)
+fs_ai 1: started (pid 136110107)
+fs_ai 0: started (pid 136110110)
+fs_ai 2: started (pid 136110111)
+fs_ai 3: started (pid 136114208)
+fs_ai 1: started (pid 136314907)
+fs_ai 0: started (pid 136314910)
+fs_ai 2: started (pid 136314911)
+fs_ai 3: started (pid 136319008)
+fs_ai 0: started (pid 136536091)
+fs_ai 1: started (pid 136536094)
+fs_ai 2: started (pid 136536095)
+fs_ai 3: started (pid 136540192)
+fs_ai 1: started (pid 136753179)
+fs_ai 0: started (pid 136757278)
+fs_ai 2: started (pid 136757279)
+fs_ai 3: started (pid 136761376)
+fs_ai 0: started (pid 136933406)
+fs_ai 2: started (pid 136937499)
+fs_ai 1: started (pid 136937503)
+fs_ai 3: started (pid 136941600)
+fs_ai 1: started (pid 137150491)
+fs_ai 0: started (pid 137150494)
+fs_ai 2: started (pid 137150495)
+fs_ai 3: started (pid 137154592)
+fs_ai 1: started (pid 137330715)
+fs_ai 0: started (pid 137330718)
+fs_ai 2: started (pid 137330719)
+fs_ai 3: started (pid 137334816)
+fs_ai 0: ends: the batch is over (fs_sim's exit pulse)
+fs_ai 1: ends: the batch is over (fs_sim's exit pulse)
+fs_ai 2: ends: the batch is over (fs_sim's exit pulse)
+fs_ai 3: ends: the batch is over (fs_sim's exit pulse)
+fs_ai 0: started (pid 137478171)
+fs_ai 1: started (pid 137486366)
+fs_ai 2: started (pid 137490460)
+fs_ai 3: started (pid 137494559)
+# kill kill 3050000 normal: killed at tick 1183; publications while dead 0; incarnation 2; first publication after the restart at tick 2695, t_obs 0xa.60899432921ep-2 (the grid's first point at or after the restart time: 0xa.60899432921ep-2)
+# kill kill 3050000 brake-lane: killed at tick 1183; publications while dead 0; incarnation 2; first publication after the restart at tick 2695, t_obs 0xa.60899432921ep-2 (the grid's first point at or after the restart time: 0xa.60899432921ep-2)
+# kill kill 3050000 brake-ttc-hand: killed at tick 1183; publications while dead 0; incarnation 2; first publication after the restart at tick 2695, t_obs 0xa.60899432921ep-2 (the grid's first point at or after the restart time: 0xa.60899432921ep-2)
+# kill kill 3050000 foresight: killed at tick 1183; publications while dead 0; incarnation 2; first publication after the restart at tick 2695, t_obs 0xa.60899432921ep-2 (the grid's first point at or after the restart time: 0xa.60899432921ep-2)
+# kill kill 3050000 foresight: modes from the kill to the first reflex after the restart 63/0/0/0/1450
+# timing kill 3050000 normal: ticks whose publications are not the timing's 0
+# timing kill 3050000 brake-lane: ticks whose publications are not the timing's 0
+# timing kill 3050000 brake-ttc-hand: ticks whose publications are not the timing's 0
+# timing kill 3050000 foresight: ticks whose publications are not the timing's 0
+# header kill 3050000 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight kill 3050000: reflexes published 25 adopted 25 at-release 25 rejected 0; modes 1461/1272/0/0/1450
+# kill kill 3050001 normal: killed at tick 1989; publications while dead 0; incarnation 3; first publication after the restart at tick 3480, t_obs 0xd.8490340f31098p-2 (the grid's first point at or after the restart time: 0xd.8490340f31098p-2)
+# kill kill 3050001 brake-lane: killed at tick 1989; publications while dead 0; incarnation 3; first publication after the restart at tick 3480, t_obs 0xd.8490340f31098p-2 (the grid's first point at or after the restart time: 0xd.8490340f31098p-2)
+# kill kill 3050001 brake-ttc-hand: killed at tick 1989; publications while dead 0; incarnation 3; first publication after the restart at tick 3480, t_obs 0xd.8490340f31098p-2 (the grid's first point at or after the restart time: 0xd.8490340f31098p-2)
+# kill kill 3050001 foresight: killed at tick 1989; publications while dead 0; incarnation 3; first publication after the restart at tick 3480, t_obs 0xd.8490340f31098p-2 (the grid's first point at or after the restart time: 0xd.8490340f31098p-2)
+# kill kill 3050001 foresight: modes from the kill to the first reflex after the restart 143/0/0/0/1349
+# timing kill 3050001 normal: ticks whose publications are not the timing's 0
+# timing kill 3050001 brake-lane: ticks whose publications are not the timing's 0
+# timing kill 3050001 brake-ttc-hand: ticks whose publications are not the timing's 0
+# timing kill 3050001 foresight: ticks whose publications are not the timing's 0
+# header kill 3050001 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight kill 3050001: reflexes published 35 adopted 35 at-release 35 rejected 0; modes 2133/1507/0/0/1349
+# kill kill 3050002 normal: killed at tick 1501; publications while dead 0; incarnation 4; first publication after the restart at tick 2408, t_obs 0x9.3a76d5ee04288p-2 (the grid's first point at or after the restart time: 0x9.3a76d5ee04288p-2)
+# kill kill 3050002 brake-lane: killed at tick 1501; publications while dead 0; incarnation 4; first publication after the restart at tick 2408, t_obs 0x9.3a76d5ee04288p-2 (the grid's first point at or after the restart time: 0x9.3a76d5ee04288p-2)
+# kill kill 3050002 brake-ttc-hand: killed at tick 1501; publications while dead 0; incarnation 4; first publication after the restart at tick 2408, t_obs 0x9.3a76d5ee04288p-2 (the grid's first point at or after the restart time: 0x9.3a76d5ee04288p-2)
+# kill kill 3050002 foresight: killed at tick 1501; publications while dead 0; incarnation 4; first publication after the restart at tick 2408, t_obs 0x9.3a76d5ee04288p-2 (the grid's first point at or after the restart time: 0x9.3a76d5ee04288p-2)
+# kill kill 3050002 foresight: modes from the kill to the first reflex after the restart 57/1/0/557/293
+# timing kill 3050002 normal: ticks whose publications are not the timing's 0
+# timing kill 3050002 brake-lane: ticks whose publications are not the timing's 0
+# timing kill 3050002 brake-ttc-hand: ticks whose publications are not the timing's 0
+# timing kill 3050002 foresight: ticks whose publications are not the timing's 0
+# header kill 3050002 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight kill 3050002: reflexes published 35 adopted 35 at-release 35 rejected 0; modes 3480/170/0/557/293
+# kill kill 3050003 normal: killed at tick 1594; publications while dead 0; incarnation 5; first publication after the restart at tick 2208, t_obs 0x8.6e67ba9d054f8p-2 (the grid's first point at or after the restart time: 0x8.6e67ba9d054f8p-2)
+# kill kill 3050003 brake-lane: killed at tick 1594; publications while dead 0; incarnation 5; first publication after the restart at tick 2208, t_obs 0x8.6e67ba9d054f8p-2 (the grid's first point at or after the restart time: 0x8.6e67ba9d054f8p-2)
+# kill kill 3050003 brake-ttc-hand: killed at tick 1594; publications while dead 0; incarnation 5; first publication after the restart at tick 2208, t_obs 0x8.6e67ba9d054f8p-2 (the grid's first point at or after the restart time: 0x8.6e67ba9d054f8p-2)
+# kill kill 3050003 foresight: killed at tick 1594; publications while dead 0; incarnation 5; first publication after the restart at tick 2208, t_obs 0x8.6e67ba9d054f8p-2 (the grid's first point at or after the restart time: 0x8.6e67ba9d054f8p-2)
+# kill kill 3050003 foresight: modes from the kill to the first reflex after the restart 65/0/0/0/550
+# timing kill 3050003 normal: ticks whose publications are not the timing's 0
+# timing kill 3050003 brake-lane: ticks whose publications are not the timing's 0
+# timing kill 3050003 brake-ttc-hand: ticks whose publications are not the timing's 0
+# timing kill 3050003 foresight: ticks whose publications are not the timing's 0
+# header kill 3050003 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight kill 3050003: reflexes published 39 adopted 39 at-release 39 rejected 0; modes 1729/2314/0/0/550
+# kill kill 3050010 normal: killed at tick 1116; publications while dead 0; incarnation 6; first publication after the restart at tick 2516, t_obs 0x9.a948eea775ab8p-2 (the grid's first point at or after the restart time: 0x9.a948eea775ab8p-2)
+# kill kill 3050010 brake-lane: killed at tick 1116; publications while dead 0; incarnation 6; first publication after the restart at tick 2516, t_obs 0x9.a948eea775ab8p-2 (the grid's first point at or after the restart time: 0x9.a948eea775ab8p-2)
+# kill kill 3050010 brake-ttc-hand: killed at tick 1116; publications while dead 0; incarnation 6; first publication after the restart at tick 2516, t_obs 0x9.a948eea775ab8p-2 (the grid's first point at or after the restart time: 0x9.a948eea775ab8p-2)
+# kill kill 3050010 foresight: killed at tick 1116; publications while dead 0; incarnation 6; first publication after the restart at tick 2516, t_obs 0x9.a948eea775ab8p-2 (the grid's first point at or after the restart time: 0x9.a948eea775ab8p-2)
+# kill kill 3050010 foresight: modes from the kill to the first reflex after the restart 52/0/0/0/1349
+# timing kill 3050010 normal: ticks whose publications are not the timing's 0
+# timing kill 3050010 brake-lane: ticks whose publications are not the timing's 0
+# timing kill 3050010 brake-ttc-hand: ticks whose publications are not the timing's 0
+# timing kill 3050010 foresight: ticks whose publications are not the timing's 0
+# header kill 3050010 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight kill 3050010: reflexes published 26 adopted 26 at-release 26 rejected 0; modes 1169/1598/0/0/1349
+# kill kill 3050013 normal: killed at tick 1052; publications while dead 0; incarnation 7; first publication after the restart at tick 1706, t_obs 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time: 0xc.d76b93891e0f8p-3)
+# kill kill 3050013 brake-lane: killed at tick 1052; publications while dead 0; incarnation 7; first publication after the restart at tick 1706, t_obs 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time: 0xc.d76b93891e0f8p-3)
+# kill kill 3050013 brake-ttc-hand: killed at tick 1052; publications while dead 0; incarnation 7; first publication after the restart at tick 1706, t_obs 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time: 0xc.d76b93891e0f8p-3)
+# kill kill 3050013 foresight: killed at tick 1052; publications while dead 0; incarnation 7; first publication after the restart at tick 1706, t_obs 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time: 0xc.d76b93891e0f8p-3)
+# kill kill 3050013 foresight: modes from the kill to the first reflex after the restart 106/0/0/0/549
+# timing kill 3050013 normal: ticks whose publications are not the timing's 0
+# timing kill 3050013 brake-lane: ticks whose publications are not the timing's 0
+# timing kill 3050013 brake-ttc-hand: ticks whose publications are not the timing's 0
+# timing kill 3050013 foresight: ticks whose publications are not the timing's 0
+# header kill 3050013 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight kill 3050013: reflexes published 34 adopted 34 at-release 34 rejected 0; modes 2968/535/0/0/549
+# kill kill 3050020 normal: killed at tick 1876; publications while dead 0; incarnation 8; first publication after the restart at tick 3303, t_obs 0xc.cf731dd2340fp-2 (the grid's first point at or after the restart time: 0xc.cf731dd2340fp-2)
+# kill kill 3050020 brake-lane: killed at tick 1876; publications while dead 0; incarnation 8; first publication after the restart at tick 3303, t_obs 0xc.cf731dd2340fp-2 (the grid's first point at or after the restart time: 0xc.cf731dd2340fp-2)
+# kill kill 3050020 brake-ttc-hand: killed at tick 1876; publications while dead 0; incarnation 8; first publication after the restart at tick 3303, t_obs 0xc.cf731dd2340fp-2 (the grid's first point at or after the restart time: 0xc.cf731dd2340fp-2)
+# kill kill 3050020 foresight: killed at tick 1876; publications while dead 0; incarnation 8; first publication after the restart at tick 3303, t_obs 0xc.cf731dd2340fp-2 (the grid's first point at or after the restart time: 0xc.cf731dd2340fp-2)
+# kill kill 3050020 foresight: modes from the kill to the first reflex after the restart 78/0/0/0/1350
+# timing kill 3050020 normal: ticks whose publications are not the timing's 0
+# timing kill 3050020 brake-lane: ticks whose publications are not the timing's 0
+# timing kill 3050020 brake-ttc-hand: ticks whose publications are not the timing's 0
+# timing kill 3050020 foresight: ticks whose publications are not the timing's 0
+# header kill 3050020 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight kill 3050020: reflexes published 34 adopted 34 at-release 34 rejected 0; modes 3526/0/0/0/1350
+# kill kill 3050031 normal: killed at tick 1698; publications while dead 0; incarnation 9; first publication after the restart at tick 2909, t_obs 0xb.3bf28f80235bp-2 (the grid's first point at or after the restart time: 0xb.3bf28f80235bp-2)
+# kill kill 3050031 brake-lane: killed at tick 1698; publications while dead 0; incarnation 9; first publication after the restart at tick 2909, t_obs 0xb.3bf28f80235bp-2 (the grid's first point at or after the restart time: 0xb.3bf28f80235bp-2)
+# kill kill 3050031 brake-ttc-hand: killed at tick 1698; publications while dead 0; incarnation 9; first publication after the restart at tick 2909, t_obs 0xb.3bf28f80235bp-2 (the grid's first point at or after the restart time: 0xb.3bf28f80235bp-2)
+# kill kill 3050031 foresight: killed at tick 1698; publications while dead 0; incarnation 9; first publication after the restart at tick 2909, t_obs 0xb.3bf28f80235bp-2 (the grid's first point at or after the restart time: 0xb.3bf28f80235bp-2)
+# kill kill 3050031 foresight: modes from the kill to the first reflex after the restart 61/0/423/165/563
+# timing kill 3050031 normal: ticks whose publications are not the timing's 0
+# timing kill 3050031 brake-lane: ticks whose publications are not the timing's 0
+# timing kill 3050031 brake-ttc-hand: ticks whose publications are not the timing's 0
+# timing kill 3050031 foresight: ticks whose publications are not the timing's 0
+# header kill 3050031 foresight: reflexes named in the header before their release tick 0, after it 0; headers naming no slot 0
+# foresight kill 3050031: reflexes published 34 adopted 34 at-release 34 rejected 0; modes 1759/1767/424/184/563
+  ok:   fs_sim ended normally
+  ok:   32 of 32 runs bit for bit as the host build's
+  ok:   3050000 normal: incarnation 2 in the batch's kill scenario 1 (one restart per kill)
+  ok:   3050000 normal: nothing published while dead
+  ok:   3050000 normal: first publication after the restart from the cycle at 0xa.60899432921ep-2 (the grid's first point at or after the restart time)
+  ok:   3050000 brake-lane: incarnation 2 in the batch's kill scenario 1 (one restart per kill)
+  ok:   3050000 brake-lane: nothing published while dead
+  ok:   3050000 brake-lane: first publication after the restart from the cycle at 0xa.60899432921ep-2 (the grid's first point at or after the restart time)
+  ok:   3050000 brake-ttc-hand: incarnation 2 in the batch's kill scenario 1 (one restart per kill)
+  ok:   3050000 brake-ttc-hand: nothing published while dead
+  ok:   3050000 brake-ttc-hand: first publication after the restart from the cycle at 0xa.60899432921ep-2 (the grid's first point at or after the restart time)
+  ok:   3050000 foresight: incarnation 2 in the batch's kill scenario 1 (one restart per kill)
+  ok:   3050000 foresight: nothing published while dead
+  ok:   3050000 foresight: first publication after the restart from the cycle at 0xa.60899432921ep-2 (the grid's first point at or after the restart time)
+  ok:   3050001 normal: incarnation 3 in the batch's kill scenario 2 (one restart per kill)
+  ok:   3050001 normal: nothing published while dead
+  ok:   3050001 normal: first publication after the restart from the cycle at 0xd.8490340f31098p-2 (the grid's first point at or after the restart time)
+  ok:   3050001 brake-lane: incarnation 3 in the batch's kill scenario 2 (one restart per kill)
+  ok:   3050001 brake-lane: nothing published while dead
+  ok:   3050001 brake-lane: first publication after the restart from the cycle at 0xd.8490340f31098p-2 (the grid's first point at or after the restart time)
+  ok:   3050001 brake-ttc-hand: incarnation 3 in the batch's kill scenario 2 (one restart per kill)
+  ok:   3050001 brake-ttc-hand: nothing published while dead
+  ok:   3050001 brake-ttc-hand: first publication after the restart from the cycle at 0xd.8490340f31098p-2 (the grid's first point at or after the restart time)
+  ok:   3050001 foresight: incarnation 3 in the batch's kill scenario 2 (one restart per kill)
+  ok:   3050001 foresight: nothing published while dead
+  ok:   3050001 foresight: first publication after the restart from the cycle at 0xd.8490340f31098p-2 (the grid's first point at or after the restart time)
+  ok:   3050002 normal: incarnation 4 in the batch's kill scenario 3 (one restart per kill)
+  ok:   3050002 normal: nothing published while dead
+  ok:   3050002 normal: first publication after the restart from the cycle at 0x9.3a76d5ee04288p-2 (the grid's first point at or after the restart time)
+  ok:   3050002 brake-lane: incarnation 4 in the batch's kill scenario 3 (one restart per kill)
+  ok:   3050002 brake-lane: nothing published while dead
+  ok:   3050002 brake-lane: first publication after the restart from the cycle at 0x9.3a76d5ee04288p-2 (the grid's first point at or after the restart time)
+  ok:   3050002 brake-ttc-hand: incarnation 4 in the batch's kill scenario 3 (one restart per kill)
+  ok:   3050002 brake-ttc-hand: nothing published while dead
+  ok:   3050002 brake-ttc-hand: first publication after the restart from the cycle at 0x9.3a76d5ee04288p-2 (the grid's first point at or after the restart time)
+  ok:   3050002 foresight: incarnation 4 in the batch's kill scenario 3 (one restart per kill)
+  ok:   3050002 foresight: nothing published while dead
+  ok:   3050002 foresight: first publication after the restart from the cycle at 0x9.3a76d5ee04288p-2 (the grid's first point at or after the restart time)
+  ok:   3050003 normal: incarnation 5 in the batch's kill scenario 4 (one restart per kill)
+  ok:   3050003 normal: nothing published while dead
+  ok:   3050003 normal: first publication after the restart from the cycle at 0x8.6e67ba9d054f8p-2 (the grid's first point at or after the restart time)
+  ok:   3050003 brake-lane: incarnation 5 in the batch's kill scenario 4 (one restart per kill)
+  ok:   3050003 brake-lane: nothing published while dead
+  ok:   3050003 brake-lane: first publication after the restart from the cycle at 0x8.6e67ba9d054f8p-2 (the grid's first point at or after the restart time)
+  ok:   3050003 brake-ttc-hand: incarnation 5 in the batch's kill scenario 4 (one restart per kill)
+  ok:   3050003 brake-ttc-hand: nothing published while dead
+  ok:   3050003 brake-ttc-hand: first publication after the restart from the cycle at 0x8.6e67ba9d054f8p-2 (the grid's first point at or after the restart time)
+  ok:   3050003 foresight: incarnation 5 in the batch's kill scenario 4 (one restart per kill)
+  ok:   3050003 foresight: nothing published while dead
+  ok:   3050003 foresight: first publication after the restart from the cycle at 0x8.6e67ba9d054f8p-2 (the grid's first point at or after the restart time)
+  ok:   3050010 normal: incarnation 6 in the batch's kill scenario 5 (one restart per kill)
+  ok:   3050010 normal: nothing published while dead
+  ok:   3050010 normal: first publication after the restart from the cycle at 0x9.a948eea775ab8p-2 (the grid's first point at or after the restart time)
+  ok:   3050010 brake-lane: incarnation 6 in the batch's kill scenario 5 (one restart per kill)
+  ok:   3050010 brake-lane: nothing published while dead
+  ok:   3050010 brake-lane: first publication after the restart from the cycle at 0x9.a948eea775ab8p-2 (the grid's first point at or after the restart time)
+  ok:   3050010 brake-ttc-hand: incarnation 6 in the batch's kill scenario 5 (one restart per kill)
+  ok:   3050010 brake-ttc-hand: nothing published while dead
+  ok:   3050010 brake-ttc-hand: first publication after the restart from the cycle at 0x9.a948eea775ab8p-2 (the grid's first point at or after the restart time)
+  ok:   3050010 foresight: incarnation 6 in the batch's kill scenario 5 (one restart per kill)
+  ok:   3050010 foresight: nothing published while dead
+  ok:   3050010 foresight: first publication after the restart from the cycle at 0x9.a948eea775ab8p-2 (the grid's first point at or after the restart time)
+  ok:   3050013 normal: incarnation 7 in the batch's kill scenario 6 (one restart per kill)
+  ok:   3050013 normal: nothing published while dead
+  ok:   3050013 normal: first publication after the restart from the cycle at 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time)
+  ok:   3050013 brake-lane: incarnation 7 in the batch's kill scenario 6 (one restart per kill)
+  ok:   3050013 brake-lane: nothing published while dead
+  ok:   3050013 brake-lane: first publication after the restart from the cycle at 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time)
+  ok:   3050013 brake-ttc-hand: incarnation 7 in the batch's kill scenario 6 (one restart per kill)
+  ok:   3050013 brake-ttc-hand: nothing published while dead
+  ok:   3050013 brake-ttc-hand: first publication after the restart from the cycle at 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time)
+  ok:   3050013 foresight: incarnation 7 in the batch's kill scenario 6 (one restart per kill)
+  ok:   3050013 foresight: nothing published while dead
+  ok:   3050013 foresight: first publication after the restart from the cycle at 0xc.d76b93891e0f8p-3 (the grid's first point at or after the restart time)
+  ok:   3050020 normal: incarnation 8 in the batch's kill scenario 7 (one restart per kill)
+  ok:   3050020 normal: nothing published while dead
+  ok:   3050020 normal: first publication after the restart from the cycle at 0xc.cf731dd2340fp-2 (the grid's first point at or after the restart time)
+  ok:   3050020 brake-lane: incarnation 8 in the batch's kill scenario 7 (one restart per kill)
+  ok:   3050020 brake-lane: nothing published while dead
+  ok:   3050020 brake-lane: first publication after the restart from the cycle at 0xc.cf731dd2340fp-2 (the grid's first point at or after the restart time)
+  ok:   3050020 brake-ttc-hand: incarnation 8 in the batch's kill scenario 7 (one restart per kill)
+  ok:   3050020 brake-ttc-hand: nothing published while dead
+  ok:   3050020 brake-ttc-hand: first publication after the restart from the cycle at 0xc.cf731dd2340fp-2 (the grid's first point at or after the restart time)
+  ok:   3050020 foresight: incarnation 8 in the batch's kill scenario 7 (one restart per kill)
+  ok:   3050020 foresight: nothing published while dead
+  ok:   3050020 foresight: first publication after the restart from the cycle at 0xc.cf731dd2340fp-2 (the grid's first point at or after the restart time)
+  ok:   3050031 normal: incarnation 9 in the batch's kill scenario 8 (one restart per kill)
+  ok:   3050031 normal: nothing published while dead
+  ok:   3050031 normal: first publication after the restart from the cycle at 0xb.3bf28f80235bp-2 (the grid's first point at or after the restart time)
+  ok:   3050031 brake-lane: incarnation 9 in the batch's kill scenario 8 (one restart per kill)
+  ok:   3050031 brake-lane: nothing published while dead
+  ok:   3050031 brake-lane: first publication after the restart from the cycle at 0xb.3bf28f80235bp-2 (the grid's first point at or after the restart time)
+  ok:   3050031 brake-ttc-hand: incarnation 9 in the batch's kill scenario 8 (one restart per kill)
+  ok:   3050031 brake-ttc-hand: nothing published while dead
+  ok:   3050031 brake-ttc-hand: first publication after the restart from the cycle at 0xb.3bf28f80235bp-2 (the grid's first point at or after the restart time)
+  ok:   3050031 foresight: incarnation 9 in the batch's kill scenario 8 (one restart per kill)
+  ok:   3050031 foresight: nothing published while dead
+  ok:   3050031 foresight: first publication after the restart from the cycle at 0xb.3bf28f80235bp-2 (the grid's first point at or after the restart time)
+  ok:   32 kill lines
+  ok:   vehicle 0's AI: 9 processes started before the batch was over (its start lines in the batch's log) for 8 kill scenarios: one restart per kill, counting any process that ended before it reached its object
+  ok:   vehicle 0's AI ended once at the batch's end (its end line)
+  information: vehicle 0's AI: starts after the batch was over (fs_slm is configured to start an AI again whenever it ends, and was still running): 1
+  ok:   vehicle 1's AI: 9 processes started before the batch was over (its start lines in the batch's log) for 8 kill scenarios: one restart per kill, counting any process that ended before it reached its object
+  ok:   vehicle 1's AI ended once at the batch's end (its end line)
+  information: vehicle 1's AI: starts after the batch was over (fs_slm is configured to start an AI again whenever it ends, and was still running): 1
+  ok:   vehicle 2's AI: 9 processes started before the batch was over (its start lines in the batch's log) for 8 kill scenarios: one restart per kill, counting any process that ended before it reached its object
+  ok:   vehicle 2's AI ended once at the batch's end (its end line)
+  information: vehicle 2's AI: starts after the batch was over (fs_slm is configured to start an AI again whenever it ends, and was still running): 1
+  ok:   vehicle 3's AI: 9 processes started before the batch was over (its start lines in the batch's log) for 8 kill scenarios: one restart per kill, counting any process that ended before it reached its object
+  ok:   vehicle 3's AI ended once at the batch's end (its end line)
+  information: vehicle 3's AI: starts after the batch was over (fs_slm is configured to start an AI again whenever it ends, and was still running): 1
+  ok:   3050000 normal: in every tick the AI published the commands its timing releases
+  ok:   3050000 brake-lane: in every tick the AI published the commands its timing releases
+  ok:   3050000 brake-ttc-hand: in every tick the AI published the commands its timing releases
+  ok:   3050000 foresight: in every tick the AI published the commands its timing releases
+  ok:   3050001 normal: in every tick the AI published the commands its timing releases
+  ok:   3050001 brake-lane: in every tick the AI published the commands its timing releases
+  ok:   3050001 brake-ttc-hand: in every tick the AI published the commands its timing releases
+  ok:   3050001 foresight: in every tick the AI published the commands its timing releases
+  ok:   3050002 normal: in every tick the AI published the commands its timing releases
+  ok:   3050002 brake-lane: in every tick the AI published the commands its timing releases
+  ok:   3050002 brake-ttc-hand: in every tick the AI published the commands its timing releases
+  ok:   3050002 foresight: in every tick the AI published the commands its timing releases
+  ok:   3050003 normal: in every tick the AI published the commands its timing releases
+  ok:   3050003 brake-lane: in every tick the AI published the commands its timing releases
+  ok:   3050003 brake-ttc-hand: in every tick the AI published the commands its timing releases
+  ok:   3050003 foresight: in every tick the AI published the commands its timing releases
+  ok:   3050010 normal: in every tick the AI published the commands its timing releases
+  ok:   3050010 brake-lane: in every tick the AI published the commands its timing releases
+  ok:   3050010 brake-ttc-hand: in every tick the AI published the commands its timing releases
+  ok:   3050010 foresight: in every tick the AI published the commands its timing releases
+  ok:   3050013 normal: in every tick the AI published the commands its timing releases
+  ok:   3050013 brake-lane: in every tick the AI published the commands its timing releases
+  ok:   3050013 brake-ttc-hand: in every tick the AI published the commands its timing releases
+  ok:   3050013 foresight: in every tick the AI published the commands its timing releases
+  ok:   3050020 normal: in every tick the AI published the commands its timing releases
+  ok:   3050020 brake-lane: in every tick the AI published the commands its timing releases
+  ok:   3050020 brake-ttc-hand: in every tick the AI published the commands its timing releases
+  ok:   3050020 foresight: in every tick the AI published the commands its timing releases
+  ok:   3050031 normal: in every tick the AI published the commands its timing releases
+  ok:   3050031 brake-lane: in every tick the AI published the commands its timing releases
+  ok:   3050031 brake-ttc-hand: in every tick the AI published the commands its timing releases
+  ok:   3050031 foresight: in every tick the AI published the commands its timing releases
+  ok:   32 timing lines
+S6 PASS
+== summary ==
+  PASS  s05_handover
+  PASS  s06_death
+ALL PASS
+exit status on target: 0
+== result: PASS ==
