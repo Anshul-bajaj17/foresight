@@ -2,6 +2,8 @@
 
 *The AI is slow, but the vehicle does not have to wait for it.*
 
+**Demo video:** <https://youtu.be/j7EwiZ2ukSw>
+
 ![Scene 4 in the viewer, replayed from a recording made on QNX in step mode: after the AIs are killed and restarted, a child steps out; Foresight's reflex steers 6 ms of simulated time after it sees her and the car passes 0.4 m clear, while the other three cars react after 197 ms and hit her at 31 km/h](viewer/screenshots/qnx-20261202-4c08041-scene4-last.png)
 
 *Scene 4, replayed from the recording made on QNX in step mode: after the AIs are killed and restarted, a
